@@ -49,7 +49,7 @@ final class DcUITests: XCTestCase {
     }
 
     @MainActor func testCreatingBackup() throws {
-        DcAccounts.shared.opened {
+        DcAccounts.simulator.opened {
             $0.selectConfiguredProfile(online: false)
         }
         dc.launch()
@@ -80,7 +80,6 @@ final class DcUITests: XCTestCase {
         dc.buttons[.localized("ok")].tap()
         XCTAssert(dc.staticTexts[.localized("chat_protection_enabled_tap_to_learn_more")].waitForExistence(timeout: 3))
         XCTAssert(dc.textViews[.localized("write_message_desktop")].waitForExistence(timeout: 10))
-        return ()
         dc.textViews[.localized("write_message_desktop")].tap()
         dc.typeText("Hi")
         dc.buttons[.localized("menu_send")].tap()
