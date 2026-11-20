@@ -1177,7 +1177,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             navigationItem.rightBarButtonItems = nil
         } else {
             let subtitle: String?
-            let chatContactIds = dcChat.getContactIds(dcContext)
+            let chatContactIds = dcChat.getContactIds()
             if dcChat.isInBroadcast {
                 subtitle = String.localized("channel")
             } else if dcChat.isOutBroadcast {
@@ -1689,7 +1689,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     private func showChatDetail(chatId: Int) {
         let chat = dcContext.getChat(chatId: chatId)
         if !chat.isMultiUser {
-            if let contactId = chat.getContactIds(dcContext).first {
+            if let contactId = chat.getContactIds().first {
                 navigationController?.pushViewController(ProfileViewController(dcContext, contactId: contactId), animated: true)
             }
         } else {

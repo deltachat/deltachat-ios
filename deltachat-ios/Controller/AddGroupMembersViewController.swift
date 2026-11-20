@@ -26,9 +26,9 @@ class AddGroupMembersViewController: GroupMembersViewController {
     init(dcContext: DcContext, chatId: Int) {
         self.chat = dcContext.getChat(chatId: chatId)
         super.init(dcContext: dcContext)
-        selectedContactIds = Set(dcContext.getChat(chatId: chatId).getContactIds(dcContext))
+        selectedContactIds = Set(dcContext.getChat(chatId: chatId).getContactIds())
         onMembersSelected = { memberIds in
-            let oldMemberIds = dcContext.getChat(chatId: chatId).getContactIds(dcContext)
+            let oldMemberIds = dcContext.getChat(chatId: chatId).getContactIds()
             for contactId in oldMemberIds where !memberIds.contains(contactId) {
                 _ = dcContext.removeContactFromChat(chatId: chatId, contactId: contactId)
             }
