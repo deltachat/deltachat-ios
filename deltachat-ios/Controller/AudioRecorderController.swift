@@ -232,12 +232,18 @@ class AudioRecorderController: UIViewController, AVAudioRecorderDelegate {
     }
 
     @objc func cancelAction() {
+        // stop() only reports back through audioRecorderDidFinishRecording() if a recording was started.
+        // If starting failed (e.g. the audio session is busy during a call), dismiss directly.
+        let wasRecording = audioRecorder?.isRecording == true || isRecordingPaused
         audioRecorder?.stop()
         endRecordingSession()
         do {
             try FileManager.default.removeItem(atPath: recordingFilePath)
         } catch {
             logger.error("Cannot cancel action: \(error)")
+        }
+        if !wasRecording {
+            dismiss(animated: true, completion: nil)
         }
     }
 
