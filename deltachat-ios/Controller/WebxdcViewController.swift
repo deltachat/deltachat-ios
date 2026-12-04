@@ -563,7 +563,7 @@ extension WebxdcViewController: WKScriptMessageHandler {
                     RelayHelper.shared.setForwardMessage(dialogTitle: title, text: dict["text"] as? String, fileData: data, fileName: dict["name"] as? String)
 
                     if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
-                        appDelegate.appCoordinator.navigationController.popToRootViewController(animated: false)
+                        appDelegate.appCoordinator.popToChatList(animated: false)
                     }
                 })
                 selectAction.setValue(UIImage(systemName: "paperplane"), forKey: "image")

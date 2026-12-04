@@ -498,7 +498,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             }
 
             if userInfo["open_as_overview"] as? Bool ?? false {
-                appCoordinator.navigationController.popToRootViewController(animated: false)
+                appCoordinator.popToChatList(animated: false)
             } else if let chatId, !appCoordinator.isShowingChat(chatId: chatId) {
                 appCoordinator.showChat(chatId: chatId, msgId: msgId, animated: false, clearViewControllerStack: true)
             }

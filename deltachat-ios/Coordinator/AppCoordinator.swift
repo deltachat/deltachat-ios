@@ -18,8 +18,45 @@ class AppCoordinator: NSObject {
     // MARK: - main view handling
     lazy var navigationController = UINavigationController(rootViewController: createChatListViewController())
 
+    // chats, settings and other detail screens open here when two columns fit.
+    // the placeholder stays at the bottom, so popping the last detail screen shows it again.
+    private lazy var detailNavigationController = UINavigationController(rootViewController: ChatPlaceholderViewController())
+
+    private lazy var splitViewController: UISplitViewController = {
+        let splitViewController = UISplitViewController(style: .doubleColumn)
+        splitViewController.preferredDisplayMode = .oneBesideSecondary
+        splitViewController.preferredSplitBehavior = .tile
+        splitViewController.displayModeButtonVisibility = .never
+        splitViewController.presentsWithGesture = false
+        splitViewController.setViewController(navigationController, for: .primary)
+        splitViewController.setViewController(detailNavigationController, for: .secondary)
+        splitViewController.delegate = self
+        return splitViewController
+    }()
+
+    /// The screen shown on top of the chat list, or beside it in two columns.
+    private var topDetailViewController: UIViewController? {
+        splitViewController.isCollapsed ? navigationController.topViewController : detailNavigationController.topViewController
+    }
+
     private func createChatListViewController() -> ChatListViewController {
         return ChatListViewController(dcContext: dcAccounts.getSelected(), dcAccounts: dcAccounts, isArchive: false)
+    }
+
+    /// Shows `viewControllers` beside the chat list, or on top of the current screen in one column.
+    func showDetail(_ viewControllers: [UIViewController], animated: Bool = true) {
+        if splitViewController.isCollapsed {
+            navigationController.setViewControllers(navigationController.viewControllers + viewControllers, animated: animated)
+        } else {
+            viewControllers.first?.navigationItem.hidesBackButton = true
+            detailNavigationController.setViewControllers(Array(detailNavigationController.viewControllers.prefix(1)) + viewControllers, animated: false)
+        }
+    }
+
+    /// Shows the chat list alone, closing the archive and all detail screens.
+    func popToChatList(animated: Bool) {
+        navigationController.popToRootViewController(animated: animated)
+        detailNavigationController.popToRootViewController(animated: false)
     }
 
     // MARK: - misc
@@ -31,7 +68,7 @@ class AppCoordinator: NSObject {
     }
 
     func isShowingChat(chatId: Int) -> Bool {
-        if let chatViewController = navigationController.viewControllers.last as? ChatViewController,
+        if let chatViewController = topDetailViewController as? ChatViewController,
            chatViewController.chatId == chatId {
             return true
         }
@@ -46,11 +83,18 @@ class AppCoordinator: NSObject {
                 let dcContext = dcAccounts.getSelected()
                 let chatViewController = ChatViewController(dcContext: dcContext, chatId: chatId, highlightedMsg: msgId)
                 let (webxdcVC, pushAnimation) = WebxdcViewController.for(dcContext: dcContext, messageId: msgId)
-                let controllers: [UIViewController] = [chatListViewController, chatViewController, webxdcVC]
-                rootController.setViewControllers(controllers, withAnimation: pushAnimation)
+                if splitViewController.isCollapsed {
+                    let controllers: [UIViewController] = [chatListViewController, chatViewController, webxdcVC]
+                    rootController.setViewControllers(controllers, withAnimation: pushAnimation)
+                } else {
+                    rootController.popToRootViewController(animated: false)
+                    chatViewController.navigationItem.hidesBackButton = true
+                    let controllers = Array(detailNavigationController.viewControllers.prefix(1)) + [chatViewController, webxdcVC]
+                    detailNavigationController.setViewControllers(controllers, withAnimation: pushAnimation)
+                }
             } else {
                 if clearViewControllerStack {
-                    rootController.popToRootViewController(animated: false)
+                    popToChatList(animated: false)
                 }
                 chatListViewController.showChat(chatId: chatId, highlightedMsg: msgId, animated: animated)
             }
@@ -96,8 +140,7 @@ class AppCoordinator: NSObject {
             appDelegate.reloadDcContext()
         } else {
             // check if webxdc is already opened
-            if let topViewController = navigationController.topViewController,
-               let webxdcController = topViewController as? WebxdcViewController,
+            if let webxdcController = topDetailViewController as? WebxdcViewController,
                webxdcController.messageId == messageId {
                 // do nothing, the app shows the correct view
                 return true
@@ -130,8 +173,7 @@ class AppCoordinator: NSObject {
             appDelegate.reloadDcContext()
         } else {
             // check if chat is already opened
-            if let topViewController = navigationController.topViewController,
-               let chatViewController = topViewController as? ChatViewController,
+            if let chatViewController = topDetailViewController as? ChatViewController,
                chatViewController.chatId == chatId {
                 // do nothing, the app shows the correct view
                 return true
@@ -169,7 +211,7 @@ class AppCoordinator: NSObject {
         if let chatId = parameters["chatId"].map(Int32.init)?.map(Int.init) {
             showChat(chatId: chatId)
         } else {
-            navigationController.popToRootViewController(animated: false)
+            popToChatList(animated: false)
         }
 
         return true
@@ -177,7 +219,7 @@ class AppCoordinator: NSObject {
 
     func handleMailtoURL(_ url: URL, askToChat: Bool = true) {
         if RelayHelper.shared.parseMailtoUrl(url) {
-            navigationController.popToRootViewController(animated: false)
+            popToChatList(animated: false)
             if let controller = navigationController.viewControllers.first as? ChatListViewController {
                 controller.handleMailto(askToChat: askToChat)
             }
@@ -228,7 +270,7 @@ class AppCoordinator: NSObject {
            !dcAccounts.getSelected().isConfigured() {
             presentWelcomeController(accountCode: code)
         } else {
-            coordinate(qrCode: code, from: navigationController)
+            coordinate(qrCode: code, from: splitViewController)
         }
     }
 
@@ -309,7 +351,8 @@ class AppCoordinator: NSObject {
                     let settingsViewController = SettingsViewController(dcAccounts: dcAccounts)
                     let advancedViewController = AdvancedViewController(dcAccounts: dcAccounts)
                     let transportViewController = TransportListViewController(dcContext: dcContext, dcAccounts: dcAccounts, continueQrScan: code)
-                    navigationController.setViewControllers([navigationController.viewControllers[0], settingsViewController, advancedViewController, transportViewController], animated: true)
+                    popToChatList(animated: false)
+                    showDetail([settingsViewController, advancedViewController, transportViewController])
                 }
             }))
             viewController.present(alert, animated: true, completion: nil)
@@ -437,18 +480,65 @@ class AppCoordinator: NSObject {
     }
 
     func presentChatsController() {
-        window.rootViewController = navigationController
+        window.rootViewController = splitViewController
         window.makeKeyAndVisible()
     }
 
     func presentQrCodeController() {
-        navigationController.setViewControllers([navigationController.viewControllers[0], QrPageController(dcAccounts: dcAccounts)], animated: true)
         presentChatsController()
+        popToChatList(animated: false)
+        showDetail([QrPageController(dcAccounts: dcAccounts)])
     }
 
     func resetChatsController() {
         navigationController.setViewControllers([createChatListViewController()], animated: false)
+        detailNavigationController.popToRootViewController(animated: false)
         presentChatsController()
         NotificationManager.updateBadgeCounters()
+    }
+}
+
+// MARK: - UISplitViewControllerDelegate
+extension AppCoordinator: UISplitViewControllerDelegate {
+    // one column: the detail screens move on top of the chat list, so back navigation works as before
+    func splitViewController(_ svc: UISplitViewController,
+                             topColumnForCollapsingToProposedTopColumn proposedTopColumn: UISplitViewController.Column) -> UISplitViewController.Column {
+        let details = Array(detailNavigationController.viewControllers.dropFirst())
+        details.first?.navigationItem.hidesBackButton = false
+        detailNavigationController.popToRootViewController(animated: false)
+        navigationController.setViewControllers(navigationController.viewControllers + details, animated: false)
+        return .primary
+    }
+
+    // two columns: chat lists stay on the left, everything opened from them moves to the right
+    func splitViewController(_ svc: UISplitViewController,
+                             displayModeForExpandingToProposedDisplayMode proposedDisplayMode: UISplitViewController.DisplayMode) -> UISplitViewController.DisplayMode {
+        let lists = Array(navigationController.viewControllers.prefix { $0 is ChatListViewController })
+        let details = Array(navigationController.viewControllers.dropFirst(lists.count))
+        navigationController.setViewControllers(lists, animated: false)
+        details.first?.navigationItem.hidesBackButton = true
+        detailNavigationController.setViewControllers(Array(detailNavigationController.viewControllers.prefix(1)) + details, animated: false)
+        return proposedDisplayMode
+    }
+}
+
+/// An empty chat background beside the chat list, until a chat or another screen opens.
+private final class ChatPlaceholderViewController: UIViewController {
+    private let backgroundView = UIImageView()
+
+    override func loadView() {
+        backgroundView.contentMode = .scaleAspectFill
+        backgroundView.clipsToBounds = true
+        view = backgroundView
+        updateBackground()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        updateBackground()
+    }
+
+    private func updateBackground() {
+        backgroundView.image = UIImage(named: traitCollection.userInterfaceStyle == .light ? "background_light" : "background_dark")
     }
 }

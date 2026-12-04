@@ -38,11 +38,11 @@ class ChatListViewController: UITableViewController {
         }
         let allMedia = UIAction(title: String.localized("menu_all_media"), image: UIImage(systemName: "photo.on.rectangle")) { [weak self] _ in
             guard let self else { return }
-            navigationController?.pushViewController(AllMediaViewController(dcContext: dcContext), animated: true)
+            showDetail(AllMediaViewController(dcContext: dcContext))
         }
         let settings = UIAction(title: String.localized("menu_settings"), image: UIImage(systemName: "gear")) { [weak self] _ in
             guard let self else { return }
-            navigationController?.pushViewController(SettingsViewController(dcAccounts: dcAccounts), animated: true)
+            showDetail(SettingsViewController(dcAccounts: dcAccounts))
         }
         let button = UIBarButtonItem(image: UIImage(systemName: .ellipsisNavigation()), menu: UIMenu(children: [newChat, allMedia, settings]))
         button.accessibilityLabel = String.localized("menu_more_options")
@@ -348,7 +348,7 @@ class ChatListViewController: UITableViewController {
     }
 
     @objc func didPressQrCode() {
-        navigationController?.pushViewController(QrPageController(dcAccounts: dcAccounts), animated: true)
+        showDetail(QrPageController(dcAccounts: dcAccounts))
     }
 
     @objc func cancelButtonPressed() {
@@ -394,7 +394,7 @@ class ChatListViewController: UITableViewController {
 
     @objc func showProxySettings() {
         let proxySettingsViewController = ProxySettingsViewController(dcContext: dcContext, dcAccounts: dcAccounts)
-        navigationController?.pushViewController(proxySettingsViewController, animated: true)
+        showDetail(proxySettingsViewController)
     }
 
     // MARK: - UITableViewDelegate + UITableViewDatasource
@@ -936,7 +936,7 @@ class ChatListViewController: UITableViewController {
     // MARK: - coordinator
     private func showNewChatController() {
         let newChatVC = NewChatViewController(dcContext: dcContext)
-        navigationController?.pushViewController(newChatVC, animated: true)
+        showDetail(newChatVC)
     }
 
     func showChat(chatId: Int, highlightedMsg: Int? = nil, animated: Bool = true) {
@@ -944,7 +944,12 @@ class ChatListViewController: UITableViewController {
             searchController.searchBar.resignFirstResponder()
         }
         let chatViewController = ChatViewController(dcContext: dcContext, chatId: chatId, highlightedMsg: highlightedMsg)
-        navigationController?.pushViewController(chatViewController, animated: animated)
+        showDetail(chatViewController, animated: animated)
+    }
+
+    /// Opens `viewController` beside the chat list, or on top of it in one column.
+    private func showDetail(_ viewController: UIViewController, animated: Bool = true) {
+        (UIApplication.shared.delegate as? AppDelegate)?.appCoordinator.showDetail([viewController], animated: animated)
     }
 
     public func showArchive(animated: Bool) {

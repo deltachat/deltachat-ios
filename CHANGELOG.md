@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- On iPad and on the inner display of iPhone Duo, the chat list and the open chat show side by side
 - Mini Apps can now be minimized so they continue running while you chat
 - On iOS 26+, "Search" and "New Chat" are at the bottom, within thumb reach
 - "QR code" and the new "⋯" menu with "Settings" are now at the top right
