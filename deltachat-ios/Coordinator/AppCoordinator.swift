@@ -20,7 +20,11 @@ class AppCoordinator: NSObject {
 
     // chats, settings and other detail screens open here when two columns fit.
     // the placeholder stays at the bottom, so popping the last detail screen shows it again.
-    private lazy var detailNavigationController = UINavigationController(rootViewController: ChatPlaceholderViewController())
+    private lazy var detailNavigationController: UINavigationController = {
+        let detailNavigationController = UINavigationController(rootViewController: ChatPlaceholderViewController())
+        detailNavigationController.delegate = self
+        return detailNavigationController
+    }()
 
     private lazy var splitViewController: UISplitViewController = {
         let splitViewController = UISplitViewController(style: .doubleColumn)
@@ -33,6 +37,12 @@ class AppCoordinator: NSObject {
         splitViewController.delegate = self
         return splitViewController
     }()
+
+    /// The chat shown beside the chat list, while two columns show.
+    var chatIdBesideList: Int? {
+        guard !splitViewController.isCollapsed else { return nil }
+        return detailNavigationController.viewControllers.lazy.compactMap { ($0 as? ChatViewController)?.chatId }.first
+    }
 
     /// The screen shown on top of the chat list, or beside it in two columns.
     private var topDetailViewController: UIViewController? {
@@ -525,6 +535,16 @@ extension AppCoordinator: UISplitViewControllerDelegate {
         details.first?.navigationItem.hidesBackButton = true
         detailNavigationController.setViewControllers(Array(detailNavigationController.viewControllers.prefix(1)) + details, animated: false)
         return proposedDisplayMode
+    }
+}
+
+// MARK: - UINavigationControllerDelegate
+extension AppCoordinator: UINavigationControllerDelegate {
+    // the chat lists mark the chat that now shows beside them
+    func navigationController(_ detailNavigationController: UINavigationController, didShow viewController: UIViewController, animated: Bool) {
+        for case let chatList as ChatListViewController in navigationController.viewControllers {
+            chatList.updateOpenChat()
+        }
     }
 }
 

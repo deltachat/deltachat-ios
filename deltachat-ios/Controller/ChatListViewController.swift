@@ -104,6 +104,9 @@ class ChatListViewController: UITableViewController {
     /// Whether the list shows as a column beside a chat.
     private var isSidebar = false
 
+    /// The chat shown beside the list, which the list marks.
+    private var openChatId: Int?
+
     /// Whether the list shows Search and New Chat in a bottom toolbar.
     var showsBottomToolbar: Bool {
         guard #available(iOS 26.0, *), !isArchive else { return false }
@@ -416,7 +419,21 @@ class ChatListViewController: UITableViewController {
         guard isSidebar != self.isSidebar else { return }
         self.isSidebar = isSidebar
         view.backgroundColor = isSidebar ? UIColor.secondarySystemBackground : UIColor.systemBackground
+        openChatId = chatIdBesideList()
         tableView.reloadData()
+    }
+
+    /// Marks the chat that shows beside the list, if it changed.
+    func updateOpenChat() {
+        let openChatId = chatIdBesideList()
+        guard openChatId != self.openChatId else { return }
+        self.openChatId = openChatId
+        tableView.reloadData()
+    }
+
+    private func chatIdBesideList() -> Int? {
+        guard isSidebar else { return nil }
+        return (UIApplication.shared.delegate as? AppDelegate)?.appCoordinator.chatIdBesideList
     }
 
     // MARK: - UITableViewDelegate + UITableViewDatasource
@@ -446,6 +463,12 @@ class ChatListViewController: UITableViewController {
             } else if let chatCell = tableView.dequeueReusableCell(withIdentifier: ContactCell.reuseIdentifier, for: indexPath) as? ContactCell {
                 chatCell.usesSidebarBackground = isSidebar
                 chatCell.updateCell(cellViewModel: cellData)
+                if chatId == openChatId && !tableView.isEditing {
+                    chatCell.backgroundColor = DcColors.selectBackground
+                    chatCell.accessibilityTraits.insert(.selected)
+                } else {
+                    chatCell.accessibilityTraits.remove(.selected)
+                }
                 chatCell.delegate = self
                 return chatCell
             }
