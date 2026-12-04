@@ -464,10 +464,7 @@ class ChatListViewController: UITableViewController {
                 chatCell.usesSidebarBackground = isSidebar
                 chatCell.updateCell(cellViewModel: cellData)
                 if chatId == openChatId && !tableView.isEditing {
-                    chatCell.backgroundColor = DcColors.selectBackground
-                    chatCell.accessibilityTraits.insert(.selected)
-                } else {
-                    chatCell.accessibilityTraits.remove(.selected)
+                    chatCell.setMarked(true)
                 }
                 chatCell.delegate = self
                 return chatCell

@@ -24,6 +24,16 @@ class ContactCell: UITableViewCell {
 
     /// Whether the cell sits in a sidebar column, where only pinned chats get their own background.
     var usesSidebarBackground = false
+
+    /// The rounded fill behind a marked cell.
+    private lazy var markView: UIView = {
+        let view = UIView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.backgroundColor = .tintColor
+        view.layer.cornerRadius = 12
+        view.isHidden = true
+        return view
+    }()
     private let badgeSize: CGFloat = 54
     private let imgSize: CGFloat = 20
 
@@ -204,6 +214,25 @@ class ContactCell: UITableViewCell {
         super.prepareForReuse()
 
         subtitleLabel.isHidden = false
+        setMarked(false)
+    }
+
+    /// Marks the cell as the chat open beside the list, as Messages does: white text on a rounded fill.
+    func setMarked(_ isMarked: Bool) {
+        markView.isHidden = !isMarked
+        titleLabel.textColor = isMarked ? .white : DcColors.defaultTextColor
+        for label in [subtitleLabel, timeLabel] {
+            label.textColor = isMarked ? .white : DcColors.middleGray
+        }
+        for indicator in [pinnedIndicator, mutedIndicator] {
+            indicator.tintColor = isMarked ? .white : DcColors.middleGray
+        }
+        if isMarked {
+            backgroundColor = .clear
+            accessibilityTraits.insert(.selected)
+        } else {
+            accessibilityTraits.remove(.selected)
+        }
     }
 
     private func setupSubviews() {
@@ -211,6 +240,14 @@ class ContactCell: UITableViewCell {
         selectedBackgroundView = UIView()
         selectedBackgroundView?.backgroundColor = DcColors.selectBackground
         isAccessibilityElement = true
+
+        contentView.insertSubview(markView, at: 0)
+        NSLayoutConstraint.activate([
+            markView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            markView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+            markView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 2),
+            markView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -2),
+        ])
 
         avatar.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(avatar)
