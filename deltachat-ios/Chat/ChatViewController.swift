@@ -103,7 +103,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     private let inputBarLayout = InputBarLayout()
 
-    /// Where the system places bottom bars, on iOS 27.2 and later.
+    /// Where the system places bottom bars, on iOS 27.1 and later.
     private var bottomBarLayoutGuide: UILayoutGuide?
 
     private lazy var inputToolBarHost: UIViewController = {
@@ -418,8 +418,10 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        if #available(iOS 27.2, *) {
-            bottomBarLayoutGuide = view.layoutGuide(for: .bar(onEdge: UIRectEdge.bottom))
+        if #available(iOS 27.1, *) {
+            // the default-extent variant needs the iOS 27.2 SDK; with 44 pt the row matches
+            // the system toolbar's on iPad (44 pt bars) and iPhone Duo (48 pt bars, centred alike)
+            bottomBarLayoutGuide = view.layoutGuide(for: .bar(onEdge: UIRectEdge.bottom, extent: 44))
         }
         titleView.button.addTarget(self, action: #selector(chatProfilePressed), for: .primaryActionTriggered)
         view.addSubview(backgroundContainer)
