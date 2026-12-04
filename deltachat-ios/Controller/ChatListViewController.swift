@@ -97,6 +97,15 @@ class ChatListViewController: UITableViewController {
 
     private var editingConstraints: [NSLayoutConstraint]?
 
+    /// Whether the list shows as a column beside a chat.
+    private var isSidebar = false
+
+    /// Whether the list shows Search and New Chat in a bottom toolbar.
+    var showsBottomToolbar: Bool {
+        guard #available(iOS 26.0, *), !isArchive else { return false }
+        return navigationController?.isToolbarHidden == false
+    }
+
     init(dcContext: DcContext, dcAccounts: DcAccounts, isArchive: Bool) {
         self.dcContext = dcContext
         self.dcAccounts = dcAccounts
@@ -397,6 +406,15 @@ class ChatListViewController: UITableViewController {
         showDetail(proxySettingsViewController)
     }
 
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        let isSidebar = splitViewController?.isCollapsed == false
+        guard isSidebar != self.isSidebar else { return }
+        self.isSidebar = isSidebar
+        view.backgroundColor = isSidebar ? UIColor.secondarySystemBackground : UIColor.systemBackground
+        tableView.reloadData()
+    }
+
     // MARK: - UITableViewDelegate + UITableViewDatasource
 
     
@@ -417,10 +435,12 @@ class ChatListViewController: UITableViewController {
             let chatId = chatData.chatId
             if chatId == DC_CHAT_ID_ARCHIVED_LINK {
                 let chatCell = archiveCell
+                chatCell.usesSidebarBackground = isSidebar
                 chatCell.updateCell(cellViewModel: cellData)
                 chatCell.delegate = self
                 return chatCell
             } else if let chatCell = tableView.dequeueReusableCell(withIdentifier: ContactCell.reuseIdentifier, for: indexPath) as? ContactCell {
+                chatCell.usesSidebarBackground = isSidebar
                 chatCell.updateCell(cellViewModel: cellData)
                 chatCell.delegate = self
                 return chatCell

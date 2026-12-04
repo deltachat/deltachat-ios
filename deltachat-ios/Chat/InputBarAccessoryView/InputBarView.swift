@@ -4,6 +4,12 @@ import SwiftUI
 
 var isLiquidGlassEnabled: Bool = if #available(iOS 26.0, *) { true } else { false }
 
+/// Layout the chat sets on the input bar from outside.
+final class InputBarLayout: ObservableObject {
+    /// How far the button row moves down into the bottom safe area.
+    @Published var bottomOffset: CGFloat = 0
+}
+
 // TODO: For animations and transitions we need to either rethink the intrinsicContentSize or embed this inside a SwiftUI view (aka rewrite chatviewcontroller to use SwiftUI)
 struct InputBarView: View {
     @StateObject var draft: DraftModel
@@ -11,9 +17,17 @@ struct InputBarView: View {
     @State private var imageViewId = UUID()
     weak var chatViewController: ChatViewController?
     var updateIntrinsicContentSize: () -> Void
+    @ObservedObject var layout: InputBarLayout
+
+    /// The space around the bar's content.
+    static let padding: CGFloat = 10
+
+    static var buttonSize: CGFloat {
+        isLiquidGlassEnabled ? 42 : 36
+    }
 
     var buttonSize: CGFloat {
-        isLiquidGlassEnabled ? 42 : 36
+        Self.buttonSize
     }
 
     /// This interactivity causes Menu buttons to not be tappable on iOS 27 (#3299).
@@ -125,8 +139,11 @@ struct InputBarView: View {
                 }
             }
         }
-        .padding(10)
+        .padding(.horizontal, Self.padding)
+        .padding(.top, Self.padding)
+        .padding(.bottom, Self.padding - layout.bottomOffset)
         .onChange(of: draft.text, perform: _updateIntrinsicContentSize)
+        .onChange(of: layout.bottomOffset, perform: _updateIntrinsicContentSize)
         .onChange(of: draft.quoteMessage?.id, perform: _updateIntrinsicContentSize)
         .onChange(of: draft.attachment, perform: _updateIntrinsicContentSize)
         .onChange(of: draft.isFieldFocused) {
