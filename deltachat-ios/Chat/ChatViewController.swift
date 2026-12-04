@@ -106,6 +106,14 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     /// Where the system places bottom bars, on iOS 27.1 and later.
     private var bottomBarLayoutGuide: UILayoutGuide?
 
+    /// The chat's own column, which message previews and their menus open in.
+    private lazy var previewContainerView: UIView = {
+        let previewContainerView = UIView()
+        previewContainerView.isUserInteractionEnabled = false
+        previewContainerView.translatesAutoresizingMaskIntoConstraints = false
+        return previewContainerView
+    }()
+
     private lazy var inputToolBarHost: UIViewController = {
         /// The InputBarView initializer uses @autoclosure for draft so this prevents chatvc leak
         let draft = self.draft
@@ -501,6 +509,14 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         NSLayoutConstraint.activate([
             pinbarContainerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             pinbarContainerView.widthAnchor.constraint(equalTo: view.widthAnchor),
+        ])
+
+        view.insertSubview(previewContainerView, aboveSubview: tableView)
+        NSLayoutConstraint.activate([
+            previewContainerView.topAnchor.constraint(equalTo: view.topAnchor),
+            previewContainerView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            previewContainerView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            previewContainerView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
         ])
 
         view.addSubview(toolbarContainerView)
@@ -2077,10 +2093,10 @@ extension ChatViewController {
         guard let cell = tableView.cellForRow(at: indexPath) as? BaseMessageCell,
               let messageSnapshotView = cell.messageBackgroundContainer.snapshotView(afterScreenUpdates: false) else { return nil }
 
-        let messageFrame = cell.messageBackgroundContainer.frame
-        let messageCenter = CGPoint(x: messageFrame.midX, y: messageFrame.midY)
-        let messageCenterInSuper = cell.convert(messageCenter, to: tableView)
-        let previewTarget = UIPreviewTarget(container: tableView, center: messageCenterInSuper)
+        let messageBounds = cell.messageBackgroundContainer.bounds
+        let messageCenter = CGPoint(x: messageBounds.midX, y: messageBounds.midY)
+        let messageCenterInSuper = cell.messageBackgroundContainer.convert(messageCenter, to: previewContainerView)
+        let previewTarget = UIPreviewTarget(container: previewContainerView, center: messageCenterInSuper)
 
         let parameters = UIPreviewParameters()
         parameters.backgroundColor = .clear
