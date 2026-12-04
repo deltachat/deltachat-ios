@@ -58,7 +58,7 @@ class BackupTransferViewController: UIViewController {
         contentStackView.setCustomSpacing(10, after: statusLine)
         contentStackView.setCustomSpacing(10, after: qrContentView)
         contentStackView.axis = .vertical
-        contentStackView.alignment = .center
+        contentStackView.alignment = .fill
 
         contentScrollView = UIScrollView()
         contentScrollView.translatesAutoresizingMaskIntoConstraints = false
@@ -99,7 +99,9 @@ class BackupTransferViewController: UIViewController {
                     }
                     return
                 }
-                let image = self.getQrImage(svg: self.dcBackupProvider?.getQrSvg())
+                let code = self.dcBackupProvider?.getQr()
+                let svg: String? = if let code { self.dcContext.createQRSVG(for: code) } else { nil }
+                let image = self.getQrImage(svg: svg)
                 self.qrContentView.image = image
                 self.activityIndicator.stopAnimating()
                 self.activityIndicator.isHidden = true
@@ -180,13 +182,6 @@ class BackupTransferViewController: UIViewController {
 
     // MARK: - setup
     private func setupSubviews() {
-        let qrDefaultWidth = qrContentView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, multiplier: 0.75)
-        qrDefaultWidth.priority = UILayoutPriority(500)
-        qrDefaultWidth.isActive = true
-        let qrMinWidth = qrContentView.widthAnchor.constraint(lessThanOrEqualToConstant: 260)
-        qrMinWidth.priority = UILayoutPriority(999)
-        qrMinWidth.isActive = true
-
         let constraints = [
             qrContentView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor, multiplier: 0.5),
 
