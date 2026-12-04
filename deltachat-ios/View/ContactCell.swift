@@ -21,6 +21,9 @@ class ContactCell: UITableViewCell {
     }
 
     weak var delegate: ContactCellDelegate?
+
+    /// Whether the cell sits in a sidebar column, where only pinned chats get their own background.
+    var usesSidebarBackground = false
     private let badgeSize: CGFloat = 54
     private let imgSize: CGFloat = 20
 
@@ -363,9 +366,9 @@ class ContactCell: UITableViewCell {
                 titleLabel.attributedText = cellViewModel.title.boldAt(indexes: cellViewModel.titleHighlightIndexes, fontSize: titleLabel.font.pointSize)
             }
             if visibility == DC_CHAT_VISIBILITY_PINNED {
-                backgroundColor = DcColors.deaddropBackground
+                backgroundColor = usesSidebarBackground ? .tertiarySystemBackground : DcColors.deaddropBackground
             } else {
-                backgroundColor = DcColors.contactCellBackgroundColor
+                backgroundColor = usesSidebarBackground ? .clear : DcColors.contactCellBackgroundColor
             }
             if let img = chat.profileImage {
                 resetBackupImage()

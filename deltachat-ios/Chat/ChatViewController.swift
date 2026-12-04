@@ -101,6 +101,11 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         return toolbarContainerView
     }()
 
+    private let inputBarLayout = InputBarLayout()
+
+    /// Where the system places bottom bars, on iOS 27.2 and later.
+    private var bottomBarLayoutGuide: UILayoutGuide?
+
     private lazy var inputToolBarHost: UIViewController = {
         /// The InputBarView initializer uses @autoclosure for draft so this prevents chatvc leak
         let draft = self.draft
@@ -112,7 +117,8 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
                 // eg. on removing a quote or an attachment while the keyboard is shown,
                 // there is a gap between input bar and keyboard otherwise
                 self?.inputToolBarHost.view.setNeedsUpdateConstraints()
-            })
+            },
+            layout: inputBarLayout)
         )
         if #available(iOS 16.0, *) {
             host.sizingOptions = [.intrinsicContentSize]
@@ -412,6 +418,9 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        if #available(iOS 27.2, *) {
+            bottomBarLayoutGuide = view.layoutGuide(for: .bar(onEdge: UIRectEdge.bottom))
+        }
         titleView.button.addTarget(self, action: #selector(chatProfilePressed), for: .primaryActionTriggered)
         view.addSubview(backgroundContainer)
         backgroundContainer.fillSuperview()
@@ -614,6 +623,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         toolbarHeight = toolbarContainerView.frame.height - view.keyboardLayoutGuide.layoutFrame.height
+        alignInputBarWithChatList()
 
         if tableView.bounds.size != lastTableViewBoundsSize {
             // - on the first layout, start at the bottom, with the newest message
@@ -624,6 +634,21 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             if wasScrolledToBottom {
                 scrollToBottom(animated: false)
             }
+        }
+    }
+
+    /// Lowers the input bar onto the row of the chat list's bottom toolbar while both show side by side.
+    private func alignInputBarWithChatList() {
+        var offset: CGFloat = 0
+        let isKeyboardShown = view.keyboardLayoutGuide.layoutFrame.height > view.safeAreaInsets.bottom + 1
+        if !isKeyboardShown, let bottomBarLayoutGuide, let splitViewController, !splitViewController.isCollapsed,
+           let chatListNavigation = splitViewController.viewController(for: .primary) as? UINavigationController,
+           (chatListNavigation.topViewController as? ChatListViewController)?.showsBottomToolbar == true {
+            let buttonRowMidY = view.bounds.maxY - view.safeAreaInsets.bottom - InputBarView.padding - InputBarView.buttonSize / 2
+            offset = min(max(0, bottomBarLayoutGuide.layoutFrame.midY - buttonRowMidY), view.safeAreaInsets.bottom)
+        }
+        if inputBarLayout.bottomOffset != offset {
+            inputBarLayout.bottomOffset = offset
         }
     }
 
