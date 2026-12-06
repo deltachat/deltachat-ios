@@ -141,15 +141,18 @@ private struct QRView: View {
     var body: some View {
         stack {
             if model.showReader {
-                QrCodeReaderView(addHints: nil, showTroubleshooting: false, delegate: vc).ignoresSafeArea().overlay {
-                    if #available(iOS 16.0, *) { // fontWeight is iOS 16+ and the viewfinder is not critical
-                        Image(systemName: "viewfinder")
-                            .resizable()
-                            .scaledToFit()
-                            .padding(40)
-                            .fontWeight(.ultraLight)
+                QrCodeReaderView(addHints: "", showTroubleshooting: false, delegate: vc)
+                    .ignoresSafeArea()
+                    .overlay {
+                        if #available(iOS 16.0, *) { // fontWeight is iOS 16+ and the viewfinder is not critical
+                            Image(systemName: "viewfinder")
+                                .resizable()
+                                .scaledToFit()
+                                .padding(50)
+                                .fontWeight(.ultraLight)
+                        }
                     }
-                }
+
             }
             VStack {
                 if let image = model.imageData {
