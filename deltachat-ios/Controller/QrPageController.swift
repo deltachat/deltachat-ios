@@ -83,9 +83,8 @@ private struct QrReadShowView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            QrCodeReaderView(addHints: nil, showTroubleshooting: false, delegate: delegate)
             let hint = String.localized("qrshow_join_contact_hint", dcContext.displayname ?? .localized("unnamed"))
-            QrView(dcContext: dcContext, qrCodeHint: hint).shadow(radius: 20)
+            QrView(dcContext: dcContext, qrCodeHint: hint)
         }.ignoresSafeArea()
     }
 }
