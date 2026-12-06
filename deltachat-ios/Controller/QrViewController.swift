@@ -172,7 +172,7 @@ private struct QRView: View {
                     }
                 }
             }
-            .frame(maxWidth: verticalSizeClass == .compact ? nil : .infinity, alignment: .center)
+            .frame(maxWidth: verticalSizeClass == .compact ? nil : .infinity, maxHeight: .infinity, alignment: .center)
             .background(Color(uiColor: .secondarySystemBackground))
             .modifier { view in
                 if #available(iOS 16.0, *), model.showReader {
