@@ -348,7 +348,7 @@ class ChatListViewController: UITableViewController {
     }
 
     @objc func didPressQrCode() {
-        navigationController?.pushViewController(QrPageController(dcAccounts: dcAccounts), animated: true)
+        view.window?.appCoordinator?.presentQrCodeController()
     }
 
     @objc func cancelButtonPressed() {

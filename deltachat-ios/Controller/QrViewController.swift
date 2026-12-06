@@ -4,24 +4,11 @@ import DcCore
 import SDWebImageSVGCoder
 import SDWebImageSwiftUI
 
-struct QrView: UIViewControllerRepresentable {
-    let dcContext: DcContext
-    var chatId: Int = 0
-    var qrCodeHint: String = ""
-
-    func makeUIViewController(context: Context) -> QrViewController {
-        QrViewController(dcContext: dcContext, chatId: chatId, qrCodeHint: qrCodeHint)
-    }
-
-    func updateUIViewController(_ uiViewController: QrViewController, context: Context) {}
-}
-
 class QrViewController: UIViewController {
     private let dcContext: DcContext
     private let chatId: Int
     private let model: QRViewModel
 
-    // Only relevant for group profiles. For QR-Code-Tab, this gets handled by QrPageController
     private lazy var moreButton = UIBarButtonItem(
         image: UIImage(systemName: .ellipsisNavigation()),
         menu: UIMenu { [weak self] in
@@ -40,7 +27,7 @@ class QrViewController: UIViewController {
                     self?.share()
                 }
                 UIAction(title: String.localized("menu_copy_to_clipboard"), image: UIImage(systemName: "document.on.document")) { [weak self] _ in
-                    self?.copyToClipboard()
+                    UIPasteboard.general.url = self?.model.qr
                 }
 
             }
@@ -50,14 +37,23 @@ class QrViewController: UIViewController {
         }
     )
 
-    init(dcContext: DcContext, chatId: Int = 0, qrCodeHint: String = "") {
+    init(dcContext: DcContext, chatId: Int = 0) {
         self.dcContext = dcContext
         self.chatId = chatId
-        self.model = QRViewModel(qrCodeHint: qrCodeHint, imageData: nil, qr: nil, showReader: chatId == 0)
+        let qrCodeHint = if chatId == 0 {
+            String.localized("qrshow_join_contact_hint", dcContext.displayname ?? .localized("unnamed"))
+        } else {
+            String.localized("qrshow_join_group_hint", dcContext.getChat(chatId: chatId).name)
+        }
+        self.model = QRViewModel(
+            qrCodeHint: qrCodeHint,
+            imageData: dcContext.getSecurejoinQrSVG(chatId: chatId)?.data(using: .utf8),
+            qr: dcContext.getSecurejoinQr(chatId: chatId).flatMap(URL.init(string:)),
+            showReader: chatId == 0
+        )
         super.init(nibName: nil, bundle: nil)
-        updateModel()
 
-        let host = UIHostingController(rootView: AAQRView(vc: self, model: model))
+        let host = UIHostingController(rootView: QRView(vc: self, model: model))
         addChild(host)
         view.addSubview(host.view)
         host.didMove(toParent: self)
@@ -70,24 +66,20 @@ class QrViewController: UIViewController {
 
     required init?(coder _: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func updateModel() {
-        model.imageData = dcContext.getSecurejoinQrSVG(chatId: chatId)?.data(using: .utf8)
-        model.qr = dcContext.getSecurejoinQr(chatId: chatId).flatMap(URL.init(string:))
+    private func share() {
+        guard let inviteLink = model.qr else { return }
+        Utils.share(url: inviteLink, parentViewController: self, sourceItem: moreButton)
     }
 
-    // MARK: - Actions
-
-    func share() {
-        if let inviteLink = Utils.getInviteLink(context: dcContext, chatId: chatId) {
-            Utils.share(url: inviteLink, parentViewController: self, sourceItem: moreButton)
-        }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        let isBeingPresented = navigationController?.isBeingPresented ?? isBeingPresented
+        navigationItem.leftBarButtonItem = isBeingPresented ? UIBarButtonItem(systemItem: .close, primaryAction: UIAction { [weak self] _ in
+            self?.dismiss(animated: true)
+        }) : nil
     }
 
-    func copyToClipboard() {
-        UIPasteboard.general.string = Utils.getInviteLink(context: dcContext, chatId: chatId)
-    }
-
-    func withdrawQrCode() {
+    private func withdrawQrCode() {
         let chat = dcContext.getChat(chatId: chatId)
         let title = if chatId == 0 {
             String.localized("withdraw_verifycontact_explain")
@@ -101,8 +93,7 @@ class QrViewController: UIViewController {
         alert.addAction(UIAlertAction(title: String.localized("withdraw_qr_code"), style: .destructive, handler: { [weak self] _ in
             guard let self, let code = dcContext.getSecurejoinQr(chatId: self.chatId) else { return }
             _ = dcContext.setConfigFromQR(qrCode: code)
-            updateModel()
-            navigationController?.popViewController(animated: true)
+            dismiss(animated: true)
         }))
         present(alert, animated: true)
     }
@@ -111,13 +102,13 @@ class QrViewController: UIViewController {
 // MARK: - QRCodeDelegate
 extension QrViewController: QrCodeReaderDelegate {
     func handleQrCode(_ qrCode: String) {
-        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate, let navigationController else { return }
-        navigationController.popToRootViewController(animated: false)
-        appDelegate.appCoordinator.coordinate(qrCode: qrCode, from: navigationController)
+        guard let appCoordinator = view.window?.appCoordinator, let navigationController else { return }
+        dismiss(animated: true)
+        appCoordinator.coordinate(qrCode: qrCode, from: navigationController)
     }
 }
 
-class QRViewModel: ObservableObject {
+private class QRViewModel: ObservableObject {
     @Published var qrCodeHint: String
     @Published var imageData: Data?
     @Published var qr: URL?
@@ -131,7 +122,7 @@ class QRViewModel: ObservableObject {
     }
 }
 
-struct AAQRView: View {
+private struct QRView: View {
     weak var vc: QrViewController?
     @ObservedObject var model: QRViewModel
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -147,7 +138,7 @@ struct AAQRView: View {
     var body: some View {
         stack {
             if model.showReader {
-                QrCodeReaderView(addHints: nil, showTroubleshooting: false, delegate: vc).overlay {
+                QrCodeReaderView(addHints: nil, showTroubleshooting: false, delegate: vc).ignoresSafeArea().overlay {
                     if #available(iOS 16.0, *) { // fontWeight is iOS 16+ and the viewfinder is not critical
                         Image(systemName: "viewfinder")
                             .resizable()

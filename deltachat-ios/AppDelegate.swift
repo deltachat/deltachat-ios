@@ -12,6 +12,7 @@ let logger = getDcLogger()
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     private let dcAccounts = DcAccounts.shared
+    @available(*, deprecated, renamed: "view.window.appCoordinator", message: "Get the coordinator through the UIWindow instead so in the future we can transition to multi scene")
     var appCoordinator: AppCoordinator!
     var locationManager: LocationManager!
     var notificationManager: NotificationManager!

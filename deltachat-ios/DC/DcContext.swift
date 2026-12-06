@@ -349,12 +349,9 @@ public class DcContext {
     }
 
     public func getSecurejoinQr(chatId: Int) -> String? {
-        if let cString = dc_get_securejoin_qr(self.contextPointer, UInt32(chatId)) {
-            let swiftString = String(cString: cString)
-            dc_str_unref(cString)
-            return swiftString
-        }
-        return nil
+        guard let cString = dc_get_securejoin_qr(contextPointer, UInt32(chatId)) else { return nil }
+        defer { dc_str_unref(cString) }
+        return String(cString: cString)
     }
 
     public static func mayBeValidAddr(email: String) -> Bool {
@@ -363,19 +360,14 @@ public class DcContext {
 
     public func createQRSVG(for payload: String) -> String? {
         guard let cString = dc_create_qr_svg(payload) else { return nil }
-
-        let swiftString = String(cString: cString)
-        dc_str_unref(cString)
-        return swiftString
+        defer { dc_str_unref(cString) }
+        return String(cString: cString)
     }
 
     public func getSecurejoinQrSVG(chatId: Int) -> String? {
-        if let cString = dc_get_securejoin_qr(contextPointer, UInt32(chatId)) {
-            let swiftString = String(cString: cString)
-            dc_str_unref(cString)
-            return createQRSVG(for: swiftString)
-        }
-        return nil
+        guard let cString = dc_get_securejoin_qr(contextPointer, UInt32(chatId)) else { return nil }
+        defer { dc_str_unref(cString) }
+        return createQRSVG(for: String(cString: cString))
     }
 
     public func joinSecurejoin(qrCode: String) -> Int {
@@ -399,21 +391,17 @@ public class DcContext {
     }
 
     public func getInfo() -> String {
-        if let cString = dc_get_info(contextPointer) {
-            let info = String(cString: cString)
-            dc_str_unref(cString)
-            return info
-        }
-        return "ErrGetInfo"
+        guard let cString = dc_get_info(contextPointer) else { return "ErrGetInfo" }
+        defer { dc_str_unref(cString) }
+        return String(cString: cString)
     }
 
     public func getContactEncrInfo(contactId: Int) -> String {
-        if let cString = dc_get_contact_encrinfo(contextPointer, UInt32(contactId)) {
-            let switftString = String(cString: cString)
-            dc_str_unref(cString)
-            return switftString
+        guard let cString = dc_get_contact_encrinfo(contextPointer, UInt32(contactId)) else {
+            return "ErrGetContactEncrInfo"
         }
-        return "ErrGetContactEncrInfo"
+        defer { dc_str_unref(cString) }
+        return String(cString: cString)
     }
 
     public func getConnectivity() -> Int32 {
@@ -421,10 +409,9 @@ public class DcContext {
     }
 
     public func getConnectivityHtml() -> String {
-        guard let cString = dc_get_connectivity_html(contextPointer) else { return ""}
-        let swiftString = String(cString: cString)
-        dc_str_unref(cString)
-        return swiftString
+        guard let cString = dc_get_connectivity_html(contextPointer) else { return "" }
+        defer { dc_str_unref(cString) }
+        return String(cString: cString)
     }
 
     public func setStockTranslation(id: Int32, localizationKey: String) {
@@ -444,9 +431,8 @@ public class DcContext {
 
     public func getFreshMessagesCount() -> Int {
         let arr = dc_get_fresh_msgs(contextPointer)
-        let cnt = dc_array_get_cnt(arr)
-        dc_array_unref(arr)
-        return cnt
+        defer { dc_array_unref(arr) }
+        return dc_array_get_cnt(arr)
     }
 
     public func markSeenMessages(messageIds: [UInt32]) {
@@ -456,20 +442,19 @@ public class DcContext {
     }
 
     public func getMsgInfo(msgId: Int) -> String {
-        if let cString = dc_get_msg_info(self.contextPointer, UInt32(msgId)) {
-            let swiftString = String(cString: cString)
-            dc_str_unref(cString)
-            return swiftString
+        guard let cString = dc_get_msg_info(contextPointer, UInt32(msgId)) else {
+            return "ErrGetMsgInfo"
         }
-        return "ErrGetMsgInfo"
+        defer { dc_str_unref(cString) }
+        return String(cString: cString)
     }
 
     public func getMsgHtml(msgId: Int) -> String {
-        guard let cString = dc_get_msg_html(self.contextPointer, UInt32(msgId)) else { return "" }
-        let swiftString = String(cString: cString)
-        dc_str_unref(cString)
-        return swiftString
+        guard let cString = dc_get_msg_html(contextPointer, UInt32(msgId)) else { return "" }
+        defer { dc_str_unref(cString) }
+        return String(cString: cString)
     }
+
     public func getMessageReadReceipts(messageId: Int) -> [(contactId: Int32, timestamp: Double)] {
         struct MessageReadReceipt: Decodable {
             let contactId: Int32

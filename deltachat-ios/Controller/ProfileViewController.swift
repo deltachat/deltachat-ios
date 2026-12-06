@@ -426,9 +426,8 @@ class ProfileViewController: UITableViewController {
     }
 
     private func showQrCodeInvite(chatId: Int) {
-        guard let chat else { return }
-        let hint = String.localizedStringWithFormat(String.localized("qrshow_join_group_hint"), chat.name)
-        navigationController?.pushViewController(QrViewController(dcContext: dcContext, chatId: chatId, qrCodeHint: hint), animated: true)
+        guard chatId != 0 else { return }
+        navigationController?.pushViewController(QrViewController(dcContext: dcContext, chatId: chatId), animated: true)
     }
 
     private func showContactDetail(of contactId: Int) {

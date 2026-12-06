@@ -147,11 +147,11 @@ class QrCodeReaderController: UIViewController {
         view.addSubview(infoLabel)
         infoLabel.translatesAutoresizingMaskIntoConstraints = false
         infoLabelBottomConstraint = infoLabel.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -10)
-        infoLabelCenterConstraint = infoLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+        infoLabelCenterConstraint = infoLabel.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor)
         infoLabelBottomConstraint?.isActive = true
         NSLayoutConstraint.activate([
-            infoLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 5),
-            infoLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -5),
+            infoLabel.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 5),
+            infoLabel.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -5),
         ])
     }
     
