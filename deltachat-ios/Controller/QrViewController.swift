@@ -9,6 +9,10 @@ class QrViewController: UIViewController {
     private let chatId: Int
     private let model: QRViewModel
 
+    private lazy var closeButton = UIBarButtonItem(systemItem: .close, primaryAction: UIAction { [weak self] _ in
+        self?.dismiss(animated: true)
+    })
+
     private lazy var moreButton = UIBarButtonItem(
         image: UIImage(systemName: .ellipsisNavigation()),
         menu: UIMenu { [weak self] in
@@ -60,7 +64,7 @@ class QrViewController: UIViewController {
         host.view.fillSuperview()
         host.view.clipsToBounds = true
 
-        title = String.localized("qrshow_title")
+        title = String.localized(model.showReader ? "qrscan_title" : "qrshow_title")
         navigationItem.rightBarButtonItem = moreButton
     }
 
@@ -74,9 +78,8 @@ class QrViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let isBeingPresented = navigationController?.isBeingPresented ?? isBeingPresented
-        navigationItem.leftBarButtonItem = isBeingPresented ? UIBarButtonItem(systemItem: .close, primaryAction: UIAction { [weak self] _ in
-            self?.dismiss(animated: true)
-        }) : nil
+        let isFirstVC = navigationController?.viewControllers.first == self
+        navigationItem.leftBarButtonItem = isBeingPresented && isFirstVC ? closeButton : nil
     }
 
     private func withdrawQrCode() {
@@ -171,6 +174,16 @@ private struct QRView: View {
             }
             .frame(maxWidth: verticalSizeClass == .compact ? nil : .infinity, alignment: .center)
             .background(Color(uiColor: .secondarySystemBackground))
+            .modifier { view in
+                if #available(iOS 16.0, *), model.showReader {
+                    view.containerShape(UnevenRoundedRectangle(
+                        topLeadingRadius: 30,
+                        bottomLeadingRadius: verticalSizeClass == .compact ? 30 : 0,
+                        topTrailingRadius: verticalSizeClass == .compact ? 0 : 30,
+                        style: .continuous
+                    )).padding(verticalSizeClass == .compact ? .leading : .top, -30)
+                }
+            }
             .shadow(radius: 20)
         }
     }
