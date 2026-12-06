@@ -17,8 +17,10 @@ class QrViewController: UIViewController {
         image: UIImage(systemName: .ellipsisNavigation()),
         menu: UIMenu { [weak self] in
             if self?.model.showReader == true {
-                UIAction(title: String.localized("paste_from_clipboard"), image: UIImage(systemName: "doc.on.clipboard")) { [weak self] _ in
-                    self?.handleQrCode(UIPasteboard.general.string ?? "")
+                if UIPasteboard.general.hasStrings || UIPasteboard.general.hasURLs {
+                    UIAction(title: String.localized("paste_from_clipboard"), image: UIImage(systemName: "doc.on.clipboard")) { [weak self] _ in
+                        self?.handleQrCode(UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString ?? "")
+                    }
                 }
                 if self?.dcContext.forceEncryption == false {
                     UIAction(title: String.localized("menu_new_classic_contact"), image: UIImage(systemName: "highlighter")) { [weak self] _ in
@@ -105,9 +107,10 @@ class QrViewController: UIViewController {
 // MARK: - QRCodeDelegate
 extension QrViewController: QrCodeReaderDelegate {
     func handleQrCode(_ qrCode: String) {
-        guard let appCoordinator = view.window?.appCoordinator, let navigationController else { return }
-        dismiss(animated: true)
-        appCoordinator.coordinate(qrCode: qrCode, from: navigationController)
+        guard let appCoordinator = view.window?.appCoordinator else { return }
+        dismiss(animated: true) {
+            appCoordinator.coordinate(qrCode: qrCode, from: appCoordinator.navigationController)
+        }
     }
 }
 
@@ -152,7 +155,6 @@ private struct QRView: View {
                                 .fontWeight(.ultraLight)
                         }
                     }
-
             }
             VStack {
                 if let image = model.imageData {
@@ -185,7 +187,7 @@ private struct QRView: View {
                         topTrailingRadius: verticalSizeClass == .compact ? 0 : 30,
                         style: .continuous
                     )).padding(verticalSizeClass == .compact ? .leading : .top, -30)
-                }
+                } else { view }
             }
             .shadow(radius: 20)
         }
