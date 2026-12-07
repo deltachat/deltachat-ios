@@ -163,7 +163,6 @@ private struct QRView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                         .scaledToFit()
                         .accessibilityHint(model.qrCodeHint)
-                        .shadow(radius: 30)
                         .padding(30)
                 }
                 if let qr = model.qr {
