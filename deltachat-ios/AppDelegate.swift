@@ -5,7 +5,7 @@ import UserNotifications
 import DcCore
 import SDWebImageWebPCoder
 import Intents
-import SDWebImageSVGCoder
+import SDWebImageSVGKitPlugin
 
 let logger = getDcLogger()
 
@@ -70,7 +70,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         UNUserNotificationCenter.current().delegate = self
 
         SDImageCodersManager.shared.addCoder(SDImageWebPCoder.shared)
-        SDImageCodersManager.shared.addCoder(SDImageSVGCoder.shared)
+        SDImageCodersManager.shared.addCoder(SDImageSVGKCoder.shared)
 
         dcAccounts.openDatabase(writeable: true)
         migrateToDcAccounts()

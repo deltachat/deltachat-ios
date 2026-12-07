@@ -1,7 +1,6 @@
 import Foundation
 import SwiftUI
 import DcCore
-import SDWebImageSVGCoder
 import SDWebImageSwiftUI
 
 class QrViewController: UIViewController {

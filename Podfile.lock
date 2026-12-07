@@ -1,4 +1,7 @@
 PODS:
+  - CocoaLumberjack (3.10.0):
+    - CocoaLumberjack/Core (= 3.10.0)
+  - CocoaLumberjack/Core (3.10.0)
   - libwebp (1.3.2):
     - libwebp/demux (= 1.3.2)
     - libwebp/mux (= 1.3.2)
@@ -17,13 +20,16 @@ PODS:
   - SDWebImage (5.20.0):
     - SDWebImage/Core (= 5.20.0)
   - SDWebImage/Core (5.20.0)
-  - SDWebImageSVGCoder (1.8.0):
-    - SDWebImage/Core (~> 5.6)
+  - SDWebImageSVGKitPlugin (1.4.0):
+    - SDWebImage/Core (~> 5.10)
+    - SVGKit (~> 3.0)
   - SDWebImageSwiftUI (2.2.7):
     - SDWebImage (~> 5.10)
   - SDWebImageWebPCoder (0.14.6):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.17)
+  - SVGKit (3.1.1):
+    - CocoaLumberjack (~> 3.0)
   - SwiftFormat/CLI (0.55.3)
   - SwiftLint (0.57.1)
   - WebRTC-lib (140.0.0)
@@ -33,20 +39,22 @@ DEPENDENCIES:
   - ReachabilitySwift
   - SCSiriWaveformView
   - SDWebImage
-  - SDWebImageSVGCoder
+  - SDWebImageSVGKitPlugin
   - SDWebImageSwiftUI
   - SDWebImageWebPCoder
+  - SVGKit (from `https://github.com/SVGKit/SVGKit.git`, branch `3.x`)
   - SwiftFormat/CLI
   - SwiftLint
   - WebRTC-lib (= 140.0.0)
 
 SPEC REPOS:
   trunk:
+    - CocoaLumberjack
     - libwebp
     - ReachabilitySwift
     - SCSiriWaveformView
     - SDWebImage
-    - SDWebImageSVGCoder
+    - SDWebImageSVGKitPlugin
     - SDWebImageSwiftUI
     - SDWebImageWebPCoder
     - SwiftFormat
@@ -57,25 +65,33 @@ EXTERNAL SOURCES:
   MCEmojiPicker:
     :branch: main
     :git: https://github.com/deltachat/MCEmojiPicker
+  SVGKit:
+    :branch: 3.x
+    :git: https://github.com/SVGKit/SVGKit.git
 
 CHECKOUT OPTIONS:
   MCEmojiPicker:
     :commit: a94d61d273847209758c3e8736e61f1d622ec01a
     :git: https://github.com/deltachat/MCEmojiPicker
+  SVGKit:
+    :commit: b356afa352ded7a4ff932069d75bae0c14769d47
+    :git: https://github.com/SVGKit/SVGKit.git
 
 SPEC CHECKSUMS:
+  CocoaLumberjack: 12545b2899dcaeec69b82c27b174042259c1ec27
   libwebp: 1786c9f4ff8a279e4dac1e8f385004d5fc253009
   MCEmojiPicker: d24f72731881c05143870eefff52f586d493b982
   ReachabilitySwift: 32793e867593cfc1177f5d16491e3a197d2fccda
   SCSiriWaveformView: 016392911fb442c17d6dbad68e666edb13193c02
   SDWebImage: 73c6079366fea25fa4bb9640d5fb58f0893facd8
-  SDWebImageSVGCoder: 8e10c8f6cc879c7dfb317b284e13dd589379f01c
+  SDWebImageSVGKitPlugin: 7542dd07c344ec3415ded0461a1161a6f087e0c9
   SDWebImageSwiftUI: 65a2c8b4b0d9577f2e11556cb163cc4613b9ee54
   SDWebImageWebPCoder: e38c0a70396191361d60c092933e22c20d5b1380
+  SVGKit: 24cad5f1d451c3d546768d79c5061e01fd7421ea
   SwiftFormat: 2f3558ca02842dcd3fd970360d2d4054bd21624a
   SwiftLint: 92196976e597b9afec5dbe374810103e6c1d9d7c
   WebRTC-lib: e8f92db5eb92633d956b19937b9021caacedc043
 
-PODFILE CHECKSUM: 2b040d003b4b769183f82ee99f6cb1759870c9b4
+PODFILE CHECKSUM: 9c00dc924c79515bf63d234e8ef987e31bb80856
 
 COCOAPODS: 1.16.2

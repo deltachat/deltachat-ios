@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import DcCore
-import SDWebImageSVGCoder
+import SDWebImageSVGKitPlugin
 
 class BackupTransferViewController: UIViewController {
 
@@ -213,7 +213,7 @@ class BackupTransferViewController: UIViewController {
         guard let svg else { return nil }
 
         let svgData = svg.data(using: .utf8)
-        return SDImageSVGCoder.shared.decodedImage(with: svgData, options: [:])
+        return SDImageSVGKCoder.shared.decodedImage(with: svgData, options: [:])
     }
 
     private func showLastErrorAlert(_ errorContext: String) {
