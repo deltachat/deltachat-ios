@@ -188,6 +188,7 @@ private struct QRView: View {
                     )).padding(verticalSizeClass == .compact ? .leading : .top, -30)
                 } else { view }
             }
+            .shadow(radius: 20)
         }
     }
 }
