@@ -71,16 +71,16 @@ class QrViewController: UIViewController {
 
     required init?(coder _: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    private func share() {
-        guard let inviteLink = model.qr else { return }
-        Utils.share(url: inviteLink, parentViewController: self, sourceItem: moreButton)
-    }
-
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let isBeingPresented = navigationController?.isBeingPresented ?? isBeingPresented
         let isFirstVC = navigationController?.viewControllers.first == self
         navigationItem.leftBarButtonItem = isBeingPresented && isFirstVC ? closeButton : nil
+    }
+
+    private func share() {
+        guard let inviteLink = model.qr else { return }
+        Utils.share(url: inviteLink, parentViewController: self, sourceItem: moreButton)
     }
 
     private func withdrawQrCode() {
