@@ -176,18 +176,21 @@ private struct QRView: View {
                 }
             }
             .frame(maxWidth: verticalSizeClass == .compact ? nil : .infinity, maxHeight: .infinity, alignment: .center)
-            .background(Color(uiColor: .secondarySystemBackground))
             .modifier { view in
                 if #available(iOS 16.0, *), model.showReader {
-                    view.containerShape(UnevenRoundedRectangle(
-                        topLeadingRadius: 30,
-                        bottomLeadingRadius: verticalSizeClass == .compact ? 30 : 0,
-                        topTrailingRadius: verticalSizeClass == .compact ? 0 : 30,
-                        style: .continuous
-                    )).padding(verticalSizeClass == .compact ? .leading : .top, -30)
-                } else { view }
+                    view.background {
+                        UnevenRoundedRectangle(
+                            topLeadingRadius: 30,
+                            bottomLeadingRadius: verticalSizeClass == .compact ? 30 : 0,
+                            topTrailingRadius: verticalSizeClass == .compact ? 0 : 30,
+                            style: .continuous
+                        )
+                        .fill(Color(uiColor: .secondarySystemBackground))
+                        .shadow(radius: 20)
+                        .ignoresSafeArea()
+                    }.padding(verticalSizeClass == .compact ? .leading : .top, -30)
+                } else { view.background(Color(uiColor: .secondarySystemBackground)) }
             }
-            .shadow(radius: 20)
         }
     }
 }
