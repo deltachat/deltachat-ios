@@ -151,7 +151,7 @@ private struct QRView: View {
                                 .scaledToFit()
                                 .padding(50)
                                 .fontWeight(.ultraLight)
-                                .tint(.white)
+                                .foregroundStyle(.white)
                         }
                     }
             }
