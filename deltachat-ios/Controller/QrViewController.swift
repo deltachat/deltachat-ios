@@ -64,7 +64,7 @@ class QrViewController: UIViewController {
         host.view.fillSuperview()
         host.view.clipsToBounds = true
 
-        title = String.localized(model.showReader ? "qrscan_title" : "qrshow_title")
+        title = model.showReader ? nil : String.localized("qrshow_title")
         navigationItem.rightBarButtonItem = moreButton
     }
 
