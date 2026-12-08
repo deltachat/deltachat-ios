@@ -306,11 +306,11 @@ class ProfileViewController: UITableViewController {
         let subtitle: String?
         if let chat {
             if isOutBroadcast {
-                subtitle = String.localized(stringID: "n_recipients", parameter: chat.getContactIds(dcContext).count)
+                subtitle = String.localized("n_recipients", chat.getContactIds(dcContext).count)
             } else if isGroup {
                 let chatContactIds = chat.getContactIds(dcContext)
                 if chatContactIds.count > 1 || chatContactIds.contains(Int(DC_CONTACT_ID_SELF)) {
-                    subtitle = String.localized(stringID: "n_members", parameter: chatContactIds.count)
+                    subtitle = String.localized("n_members", chatContactIds.count)
                 } else {
                     // do not show misleading "1 member" in case securejoin has not finished
                     subtitle = nil
@@ -426,9 +426,8 @@ class ProfileViewController: UITableViewController {
     }
 
     private func showQrCodeInvite(chatId: Int) {
-        guard let chat else { return }
-        let hint = String.localizedStringWithFormat(String.localized("qrshow_join_group_hint"), chat.name)
-        navigationController?.pushViewController(QrViewController(dcContext: dcContext, chatId: chatId, qrCodeHint: hint), animated: true)
+        guard chatId != 0 else { return }
+        navigationController?.pushViewController(QrViewController(dcContext: dcContext, chatId: chatId), animated: true)
     }
 
     private func showContactDetail(of contactId: Int) {

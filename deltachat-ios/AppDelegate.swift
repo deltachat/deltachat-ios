@@ -12,6 +12,7 @@ let logger = getDcLogger()
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     private let dcAccounts = DcAccounts.shared
+    @available(*, deprecated, renamed: "view.window.appCoordinator", message: "Get the coordinator through the UIWindow instead so in the future we can transition to multi scene")
     var appCoordinator: AppCoordinator!
     var locationManager: LocationManager!
     var notificationManager: NotificationManager!
@@ -68,10 +69,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         UserDefaults.setMainIoRunning()
         UNUserNotificationCenter.current().delegate = self
 
-        let webPCoder = SDImageWebPCoder.shared
-        SDImageCodersManager.shared.addCoder(webPCoder)
-        let svgCoder = SDImageSVGKCoder.shared
-        SDImageCodersManager.shared.addCoder(svgCoder)
+        SDImageCodersManager.shared.addCoder(SDImageWebPCoder.shared)
+        SDImageCodersManager.shared.addCoder(SDImageSVGKCoder.shared)
 
         dcAccounts.openDatabase(writeable: true)
         migrateToDcAccounts()

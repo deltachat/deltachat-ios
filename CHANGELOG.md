@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Mini Apps can now be minimized so they continue running while you chat
+- Improved QR code scanner and invite QR code screen
 - On iOS 26+, "Search" and "New Chat" are at the bottom, within thumb reach
 - "QR code" and the new "⋯" menu with "Settings" are now at the top right
 - Image edits are now applied in the draft preview

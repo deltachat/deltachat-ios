@@ -196,7 +196,7 @@ class AppCoordinator: NSObject {
 
         let selectAlert = UIAlertController(
             title: String.localized("proxy_use_proxy"),
-            message: String.localized(stringID: "proxy_use_proxy_confirm", parameter: host),
+            message: String.localized("proxy_use_proxy_confirm", host),
             preferredStyle: .alert
         )
 
@@ -442,13 +442,22 @@ class AppCoordinator: NSObject {
     }
 
     func presentQrCodeController() {
-        navigationController.setViewControllers([navigationController.viewControllers[0], QrPageController(dcAccounts: dcAccounts)], animated: true)
         presentChatsController()
+        let qr = QrViewController(dcContext: dcAccounts.getSelected())
+        navigationController.present(UINavigationController(rootViewController: qr), animated: true)
     }
 
     func resetChatsController() {
         navigationController.setViewControllers([createChatListViewController()], animated: false)
         presentChatsController()
         NotificationManager.updateBadgeCounters()
+    }
+}
+
+extension UIWindow {
+    var appCoordinator: AppCoordinator? {
+        // TODO: In the future we should get the scene delegate and get the app coordinator from there
+        // Note that the following deprecation warning does not need to be fixed here
+        (UIApplication.shared.delegate as? AppDelegate)?.appCoordinator
     }
 }
