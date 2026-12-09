@@ -144,7 +144,7 @@
 // Title of reaction summary view. The placeholder will be replaced by the number of reactions.
 // Short form for "N Items Selected"
 "selected" = "Выбрано";
-"self" = "Я";
+"self" = "Вы";
 "draft" = "Черновик";
 "image" = "Изображение";
 // Used in summaries as "Draft: Reply", similar as "Draft: Image". Use a noun here, not a verb (not: "to reply")
@@ -279,9 +279,10 @@
 "menu_message_details" = "Информация о сообщении";
 "menu_copy_to_clipboard" = "Копировать в буфер обмена";
 "share_invite_link" = "Поделиться ссылкой-приглашением";
+// deprecated
 "share_invite_link_explain" = "Кто угодно, у кого есть эта ссылка, сможет просмотреть ваш профиль и начать с вами беседу. Делитесь ею только с теми людьми, которым вы доверяете.";
 "invite_friends" = "Пригласить друзей";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Свяжитесь со мной через Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Копировать выделенное";
 "menu_copy_link_to_clipboard" = "Копировать ссылку";
@@ -356,7 +357,7 @@
 "message_pinned_by_you" = "Вы закрепили сообщение";
 "message_pinned_by_other" = "Сообщение закреплено %1$@";
 "message_unpinned_by_you" = "Вы открепили сообщение";
-"message_unpinned_by_other" = "Сообщение откреплено %1$@";
+"message_unpinned_by_other" = "%1$@ открепляет сообщение";
 "ConversationFragment_quoted_message_not_found" = "Исходное сообщение не найдено";
 "reply_privately" = "Ответить лично";
 "source_code" = "Исходный код";
@@ -665,10 +666,10 @@
 "ask_send_files_to_chat" = "Отправить %1$d файла(ов) в \"%2$@\"?";
 "ask_send_files_to_selected_chats" = "Отправить %1$d файл(ов) в %2$d чата(ов)?";
 // Used in notifications when videos are being prepared before they are recoded
-"video_preparing" = "Подготовка медиа...";
+"video_preparing" = "Подготовка медиафайлов…";
 // Used in notifications when videos are being recoded for smaller sizes before sending
-"video_compressing" = "Сжатие видео...";
-"video_recode_busy" = "Другое видео все еще обрабатывается, пожалуйста подождите.";
+"video_compressing" = "Сжатие видео…";
+"video_recode_busy" = "Другое видео ещё обрабатывается, пожалуйста, подождите.";
 "share_text_multiple_chats" = "Отправить текст в %1$d чата(ов)?\n\n\"%2$@\"";
 "share_abort" = "Общий доступ прерван из-за отсутствия необходимых разрешений.";
 // preferences
@@ -690,8 +691,6 @@
 "pref_outgoing_worse" = "Низкое качество, экономия данных";
 "pref_vibrate" = "Вибрация";
 "pref_screen_security" = "Безопасность экрана";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Запрос на блокировку скриншотов в списке недавних и внутри приложения";
 "pref_screen_security_please_restart_hint" = "Перезапустите приложение для применения настроек безопасности экрана.";
 "pref_notifications" = "Уведомления";
 "pref_mention_notifications" = "Упоминания";
@@ -733,9 +732,9 @@
 "pref_backup" = "Резервное копирование";
 "pref_backup_explain" = "Резервное копирование чатов на внешний носитель";
 "pref_backup_export_explain" = "Резервная копия поможет вам восстановить данные на этом или на другом устройстве.\n\nРезервная копия содержит все сообщения, контакты и чаты, а также параметры сквозного шифрования Autocrypt. Храните файл резервной копии в безопасном месте или удалите его при первой возможности.";
-"pref_backup_export_this" = "Экспортировать профиль";
+"pref_backup_export_this" = "Экспортировать этот профиль";
 // the placeholder will be replaced by the number of profiles to export; the number is always larger than 1
-"pref_backup_export_all" = "Экспорт всех %1$d профилей";
+"pref_backup_export_all" = "Экспортировать все профили (%1$d)";
 // deprecated, use pref_backup_export_this instead
 "pref_backup_export_start_button" = "Начать резервное копирование";
 "pref_backup_written_to_x" = "Резервная копия успешно записана в \"%1$@\".";
@@ -935,7 +934,6 @@
 "qrshow_join_contact_title" = "QR-код приглашения";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Отсканируйте, чтобы начать чат с %1$@";
-"qrshow_join_contact_no_connection_toast" = "Нет соединения с интернетом, невозможно выполнить настройку QR-кода.";
 "set_name_and_avatar_explain" = "Укажите имя, которое будут видеть ваши контакты. Вы также можете установить изображение профиля.";
 "please_enter_name" = "Введите имя.";
 "qraccount_qr_code_cannot_be_used" = "Отсканированный QR-код не может быть использован для создания нового профиля.";
@@ -1015,6 +1013,8 @@
 "global_menu_help_about_desktop" = "О Delta Chat";
 "global_menu_file_open_desktop" = "Открыть Delta Chat";
 "global_menu_minimize_to_tray" = "Свернуть";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "Свернуть";
 "no_account_selected" = "Выберите или создайте новый профиль";
 "no_chat_selected_suggestion_desktop" = "Выберите или создайте новый чат";
 "write_message_desktop" = "Напишите сообщение";
@@ -1031,6 +1031,8 @@
 "export_backup_desktop" = "Экспорт резервной копии";
 "message_detail_sent_desktop" = "Отправлено";
 "message_detail_received_desktop" = "Получено";
+// Title for the time, a mini-app has received its last update
+"last_updated" = "Последнее обновление";
 "menu.view.developer.open.log.folder" = "Открыть папку журналов";
 "menu.view.developer.open.current.log.file" = "Открыть текущий файл журнала";
 "explain_desktop_minimized_disabled_tray_pref" = "Значок в системном трее нельзя отключить, поскольку Delta Chat был запущен с параметром --minimized.";

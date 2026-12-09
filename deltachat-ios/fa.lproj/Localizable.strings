@@ -227,9 +227,10 @@
 "menu_message_details" = "جزئیات پیام";
 "menu_copy_to_clipboard" = "رونوشت‌برداری در حافظه";
 "share_invite_link" = "اشتراک پیوند دعوت";
+// deprecated
 "share_invite_link_explain" = "هرکس با استفاده از این پیوند می‌تواند نمایهٔ شما را ببییند و یک گپ را با شما شروع کند. این را تنها به کسانی که اعتماد دارید بدهید.";
 "invite_friends" = "دعوت دوستان";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "تماس گرفتن با من در دلتاچت:\n %1$@";
 "menu_copy_selection_to_clipboard" = "رونوشت برداری از انتخاب شده";
 "menu_copy_link_to_clipboard" = "رونوشت برداری از لینک";
@@ -583,8 +584,6 @@
 "pref_outgoing_worse" = "بدترین‌ کیفیت، حجم کم";
 "pref_vibrate" = "لرزش";
 "pref_screen_security" = "امنیت صفحه";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "درخواست مسدود کردن عکس گرفتن از صفحه در لیست اخیر و درون نرم‌افزار";
 "pref_screen_security_please_restart_hint" = "برای اعمال کردن تنظیم‌های امنیت صفحه لطفا نرم‌افزار را بسته و دوباره باز کنید.";
 "pref_notifications" = "اعلان‌ها";
 "pref_mention_notifications" = "اشاره‌ها(منشن‌ها)";
@@ -809,7 +808,6 @@
 "qrshow_join_contact_title" = "کد دعوت کیوآر";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "برای ارتباط با %1$@ این را اسکن کنید.";
-"qrshow_join_contact_no_connection_toast" = "اتصال اینترنت نیست. نمیتوان نصب کد کیوآر را انجام داد. ";
 "set_name_and_avatar_explain" = "اسمی انتخاب کنید که مخاطبینتان با آن شما را بشناسند. می توانید برای خود عکسی هم انتخاب کنید.";
 "please_enter_name" = "لطفا یک نام وارد کنید.";
 "qraccount_qr_code_cannot_be_used" = "این کد کیوآر اسکن شده را نمی‌توان برای راه‌اندازی حساب جدید استفاده کرد. ";

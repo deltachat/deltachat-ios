@@ -383,8 +383,6 @@
 "pref_outgoing_worse" = "Χειρότερη ποιότητα, μικρό μέγεθος";
 "pref_vibrate" = "Δόνηση";
 "pref_screen_security" = "Ασφάλεια οθόνης";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Να μην επιτρέπεται η καταγραφή της οθόνης (screenshots) στη λίστα με τα πρόσφατα και μέσα στην εφαρμογή";
 "pref_screen_security_please_restart_hint" = "Για να εφαρμόσετε τη ρύθμιση ασφάλειας οθόνης, επανεκκινήστε την εφαρμογή.";
 "pref_notifications" = "Ειδοποιήσεις";
 "pref_notifications_show" = "Εμφάνιση";
@@ -559,7 +557,6 @@
 "qrshow_join_contact_title" = "Κωδικός Πρόσκλησης QR";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Σάρωση για συνομιλία με %1$@";
-"qrshow_join_contact_no_connection_toast" = "Δεν υπάρχει σύνδεση στο διαδίκτυο, δεν είναι δυνατή η ρύθμιση κωδικού QR.";
 "qraccount_qr_code_cannot_be_used" = "Ο σαρωμένος κωδικός QR δεν μπορεί να χρησιμοποιηθεί για τη δημιουργία νέου λογαριασμού.";
 // first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter.
 "secure_join_started" = "%1$@ σας προσκάλεσε να συμμετάσχετε σε αυτήν την ομάδα.\n\nΑναμονή για απάντηση από τη συσκευή του %2$@…";

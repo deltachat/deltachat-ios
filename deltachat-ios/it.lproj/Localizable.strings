@@ -279,9 +279,10 @@
 "menu_message_details" = "Informazioni Messaggio";
 "menu_copy_to_clipboard" = "Copia negli Appunti";
 "share_invite_link" = "Condividi Collegamento D\'Invito";
+// deprecated
 "share_invite_link_explain" = "Chiunque abbia questo collegamento può visualizzare il tuo profilo e iniziare una chat con te. Condividilo solo con persone di cui ti fidi.";
 "invite_friends" = "Invita Amici";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Contattami su Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Copia Selezione";
 "menu_copy_link_to_clipboard" = "Copia Collegamento";
@@ -690,8 +691,6 @@
 "pref_outgoing_worse" = "Qualità peggiore, dimensione ridotta";
 "pref_vibrate" = "Vibra";
 "pref_screen_security" = "Sicurezza Schermo";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Richiesta blocco delle schermate nella lista recenti e all\'interno dell\'app";
 "pref_screen_security_please_restart_hint" = "Per attivare la sicurezza dello schermo per piacere riavvia l\'app.";
 "pref_notifications" = "Notifiche";
 "pref_mention_notifications" = "Menzioni";
@@ -935,7 +934,6 @@
 "qrshow_join_contact_title" = "Codice QR Invito";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Scansionalo per chattare con %1$@";
-"qrshow_join_contact_no_connection_toast" = "Nessuna connessione internet, impossibile effettuare l\'impostazione tramite codice QR.";
 "set_name_and_avatar_explain" = "Imposta un nome che i tuoi contatti riconosceranno. Puoi anche impostare un\'immagine del profilo.";
 "please_enter_name" = "Per piacere inserisci un nome.";
 "qraccount_qr_code_cannot_be_used" = "Il codice QR scansionato non può essere utilizzato per creare un nuovo profilo.";
@@ -1015,6 +1013,8 @@
 "global_menu_help_about_desktop" = "Informazioni Delta Chat";
 "global_menu_file_open_desktop" = "Apri Delta Chat";
 "global_menu_minimize_to_tray" = "Minimizza";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "Sposta in Secondo Piano";
 "no_account_selected" = "Seleziona un profilo o creane uno nuovo";
 "no_chat_selected_suggestion_desktop" = "Seleziona una chat o crea una nuova chat";
 "write_message_desktop" = "Scrivi un messaggio";

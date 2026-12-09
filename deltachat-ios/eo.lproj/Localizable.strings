@@ -54,6 +54,8 @@
 "muted" = "Silentigita";
 "ephemeral_messages" = "Memviŝontaj mesaĝoj";
 "ephemeral_messages_hint" = "Aplikebla al ĉiuj anoj de tiu ĉi babilejo; ili ajnkaze povas kopii, konservi kaj plusendi mesaĝojn.";
+// Apply setting as "Disappearing Messages" for everyone
+"set_for_everyone" = "Agordu por ĉiuj";
 "save" = "Konservi";
 "chat" = "Babilo";
 "media" = "Aŭdovidaĵoj";
@@ -198,6 +200,18 @@
 "webxdc_store_url" = "Apelektila URL";
 "webxdc_store_url_explain" = "Se agordata, la URL estos uzata kiel apelektilo anstataŭ la defaŭlta";
 "webxdc_draft_hint" = "Tuŝeti \"Sendu\" por kunhavigi";
+// The placeholder is replaced by the name of a Mini App that wants to have microphone access.
+"webxdc_perm_ask_microphone" = "Ĉu permesi \"%1$@\" uzi vian mikrofonon?";
+// The placeholder is replaced by the name of a Mini App that wants to have camera access.
+"webxdc_perm_ask_camera" = "Ĉu permesi \"%1$@\" uzi vian kameraon? ";
+// The placeholder is replaced by the name of a Mini App that wants to have camera and microphone access.
+"webxdc_perm_ask_camera_microphone" = "Ĉu permesi \"%1$@\" uzi vian kameraon kaj mikrofonon?";
+// The placeholder is replaced by the name of a Mini App that wants to have access to the current location.
+"webxdc_perm_ask_location" = "Ĉu permesi \"%1$@\" aliri vian lokiĝon?";
+// The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors.
+"webxdc_perm_ask_sensors" = "Ĉu permesi \"%1$@\" aliri delokigajn sentilojn?";
+"webxdc_perm_denied_settings" = "Mankas permesojn por Delta Chat. Bonvole provizu la necesajn permesojn pri Delta Chat en la agordoj de Android.";
+"webxdc_perm_reset" = "Restarigu permesojn";
 "home" = "Hejmo";
 "games" = "Ludoj";
 "tools" = "Iloj";
@@ -217,6 +231,8 @@
 "purple" = "Purpura";
 "magenta" = "Malva";
 "white" = "Blanka";
+// Used to display some progress in percent. Placeholder will be replaced by a number, resulting in eg. "50%", which may be translated to "50 %" in French or "%50" in Turkish.
+"progress_percent" = "%1$d%%";
 "zoom" = "Grandeco";
 "small" = "Malgranda";
 "normal" = "Normala";
@@ -241,6 +257,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Kanala nomo";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+"email" = "Retpoŝto";
 // "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
 "new_email" = "Nova retpoŝtmesaĝo ";
 // the "Subject" of an email, use the term common in classic email apps
@@ -262,9 +279,10 @@
 "menu_message_details" = "Mesaĝ-detaloj";
 "menu_copy_to_clipboard" = "Kopii al tondujo";
 "share_invite_link" = "Kunhavigu invitigilon";
+// deprecated
 "share_invite_link_explain" = "Ajnulo per tiu ligilo povas rigardi vian profilon kaj eki babiladon kun vi. Kunhavigu nur kun fidindaj homoj.";
 "invite_friends" = "Invitu amikojn";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Kontaktu min per Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopii tion, kion vi elstarigis";
 "menu_copy_link_to_clipboard" = "Kopii Ligilon";
@@ -285,6 +303,8 @@
 "show_in_chat" = "Afiŝu en la babilejo";
 "show_app_in_chat" = "Montru apon en la babilejo";
 "menu_share" = "Kunhavigi";
+// "to allow," for example a permission
+"allow" = "Permesu";
 // Verb "to block sth." usually a mailing list or a contact, not a noun
 "block" = "Bloki";
 "menu_block_contact" = "Bloki kontakton";
@@ -427,16 +447,40 @@
 "chat_new_group_hint" = "Aliuloj vidos tiun ĉi grupon nur kiam vi estos sendita la unuan mesaĝon.";
 "chat_record_slide_to_cancel" = "Gliti por nuligi";
 "chat_record_explain" = "Tuŝadi por registri voĉan mesaĝon, maltuŝadi por sendi";
+"chat_no_chats_yet_title" = "Neniu babilo.\nPremu \"+\" por eki novan babilon.";
 "chat_all_archived" = "Ĉiuj babiloj enarĥivigitaj.\nPremu \"+\" por komenci novan babilon.";
 "chat_share_with_title" = "Kunhavigi kun";
 // Noun, shown as a placeholder for the message input bar (so if the user has not typed a message yet)
 "chat_input_placeholder" = "Mesaĝo";
 "chat_archived_label" = "Enarĥivigitaj";
+"chat_request_label" = "Peto";
 "chat_no_messages" = "Neniu mesaĝo.";
 "chat_self_talk_subtitle" = "Mesaĝoj senditaj al mi mem";
+"archive_empty_hint" = "Enarkivitaj babilejoj aperos ĉi tie.";
 // Action to add a message to "Saved Messages". The longer form (instead of "Save" only) is needed esp. on desktop to make clear this is not about saving a file to disk
 "save_message" = "Konservi";
 "saved_messages" = "Konservitaj mesaĝoj";
+"saved_messages_explain" = "Plusendu mesaĝojn ĉi tie por facila aliro\n\n• Prenu notojn aŭ voĉajn memorojn\n\n• Alkroĉu aŭdvidaĵojn por konservi ilin";
+// Should match "Saved" from "Saved messages"
+"saved" = "Konservita";
+"attachment_failed_to_load" = "La alkroĉaĵa ŝarĝo fiaskis";
+// For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
+"lock_recording" = "Fiksiĝemigu registradon";
+// mailing lists
+"mailing_list" = "Dissendolisto";
+// webxdc
+// "Start" button for an app
+"start_app" = "Lanĉu";
+// this is a warning that is shown when one tries to send something to a chat that is not yet accepted.
+"accept_request_first" = "Bonvole akceptu la babilan peton unue.";
+// title shown above a list of chats where one should be selected (eg. when sharing files from a webxdc). the placeholder will be replaced by a file name
+"send_file_to" = "Sendu \"%1$@\" al...";
+// title shown above a list contacts where one should be selected (eg. when a webxdc attempts to send a message to a chat)
+"send_message_to" = "Sendu mesaĝon al...";
+// punycode warning / labeled links
+"puny_code_warning_header" = "Suspektinda ligilo trovita";
+// placeholder contains the hostname converted to ascii
+"puny_code_warning_question" = "Ĉu vi certas viziti %1$@?";
 // search
 "search" = "Serĉi";
 "search_explain" = "Serĉi babilojn, kontaktojn, kaj mesaĝojn";
@@ -489,8 +533,6 @@
 "pref_enter_sends_explain" = "Premado de la Eniga klavo sendos mesaĝojn";
 "pref_vibrate" = "Vibrado";
 "pref_screen_security" = "Ekrana sekureco";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Neebligi ekrankopiojn en la listo de ĵus uzitaj aplikaĵoj kaj ene de la aplikaĵo mem";
 "pref_notifications" = "Sciigoj";
 "pref_notifications_show" = "Montri";
 "pref_notifications_priority" = "Prioritato";

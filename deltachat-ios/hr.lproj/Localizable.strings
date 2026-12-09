@@ -150,8 +150,6 @@
 "pref_enter_sends_explain" = "Pritisak na Enter će poslati tekst poruku";
 "pref_vibrate" = "Vibracija";
 "pref_screen_security" = "Sigurnost ekrana";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Onemogući snimanje ekrana na popisu nedavnih i unutar aplikacije";
 "pref_notifications" = "Obavijesti";
 "pref_notifications_show" = "Prikaži";
 "pref_notifications_priority" = "Prioritet";

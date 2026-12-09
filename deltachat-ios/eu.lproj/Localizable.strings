@@ -279,9 +279,10 @@
 "menu_message_details" = "Mezuaren xehetasunak";
 "menu_copy_to_clipboard" = "Kopiatu arbelera";
 "share_invite_link" = "Partekatu gonbidapen esteka";
+// deprecated
 "share_invite_link_explain" = "Esteka hau duen edonork ikus dezake zure profila eta txat bat hasi zurekin. Partekatu konfiantzazko pertsonekin bakarrik.";
 "invite_friends" = "Gonbidatu lagunak";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Jarri nirekin harremanetan Delta Chat bidez:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopiatu hautaketa";
 "menu_copy_link_to_clipboard" = "Kopiatu esteka";
@@ -690,8 +691,6 @@
 "pref_outgoing_worse" = "Kalitate txarragoa, tamaina txikia";
 "pref_vibrate" = "Bibratu";
 "pref_screen_security" = "Pantaila-segurtasuna";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Eskatu pantaila-argazkiak blokeatzea azkenen zerrendan eta aplikazio barruan.";
 "pref_screen_security_please_restart_hint" = "Pantailaren segurtasun-ezarpenak aplikatzeko berrabiarazi aplikazioa.";
 "pref_notifications" = "Jakinarazpenak";
 "pref_mention_notifications" = "Aipamenak";
@@ -935,7 +934,6 @@
 "qrshow_join_contact_title" = "QR gonbidapen-kodea";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Eskaneatu hau %1$@ erabiltzailearen kontaktua ezartzeko";
-"qrshow_join_contact_no_connection_toast" = "Ez dago Internet konexiorik, ezin da QR kode bidezko ezarpena aplikatu";
 "set_name_and_avatar_explain" = "Ezarri zure kontaktuak ezagutuko duten izen bat. Abatar bat ere ezar dezakezu.";
 "please_enter_name" = "Mesedez, sartu izen bat.";
 "qraccount_qr_code_cannot_be_used" = "Eskaneatutako QR kodea ezin da kontu berri bat ezartzeko erabili.";

@@ -354,8 +354,6 @@
 "pref_outgoing_worse" = "Pior qualidade, poupa em dados";
 "pref_vibrate" = "Vibrar";
 "pref_screen_security" = "Segurança do ecrã";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Bloquear capturas de ecrã na lista atualizada e no aplicativo";
 "pref_screen_security_please_restart_hint" = "Para aplicar a configuração de segurança do ecrã, reinicie o aplicativo.";
 "pref_notifications" = "Notificações";
 // Title for the "Calls" notification setting. This is a plural noun, not a verb.

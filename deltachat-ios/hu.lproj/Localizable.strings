@@ -223,9 +223,10 @@
 "menu_message_details" = "Üzenetinformáció";
 "menu_copy_to_clipboard" = "Másolás a vágólapra";
 "share_invite_link" = "Meghívási hivatkozás megosztása";
+// deprecated
 "share_invite_link_explain" = "Ezen a hivatkozáson keresztül bárki megtekintheti az Ön profilját, és csevegést kezdeményezhet Önnel. Csak olyan emberekkel ossza meg, akikben megbízik.";
 "invite_friends" = "Partnerek meghívása";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Lépjen kapcsolatba velem a Delta Chaten:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kiválasztott(ak) másolása";
 "menu_copy_link_to_clipboard" = "Hívatkozás másolása";
@@ -563,8 +564,6 @@
 "pref_outgoing_worse" = "Rosszabb minőség, kis méret";
 "pref_vibrate" = "Rezgés";
 "pref_screen_security" = "Képernyőbiztonság";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Képernyőképek készítésének megakadályozása a futó alkalmazások listájában és az alkalmazáson belül";
 "pref_screen_security_please_restart_hint" = "A képernyő biztonsági beállításának alkalmazásához indítsa újra az alkalmazást.";
 "pref_notifications" = "Értesítések";
 "pref_mention_notifications" = "Említések";
@@ -774,7 +773,6 @@
 "qrshow_join_contact_title" = "QR-kód-meghívó";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "QR-kód beolvasása a csevegéshez vele: „%1$@”";
-"qrshow_join_contact_no_connection_toast" = "Nincs internetkapcsolat, nem lehet elvégezni a QR-kód beállítását.";
 "set_name_and_avatar_explain" = "Adjon meg egy olyan nevet, amelyet a partnerei felismernek. Beállíthat egy profilképet is.";
 "please_enter_name" = "Adjon meg egy nevet.";
 "qraccount_qr_code_cannot_be_used" = "A beolvasott QR-kód nem használható új profil beállítására.";

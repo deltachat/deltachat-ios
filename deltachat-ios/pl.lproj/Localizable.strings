@@ -279,9 +279,10 @@
 "menu_message_details" = "Szczegóły wiadomości";
 "menu_copy_to_clipboard" = "Kopiuj do schowka";
 "share_invite_link" = "Udostępnij link zaproszenia";
+// deprecated
 "share_invite_link_explain" = "Każdy, kto ma ten link, może zobaczyć twój profil i rozpocząć z tobą czat. Udostępniaj go tylko osobom, którym ufasz.";
 "invite_friends" = "Zaproś znajomych";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Skontaktuj się ze mną przez Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopiuj zaznaczenie";
 "menu_copy_link_to_clipboard" = "Kopiuj link";
@@ -690,8 +691,6 @@
 "pref_outgoing_worse" = "Gorsza jakość, mały rozmiar";
 "pref_vibrate" = "Wibracje";
 "pref_screen_security" = "Zabezpieczenie ekranu";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Poproś o zablokowanie zrzutów ekranu na liście ostatnich i wewnątrz aplikacji";
 "pref_screen_security_please_restart_hint" = "Aby zastosować ustawienia bezpieczeństwa ekranu, uruchom ponownie aplikację.";
 "pref_notifications" = "Powiadomienia";
 "pref_mention_notifications" = "Wzmianki";
@@ -935,7 +934,6 @@
 "qrshow_join_contact_title" = "Kod QR zaproszenia";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Zeskanuj go w celu skonfigurowania kontaktu z %1$@";
-"qrshow_join_contact_no_connection_toast" = "Brak połączenia z Internetem, nie można przeprowadzić konfiguracji kodu QR.";
 "set_name_and_avatar_explain" = "Ustaw nazwę, którą rozpoznają twoje kontakty. Możesz także ustawić zdjęcie profilowe.";
 "please_enter_name" = "Wpisz nazwę.";
 "qraccount_qr_code_cannot_be_used" = "Zeskanowanego kodu QR nie można użyć do założenia nowego konta.";
@@ -1015,6 +1013,8 @@
 "global_menu_help_about_desktop" = "O Delta Chat";
 "global_menu_file_open_desktop" = "Otwórz Delta Chat";
 "global_menu_minimize_to_tray" = "Minimalizuj";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "Działanie w tle";
 "no_account_selected" = "Wybierz profil lub utwórz nowy profil";
 "no_chat_selected_suggestion_desktop" = "Wybierz czat lub utwórz nowy czat";
 "write_message_desktop" = "Napisz wiadomość";

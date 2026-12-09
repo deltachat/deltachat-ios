@@ -228,8 +228,6 @@
 "pref_outgoing_worse" = "Daha pis keyfiyyət, kiçik ölçülü";
 "pref_vibrate" = "Vibrasiya";
 "pref_screen_security" = "Ekran təhlükəsizliyi";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Son proqramlar siyahısında və proqramın daxilində ekran çəkməyi qadağan etmə";
 "pref_screen_security_please_restart_hint" = "Ekranın təhlükəsizlik tənzimləmələrini tətbiq etmək üçün proqramı yenidən başladın.";
 "pref_notifications" = "Bildirişlər";
 "pref_notifications_show" = "Göstərmək";
@@ -306,7 +304,6 @@
 "qrshow_join_contact_title" = "Dəvət QR-kodu";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "%1$@ilə əlaqə qurmaq üçün bunu skan edin";
-"qrshow_join_contact_no_connection_toast" = "İnternet bağlantısı yoxdur, QR kodunu qura bilmir.";
 "contact_verified" = "%1$@ yoxlanıldı.";
 // notifications
 "notify_reply_button" = "Cavab ver";

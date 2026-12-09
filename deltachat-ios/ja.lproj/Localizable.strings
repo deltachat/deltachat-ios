@@ -329,8 +329,6 @@
 "pref_outgoing_worse" = "低画質・サイズが小さい";
 "pref_vibrate" = "振動";
 "pref_screen_security" = "画面セキュリティ";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "アプリ内や「最近使ったアプリ」でスクリーンショットを禁止する";
 "pref_screen_security_please_restart_hint" = "画面のセキュリティ設定を適用してアプリを再起動してください。";
 "pref_notifications" = "通知";
 "pref_notifications_show" = "表示";
@@ -483,7 +481,6 @@
 "qrshow_join_contact_title" = "自分のQRｺｰﾄﾞ";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "スキャンして%1$@に連絡します。";
-"qrshow_join_contact_no_connection_toast" = "インターネットに接続されていないので、QRコードの設定ができません。";
 "contact_verified" = "%1$@を確認しました。";
 // notifications
 "notify_reply_button" = "返信";

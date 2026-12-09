@@ -153,8 +153,6 @@
 "pref_enter_sends" = "\"ఎంటర్\" నొక్కితే పంపు";
 "pref_vibrate" = "వైబ్రేషన్";
 "pref_screen_security" = "స్క్రీన్ భద్రత";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "నిరోధించు స్క్రీన్షాట్లు లో ది ఇటీవలి జాబితా మరియు లోపల ది అనువర్తనం";
 "pref_notifications" = "నోటిఫికేషన్లు";
 "pref_notifications_show" = "కనబర్చు";
 "pref_notifications_priority" = "ప్రాధాన్యత";

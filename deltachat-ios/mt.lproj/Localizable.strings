@@ -279,9 +279,10 @@
 "menu_message_details" = "Tagħrif dwar il-messaġġ";
 "menu_copy_to_clipboard" = "Ikkopja dil-ħaġa fil-memorja temporanja";
 "share_invite_link" = "Aqsam il-ħolqa tal-istedina";
+// deprecated
 "share_invite_link_explain" = "Kull min ikollu din il-ħolqa jista\' jiftaħ il-profil tiegħek u jibda taħdita miegħek. Taqsamhiex ma\' dawk li ma tafdahomx.";
 "invite_friends" = "Stieden lil sħabek";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Ejja nitkellmu fuq Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Ikkopja l-għażla";
 "menu_copy_link_to_clipboard" = "Ikkopja l-ħolqa";
@@ -591,6 +592,7 @@
 "team_profile_explain" = "\"Profil tat-tim\" huwa profil immexxi minn grupp ta\' nies jew minn xi għaqda.\n\n⚠️ Il-profili tat-tim huma biss esperiment u jistgħu jinbidlu.";
 "team_name" = "Isem it-tim";
 "create_team_profile" = "Oħloq profil tat-tim";
+"welcome_chat_over_email" = "Taħditiet Mifruxa Siguri";
 "scan_invitation_code" = "Aqra l-kodiċi tal-istedina";
 "login_advanced_hint" = "Dawn id-dettalji qegħdin hemm biss għall-utenti li jafu x\'inhuma jagħmlu.\n\nTużax indirizz li qed tuża f\'xi app oħra.";
 "login_inbox" = "Kaxxa tal-ittri";
@@ -689,15 +691,46 @@
 "pref_outgoing_worse" = "Kwalità agħar, iffranka l-internet";
 "pref_vibrate" = "Ivvibra";
 "pref_screen_security" = "Sigurtà tal-iskrin";
+"pref_screen_security_please_restart_hint" = "Jekk jogħġbok agħlaq u erġa\' iftaħ l-app biex iddaħħal l-għażla tas-sigurtà tal-iskrin fis-seħħ.";
 "pref_notifications" = "Notifikazzjonijiet";
 "pref_mention_notifications" = "Tismijiet";
+"pref_mention_notifications_explain" = "Għall-gruppi msikkta, tella\' notifikazzjoni meta xi ħadd iwieġeb messaġġ tiegħek jew iżid reazzjoni";
 // Title for the "Calls" notification setting. This is a plural noun, not a verb.
 "pref_calls" = "Sejħiet";
+// Details about what the "Calls" notification setting does
+"pref_calls_explain" = "Uri l-paġna tas-sejħiet għall-kuntatti milqugħin";
 "pref_notifications_show" = "Uri";
 "pref_notifications_priority" = "Prijorità";
+"pref_notifications_explain" = "Ixgħel in-notifikazzjonijiet tas-sistema għall-messaġġi l-ġodda";
+"pref_show_notification_content" = "Uri l-kontenut tal-messaġġ fin-notifikazzjoni";
 "pref_led_color" = "Lewn l-LED";
 "pref_sound" = "Ħoss";
+"pref_silent" = "Sieket";
 "pref_system_default" = "Standard tas-sistema";
+// Translators: as in "opposite of dark"
+"pref_light_theme" = "Imdawla";
+"pref_dark_theme" = "Mudlama";
+"pref_appearance" = "Dehra";
+"pref_theme" = "Tema";
+"pref_language" = "lsien";
+"pref_use_system_ui_font" = "Uża t-tipa tas-sistema";
+"pref_incognito_keyboard" = "Tastiera Mistura";
+// Translators: Must indicate that there is no guarantee as the system may not honor our request.
+"pref_incognito_keyboard_explain" = "Itlob lit-tastiera biex, jekk tista\', ma titgħallimx il-kliem li tikteb";
+"pref_read_receipts" = "Irċevuti tal-qari";
+"pref_read_receipts_explain" = "Mhux se tkun tista\' tikseb l-irċevuti tal-qari mingħand l-oħrajn jekk titfihom.";
+// Title above a list of contacts who read a message
+"read_by" = "Inqara minn";
+"pref_server" = "Server";
+"pref_chats" = "Taħditiet";
+"pref_in_chat_sounds" = "Ħsejjes tat-taħditiet";
+"pref_view_log" = "Iftaħ ir-reġistru";
+"pref_saved_log" = "Erfajna r-reġistru fil-fowlder \"Tniżżil\"";
+"pref_save_log_failed" = "Ma stajniex nerfgħu r-reġistru";
+"pref_log_header" = "Reġistru";
+// "left" in the meaning of "exited".
+"channel_left_by_you" = "Ħallejt l-istazzjon.";
+"you_joined_the_channel" = "Inktibt mal-istazzjon.";
 // "left" in the meaning of "exited"; %1$s will be replaced by name of the contact leaving the group
 "group_left_by_other" = "L-utent \"%1$@\" ħalla l-grupp.";
 "group_image_deleted_by_you" = "Ħassart l-istampa tal-grupp.";
@@ -709,6 +742,32 @@
 "ephemeral_timer_disabled_by_you" = "Tfejt l-arloġġ tal-messaġġi li jixparixxu.";
 // %1$s will be replaced by name of the contact
 "ephemeral_timer_disabled_by_other" = "L-utent \"%1$@\" tefa l-arloġġ tal-messaġġi li jisparixxu.";
+"chat_unencrypted_explanation" = "Il-messaġġi f\'dit-taħdita juża l-emails klassiċi u mhux kodifikati minn tarf għall-ieħor.";
+"messages_are_e2ee" = "Il-messaġġi kodifikati minn tarf għall-ieħor.";
+"chat_protection_enabled_tap_to_learn_more" = "Il-messaġġi kodifikati minn tarf għall-ieħor. Agħfas biex issir taf iktar.";
+"chat_protection_enabled_explanation" = "Kull messaġġ f\'dit-taħdita kodifikat minn tarf għall-ieħor.\n\nIl-kodifikazzjoni minn tarf għall-ieħor tiżgura li l-messaġġi bejnek u bejn sħabek jinżammu privati. Is-servers, l-operaturi u l-messaġġiera ma jistgħux jaqrawhom.";
+"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ teħtieġ il-kodifikazzjoni minn tarf għall-ieħor li għadha ma tħejjietx għal dit-taħdita. Agħfas biex issir taf iktar.";
+"learn_more" = "Sir af iktar";
+"devicemsg_self_deleted" = "Ħassar it-taħdita \"Messaġġi merfugħa\".\n\nℹ️ Oħloq taħdita miegħek innifsek biex terġa\' tuża l-faċilità \"Messaġġi merfugħa\".";
+// %1%s will be replaced by date and time in some human-readable format
+"devicemsg_bad_time" = "⚠️ Milli jidher id-data jew il-ħin tat-tagħmir tiegħek mhux tajbin (%1$@).\n\nSewwi l-arloġġ ⏰🔧 biex tiżgura li l-messaġġi jaslulek kif suppost.";
+"devicemsg_update_reminder" = "⚠️ Taf qed tuża verżjoni qadima ta\' Delta Chat.\n\nBilli sħabek qed jużaw verżjoni iġded, dil-ħaġa taf toħloq xi problema - u lanqas ma tista\' tuża l-faċilitajiet il-ġodda 😳\nGħall-verżjoni l-ġdida żur https://get.delta.chat jew il-ħanut tal-apps tiegħek.";
+// Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
+"enter_system_secret_to_continue" = "Iftaħ biex tkompli";
+// qr code stuff
+"qr_code" = "Kodiċi QR";
+"load_qr_code_as_image" = "Tella\' l-kodiċi QR bħala stampa";
+"qrscan_title" = "Aqra l-kodiċi QR";
+"qrscan_hint" = "Ipponta l-kamera lejn il-kodiċi QR";
+"qrscan_hint_desktop" = "Qiegħed iil-kodiċi QR quddiem il-kamera";
+"qrscan_failed" = "Ma stajniex naqraw il-kodiċi QR";
+"qrscan_ask_join_group" = "Tixtieq tinkiteb mal-grupp \"%1$@\"?";
+"qrscan_ask_join_channel" = "Tixtieq tinkiteb mal-istazzjon \"%1$@\"?";
+"qrscan_contains_text" = "Il-kitba li slitna mill-kodiċi QR:\n\n%1$@";
+"qrscan_contains_url" = "L-indirizz li slitna mill-kodiċi QR:\n\n%1$@";
+"withdraw_verifycontact_explain" = "Ħaddieħor jista\' jaqra dal-kodiċi QR biex jiktiblek.\n\nTista\' tibdlu biex il-kodiċi QR jew il-ħolqa tal-istedina li qed jintużaw għalik bħalissa ma jibqgħux jaħdmu.";
+"withdraw_qr_code" = "Ibdel il-kodiċi QR";
+"revive_verifycontact_explain" = "Dal-kodiċi QR m\'għadux jaħdem għax inbidel.";
 "revive_qr_code" = "Ixgħel il-kodiċi QR";
 "qrshow_title" = "Il-kodiċi QR tal-istedina";
 "qrshow_x_joining" = "Ingħaqad l-utent %1$@.";
@@ -719,7 +778,6 @@
 "qrshow_join_contact_title" = "Il-kodiċi QR tal-istedina";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Aqrah biex titħaddet ma\' %1$@";
-"qrshow_join_contact_no_connection_toast" = "L-ebda konnessjoni mal-internet, ma tistax tħejji l-kodiċi QR.";
 "set_name_and_avatar_explain" = "Qiegħed isem li l-kuntatti tiegħek se jagħrfuh. Tista\' tqiegħed ritratt tal-profil ukoll.";
 "please_enter_name" = "Jekk jogħġbok ikteb isem.";
 "qraccount_qr_code_cannot_be_used" = "Ma tistax tuża l-kodiċi QR li qrajt biex toħloq profil ġdid.";
@@ -743,6 +801,8 @@
 "notify_reply_button" = "Wieġeb";
 "notify_new_message" = "Messaġġ ġdid";
 "notify_background_connection_enabled" = "Xgħelt il-konnessjoni fl-isfond";
+"notify_priority_high" = "Għolja";
+"notify_priority_max" = "L-ogħla";
 "notify_name_and_message" = "L-isem u l-messaġġ";
 "notify_name_only" = "L-isem biss";
 "notify_no_name_or_message" = "Turix l-isem u lanqas il-messaġġ";
@@ -796,6 +856,8 @@
 "global_menu_help_about_desktop" = "Dwar Delta Chat";
 "global_menu_file_open_desktop" = "Iftaħ Delta Chat";
 "global_menu_minimize_to_tray" = "Ċekken";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "Mexxi dil-ħaġa lura";
 "no_account_selected" = "Agħżel profil jew oħloq profil ġdid";
 "no_chat_selected_suggestion_desktop" = "Agħżel taħdita jew oħloq taħdita ġdida";
 "write_message_desktop" = "Ikteb messaġġ";
@@ -819,6 +881,8 @@
 "explain_desktop_minimized_disabled_tray_pref" = "Ma tistax tneħħi l-ikona ta\' qiegħ l-iskrin għax ftaħt Delta Chat bl-għażla --minimized.";
 "show_window" = "Uri t-tieqa";
 "data_found_other_installation_message" = "Ma tistax tuża l-profili tiegħek minn installazzjoni ta\' Delta Chat oħra - kull installazzjoni taħżen id-dejta tagħha fi mkien differenti.\n\nBiex ma titlifx il-profili li għandek bħalissa:\n1. Agħlaq l-app issa\n2. Iftaħ id-Delta Chat l-oħra - tista\' tinstallaha minn hawn %1$@ jekk teħtieġ\n3. Aħżen kopja ta\' kull profil minn \"Għażliet/Taħditiet\"\n4. Erġa\' iftaħ dil-verżjoni\n5. Ikseb il-kopji maħżuna minn \"Diġà għandi profil\"\n\nTixtieq tkompli mingħajr il-profili li kellek qabel?";
+// title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
+"keybindings" = "Mossi qosra";
 // subtitle in the "keybindings" dialog
 "navigation_shortcut_section" = "Navigazzjoni";
 // subtitle in the "keybindings" dialog

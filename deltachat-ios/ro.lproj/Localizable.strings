@@ -410,8 +410,6 @@
 "pref_outgoing_worse" = "Calitate mai proastă, dimensiuni mici";
 "pref_vibrate" = "Vibrație";
 "pref_screen_security" = "Ecran Securitate";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Solicitarea de a bloca capturile de ecran în lista de amintiri și în interiorul aplicației";
 "pref_screen_security_please_restart_hint" = "Pentru a aplica setările de securitate a ecranului, vă rugăm să reporniți app-ul.";
 "pref_notifications" = "Notificări";
 "pref_notifications_show" = "Afișați";

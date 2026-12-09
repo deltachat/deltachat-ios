@@ -335,8 +335,6 @@
 "pref_outgoing_worse" = "Kualitas rendah, ukuran kecil";
 "pref_vibrate" = "Bergetar";
 "pref_screen_security" = "Keamanan layar";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Permintaan untuk memblok screenshot di daftar terbaru dan di dalam aplikasi";
 "pref_screen_security_please_restart_hint" = "Untuk menjalankan fungsi keamanan layar mohon aplikasi dibuka ulang.";
 "pref_notifications" = "Notifikasi";
 "pref_notifications_show" = "Menunjukkan";
@@ -441,7 +439,6 @@
 "qrshow_join_contact_title" = "Kode undangan QR";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Pindai ini untuk mengatur kontak dengan%1$@.";
-"qrshow_join_contact_no_connection_toast" = "Tidak ada koneksi internet, tidak bisa menjalankan kode pengaturan QR.";
 "qraccount_qr_code_cannot_be_used" = "Kode QR yang dipindai tidak dapat digunakan untuk mengatur akun baru.";
 "contact_verified" = "%1$@diverifikasi.";
 // notifications
