@@ -159,8 +159,6 @@
 "pref_enter_sends" = "\"enter\" மூலம் அனுப்பவும்";
 "pref_vibrate" = "அதிர்வு உண்டாக்கு";
 "pref_screen_security" = "திரை பாதுகாப்பு";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "அண்மை பட்டியல் மற்றும் மென்பொருளுக்கு உள்ளே திரையை படம் எடுப்பதை தடுக்கவும்";
 "pref_notifications" = "அறிவிப்புகள்";
 "pref_notifications_show" = "காட்டு";
 "pref_notifications_priority" = "முன்னுரிமை";

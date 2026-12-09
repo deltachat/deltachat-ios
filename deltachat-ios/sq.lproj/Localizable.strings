@@ -276,9 +276,12 @@
 "menu_message_details" = "Hollësi Mesazhi";
 "menu_copy_to_clipboard" = "Kopjoje në të Papastër";
 "share_invite_link" = "Jepuni Lidhje Ftese";
+// deprecated
 "share_invite_link_explain" = "Cilido me këtë lidhje mund të shohë profilin tuaj dhe të nisë një fjalosje me ju. Jepuani vetëm personave që u zini besë.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "Jepuani vetëm atyre që njihni";
 "invite_friends" = "Ftoni Shokë";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Lidhuni me mua në Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopjoje Përzgjedhjen";
 "menu_copy_link_to_clipboard" = "Kopjoje Lidhjen";
@@ -687,8 +690,7 @@
 "pref_outgoing_worse" = "Cilësia më e ulët, madhësi e vogël";
 "pref_vibrate" = "Dridhu";
 "pref_screen_security" = "Siguri Ekrani";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Kërko të bllokohen foto ekrani në lista të freskëta dhe brenda aplikacionit";
+"pref_screen_security_explain" = "Bllokoni foto ekrani dhe pengoni asistentë tipikë IA të skanojnë mesazhet tuaj";
 "pref_screen_security_please_restart_hint" = "Që të hyjnë në fuqi rregullimet mbi sigurinë e ekranit, ju lutemi, rinisni aplikacionin.";
 "pref_notifications" = "Njoftime";
 "pref_mention_notifications" = "Përmendje";
@@ -932,7 +934,8 @@
 "qrshow_join_contact_title" = "Kod QR Ftese";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Që të bisedoni me %1$@, skanojeni";
-"qrshow_join_contact_no_connection_toast" = "S\’ka lidhje në internet, s\’bëhet dot ujdisja e kodit QR.";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "Nuk skanohet dot kodi?";
 "set_name_and_avatar_explain" = "Caktoni një emër, që kontaktet tuaj do ta njohin. Mundeni edhe të caktoni një emër profili.";
 "please_enter_name" = "Ju lutemi, jepni një emër.";
 "qraccount_qr_code_cannot_be_used" = "Kodi QR i skanuar s’mund të përdoret për të ujdisur një profil të ri.";
@@ -1012,6 +1015,8 @@
 "global_menu_help_about_desktop" = "Rreth Delta Chat-it";
 "global_menu_file_open_desktop" = "Hap Delta Chat-in";
 "global_menu_minimize_to_tray" = "Minimizoje";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "Kaloje në Prapaskenë";
 "no_account_selected" = "Përzgjidhni një profil, ose krijoni një profil të ri";
 "no_chat_selected_suggestion_desktop" = "Përzgjidhni një fjalosje ose krijoni një të tillë të re";
 "write_message_desktop" = "Shkruani një mesazh";

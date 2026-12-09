@@ -231,9 +231,10 @@
 "menu_message_details" = "Meddelandedetaljer";
 "menu_copy_to_clipboard" = "Kopiera till urklipp";
 "share_invite_link" = "Dela inbjudningslänk";
+// deprecated
 "share_invite_link_explain" = "Vem som helst med den här länken kan se din profil och börja chatta med dig. Dela den bara med personer som du litar på.";
 "invite_friends" = "Bjud in vänner";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Kontakta mig på Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopiera urval";
 "menu_copy_link_to_clipboard" = "Kopiera länk";
@@ -589,8 +590,6 @@
 "pref_outgoing_worse" = "Sämre kvalitet, mindre storlek";
 "pref_vibrate" = "Vibrera";
 "pref_screen_security" = "Skärmsäkerhet";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Blockera skärmklipp i tidigare-listan samt inuti programmet";
 "pref_screen_security_please_restart_hint" = "Starta om programmet för att tillämpa skärmsäkerhetsinställningarna";
 "pref_notifications" = "Avisering";
 "pref_mention_notifications" = "Omnämnanden";
@@ -822,7 +821,6 @@
 "qrshow_join_contact_title" = "QR-kod för inbjudan";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Skanna det här för att få kontakt med %1$@.";
-"qrshow_join_contact_no_connection_toast" = "Ingen internetanslutning, kan inte utföra QR-kod-inställning.";
 "set_name_and_avatar_explain" = "Ange ett namn som dina kontakter kommer att känna igen. Du kan också ange en profilbild.";
 "please_enter_name" = "Ange ett namn.";
 "qraccount_qr_code_cannot_be_used" = "Den skannade QR-koden kan inte användas för att konfigurera ett nytt konto.";

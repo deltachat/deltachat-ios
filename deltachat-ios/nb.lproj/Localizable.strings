@@ -239,9 +239,10 @@
 "menu_message_details" = "Meldingsdetaljer";
 "menu_copy_to_clipboard" = "Kopier til utklippstavle";
 "share_invite_link" = "Del invitasjonslenke";
+// deprecated
 "share_invite_link_explain" = "Alle som har denne lenken kan se profilen din og starte en chat med deg. Den bør bare deles med folk du stoler på.";
 "invite_friends" = "Inviter venner";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Ta kontakt på Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopier utvalg";
 "menu_copy_link_to_clipboard" = "Kopier lenge";
@@ -489,8 +490,6 @@
 "pref_enter_sends" = "Send med \"Enter\"";
 "pref_vibrate" = "Vibrer";
 "pref_screen_security" = "Skjermsikkerhet";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Blokker skjermbilder i sist brukte-liste og i programmet";
 "pref_notifications" = "Merknader";
 "pref_notifications_show" = "Vis";
 "pref_notifications_priority" = "Prioritet";

@@ -279,9 +279,12 @@
 "menu_message_details" = "Nachrichteninfo";
 "menu_copy_to_clipboard" = "In Zwischenablage kopieren";
 "share_invite_link" = "Einladungslink teilen";
+// deprecated
 "share_invite_link_explain" = "Teile den Link nur mit Personen, denen du vertraust. Alle, die diesen Link haben, können einen Chat mit dir starten.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "Nur mit Leuten teilen, die du kennst";
 "invite_friends" = "Freunde einladen";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Kontaktiere mich auf Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Auswahl kopieren";
 "menu_copy_link_to_clipboard" = "Link kopieren";
@@ -690,8 +693,7 @@
 "pref_outgoing_worse" = "Schlechte Qualität, Daten sparen";
 "pref_vibrate" = "Vibrieren";
 "pref_screen_security" = "Bildschirmsicherheit";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Aufforderung zum Sperren von Screenshots in der kürzlich erstellten Liste und in der App";
+"pref_screen_security_explain" = "Screenshots sperren und verhindern, dass gängige KI-Assistenten deine Nachrichten scannen";
 "pref_screen_security_please_restart_hint" = "Um die Bildschirmsicherheitseinstellungen anzuwenden, bitte App neu starten.";
 "pref_notifications" = "Benachrichtigungen";
 "pref_mention_notifications" = "Erwähnungen";
@@ -935,7 +937,8 @@
 "qrshow_join_contact_title" = "QR-Einladungscode";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Scannen für Chat mit %1$@";
-"qrshow_join_contact_no_connection_toast" = "Keine Verbindung zum Internet, Austausch des QR-Codes nicht möglich.";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "Scannen geht nicht?";
 "set_name_and_avatar_explain" = "Lege einen Namen fest, unter dem deine Kontakte dich kennen. Du kannst auch ein Profilbild festlegen.";
 "please_enter_name" = "Bitte gib einen Namen an.";
 "qraccount_qr_code_cannot_be_used" = "Der eingescannte QR-Code kann nicht dazu verwendet werden, eine neues Profil zu erstellen.";

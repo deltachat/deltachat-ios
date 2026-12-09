@@ -232,9 +232,10 @@
 "menu_message_details" = "訊息詳細內容";
 "menu_copy_to_clipboard" = "複製至剪貼簿";
 "share_invite_link" = "分享邀請連結";
+// deprecated
 "share_invite_link_explain" = "任何擁有此連結的人都可以查看您的個人資料並與您開始聊天。僅與您信任的人分享。";
 "invite_friends" = "邀請朋友";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "在 Delta Chat 上與我聯繫：\n%1$@";
 "menu_copy_selection_to_clipboard" = "複製選取範圍";
 "menu_copy_link_to_clipboard" = "複製連結";
@@ -596,8 +597,6 @@
 "pref_outgoing_worse" = "低品質";
 "pref_vibrate" = "振動";
 "pref_screen_security" = "螢幕安全性";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "要求系統在本通訊軟體中及應用程式列表中禁止擷圖";
 "pref_screen_security_please_restart_hint" = "請重新啟動本 app 以啟用螢幕安全設定。";
 "pref_notifications" = "通知設定";
 "pref_mention_notifications" = "提到";
@@ -829,7 +828,6 @@
 "qrshow_join_contact_title" = "QR 圖碼邀請碼";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "掃描 QRCode 以新增 %1$@";
-"qrshow_join_contact_no_connection_toast" = "沒有互聯網連接，無法執行QR碼設置。";
 "set_name_and_avatar_explain" = "設置聯絡人可以識別的名稱。您還可以設置大頭貼。";
 "please_enter_name" = "請輸入名稱。";
 "qraccount_qr_code_cannot_be_used" = "掃描的 QR 碼不能用於建立新賬戶。";

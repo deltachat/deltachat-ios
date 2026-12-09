@@ -233,7 +233,7 @@
 "menu_copy_to_clipboard" = "Copiar para a área de transferência";
 "share_invite_link" = "Compartilhar link de convite";
 "invite_friends" = "Convidar amigos";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Fale comigo no Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Copiar seleção";
 "menu_copy_link_to_clipboard" = "Copiar link";
@@ -544,8 +544,6 @@
 "pref_outgoing_worse" = "Pior qualidade, tamanho pequeno";
 "pref_vibrate" = "Vibrar";
 "pref_screen_security" = "Segurança da tela";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Não exibir capturas de tela na lista de recentes e no aplicativo";
 "pref_screen_security_please_restart_hint" = "Para aplicar as configurações de segurança da tela, por favor, reinicie o aplicativo.";
 "pref_notifications" = "Notificações";
 "pref_notifications_show" = "Exibir";
@@ -722,7 +720,6 @@
 "qrshow_join_contact_title" = "Código QR de convite";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Escanear para estabelecer contato com %1$@";
-"qrshow_join_contact_no_connection_toast" = "Sem conexão à rede não é possível realizar configuração por código QR.";
 "qraccount_qr_code_cannot_be_used" = "O código QR lido não pode ser usado para configurar uma nova conta.";
 // first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter.
 "secure_join_started" = "%1$@te convidou para entrar neste grupo.\n\nEsperando o dispositivo de %2$@ responder...";

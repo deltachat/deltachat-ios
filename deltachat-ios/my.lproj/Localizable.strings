@@ -241,9 +241,10 @@
 "menu_message_details" = "မက်ဆေ့ချ်အချက်အလက်";
 "menu_copy_to_clipboard" = "ကလစ်ဘုတ်သို့ ကူးယူပါ";
 "share_invite_link" = "ဖိတ်ကြားချက်လင့်ခ်ကို မျှဝေပါ";
+// deprecated
 "share_invite_link_explain" = "ဤလင့်ခ်ရှိသူတိုင်းသည် သင့်ပရိုဖိုင်ကိုကြည့်ရှုနိုင်ပြီး သင်နှင့်ချတ်စတင်နိုင်ပါသည်။ သင်ယုံကြည်ရသူများနှင့်သာ မျှဝေပါ။";
 "invite_friends" = "သူငယ်ချင်းများကို ဖိတ်ခေါ်ပါ";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "ဒယ်လ်တာချတ် မှာ ကျွန်တော့်ကို ဆက်သွယ်ပါ-\n%1$@";
 "menu_copy_selection_to_clipboard" = "ရွေးချယ်မှုကို ကူးယူပါ";
 "menu_copy_link_to_clipboard" = "လင့်ခ်ကို ကူးယူပါ";
@@ -619,8 +620,6 @@
 "pref_outgoing_worse" = "အရည်အသွေးနိမ့်";
 "pref_vibrate" = "တုန်ခါရန်";
 "pref_screen_security" = "မျက်နှာပြင် လုံခြုံရေး";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "မကြာသေးမီက အသုံးပြုထားသော အက်ပ်များစာရင်းတွင် မျက်နှာပြင်ကို ဝှက်ထားပါ";
 "pref_screen_security_please_restart_hint" = "အပြောင်းအလဲများ သက်ရောက်ရန် အက်ပ်ကို ပြန်လည်စတင်ပါ။";
 "pref_notifications" = "အသိပေးချက်များ";
 "pref_mention_notifications" = "မန်ရှင်း အသိပေးချက်များ";
@@ -858,7 +857,6 @@
 "qrshow_join_contact_title" = "အဆက်အသွယ်အဖြစ် ဝင်ရောက်ရန်";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "%1$@ နှင့် ချတ်လုပ်ရန် စကင်ဖတ်ပါ";
-"qrshow_join_contact_no_connection_toast" = "ချိတ်ဆက်မှု မရှိပါ";
 "set_name_and_avatar_explain" = "အမည်နှင့် ရုပ်ပုံကို သတ်မှတ်ပါ";
 "please_enter_name" = "ကျေးဇူးပြု၍ အမည်ကို ရိုက်ထည့်ပါ";
 "qraccount_qr_code_cannot_be_used" = "ဤ QR ကုဒ်ကို အသုံးပြု၍ မရပါ";

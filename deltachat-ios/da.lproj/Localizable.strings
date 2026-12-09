@@ -331,8 +331,6 @@
 "pref_outgoing_worse" = "Dårligere kvalitet mindre størrelse";
 "pref_vibrate" = "Vibrer";
 "pref_screen_security" = "Skærmsikkerhed";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Forespørgsel om at blokere skærmbilleder i seneste liste og i programmet";
 "pref_screen_security_please_restart_hint" = "Genstart programmet for at anvende skærm sikkerhed.";
 "pref_notifications" = "Notifikationer";
 "pref_notifications_show" = "Vis";
@@ -487,7 +485,6 @@
 "qrshow_join_contact_title" = "QR-invitationskode";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Skan dette for at indstille kontakt med %1$@";
-"qrshow_join_contact_no_connection_toast" = "Ingen internet forbindelse, kan ikke udføre QR kode opsætning.";
 "qraccount_qr_code_cannot_be_used" = "Den skannede QR-kode kan ikke bruges til at opsætte en ny konto.";
 "contact_verified" = "%1$@ bekræftet.";
 // notifications

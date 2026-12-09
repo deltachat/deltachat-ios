@@ -431,8 +431,6 @@
 "pref_outgoing_worse" = "Chất lượng kém hơn, kích thước nhỏ";
 "pref_vibrate" = "Rung";
 "pref_screen_security" = "Bảo mật màn hình";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Yêu cầu chặn ảnh chụp màn hình trong danh sách gần đây và bên trong ứng dụng";
 "pref_screen_security_please_restart_hint" = "Để áp dụng cài đặt bảo mật màn hình, vui lòng khởi động lại ứng dụng.";
 "pref_notifications" = "Thông báo";
 "pref_notifications_show" = "Hiển thị";
@@ -616,7 +614,6 @@
 "qrshow_join_contact_title" = "Mã mời QR";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Quét để trò chuyện với %1$@";
-"qrshow_join_contact_no_connection_toast" = "Không có kết nối internet, không thể thực hiện thiết lập mã QR.";
 "qraccount_qr_code_cannot_be_used" = "Mã QR được quét không thể được sử dụng để thiết lập tài khoản mới.";
 // first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter.
 "secure_join_started" = "%1$@ đã mời bạn tham gia nhóm này.\n\nĐang chờ thiết bị của %2$@ trả lời…";

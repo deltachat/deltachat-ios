@@ -423,8 +423,6 @@
 "pref_outgoing_worse" = "Лошији квалитет, мања величина";
 "pref_vibrate" = "Вибрирање";
 "pref_screen_security" = "Безбедност екрана";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Блокирање снимка екрана у списку недавних апликација и унутар апликације";
 "pref_screen_security_please_restart_hint" = "Да би применили сигурносне поставке морате покренути поново апликацију.";
 "pref_notifications" = "Обавештења";
 "pref_notifications_show" = "Прикажи";
@@ -601,7 +599,6 @@
 "qrshow_join_contact_title" = "Бар-кôд за потврду";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Очитај да ћаскате са %1$@";
-"qrshow_join_contact_no_connection_toast" = "Нисте повезани на интернет, није могуће подесити бар-кôд.";
 "qraccount_qr_code_cannot_be_used" = "Очитани бар-кôд не може бити коришћен да подеси нови налог.";
 // first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter.
 "secure_join_started" = "%1$@вас је позвао да се придружите групи.\n\nЧекамо да уређај од %2$@одговори...";

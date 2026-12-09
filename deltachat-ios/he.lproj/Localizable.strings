@@ -279,9 +279,12 @@
 "menu_message_details" = "פרטי ההודעה";
 "menu_copy_to_clipboard" = "העתק ללוח";
 "share_invite_link" = "שתף קישור הזמנה";
+// deprecated
 "share_invite_link_explain" = "כל מי שיש לו את הקישור הזה יכול לצפות בפרופיל שלך ולפתוח איתך בצ\'אט. שתף אותו רק עם אנשים שאתה בוטח בהם.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "שתף רק עם אנשים שאתה מכיר";
 "invite_friends" = "הזמן חברים";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "צרו איתי קשר ב- Delta Chat :\n%1$@";
 "menu_copy_selection_to_clipboard" = "העתק את הבחירה";
 "menu_copy_link_to_clipboard" = "העתק קישור";
@@ -690,8 +693,7 @@
 "pref_outgoing_worse" = "איכות ירודה יותר, שמירת נתונים";
 "pref_vibrate" = "רטט";
 "pref_screen_security" = "אבטחת מסך";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "בקש לחסום צילומי מסך ברשימת הפעולות האחרונות ובתוך האפליקציה";
+"pref_screen_security_explain" = "חסום צילומי מסך ומנע מסייעני AI אופיינים מלסרוק את ההודעות שלך";
 "pref_screen_security_please_restart_hint" = "כדי להחיל את הגדרת אבטחת המסך, יש להפעיל מחדש את האפליקציה.";
 "pref_notifications" = "התראות";
 "pref_mention_notifications" = "אזכורים";
@@ -935,7 +937,8 @@
 "qrshow_join_contact_title" = "קוד הזמנה QR";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "סרוק כדי לשוחח עם %1$@";
-"qrshow_join_contact_no_connection_toast" = "אין חיבור לאינטרנט, לא ניתן לבצע את הגדרת קוד ה-QR.";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "לא יכול לסרוק את הקוד?";
 "set_name_and_avatar_explain" = "הגדר שם שאנשי הקשר שלך יזהו. תוכל גם להגדיר תמונת פרופיל.";
 "please_enter_name" = "אנא הזן שם.";
 "qraccount_qr_code_cannot_be_used" = "לא ניתן להשתמש בקוד ה-QR שנסרק כדי להגדיר פרופיל חדש.";
@@ -1015,6 +1018,8 @@
 "global_menu_help_about_desktop" = "אודות Delta Chat";
 "global_menu_file_open_desktop" = "פתח את Delta Chat";
 "global_menu_minimize_to_tray" = "צמצם";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "העבר לרקע";
 "no_account_selected" = "בחר פרופיל או צור פרופיל חדש";
 "no_chat_selected_suggestion_desktop" = "בחר צ\'אט או צור צ\'אט חדש";
 "write_message_desktop" = "כתוב הודעה";

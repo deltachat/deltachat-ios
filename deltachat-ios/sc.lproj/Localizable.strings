@@ -278,8 +278,6 @@
 "pref_outgoing_worse" = "Calidade pègius, mannària minore";
 "pref_vibrate" = "Vibratzione";
 "pref_screen_security" = "Seguresa de s\'ischermu";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Pedi de blocare sas ischermadas in sa lista de sos reghentes e in intro de s\'aplicatzione";
 "pref_screen_security_please_restart_hint" = "Pro aplicare s\'impostatzione de seguresa de s\'ischermu torra a allùghere s\'aplicatzione.";
 "pref_notifications" = "Notìficas";
 "pref_notifications_show" = "Ammustra";

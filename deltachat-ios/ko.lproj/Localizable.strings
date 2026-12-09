@@ -377,8 +377,6 @@
 "pref_outgoing_worse" = "저화질, 작은 크기";
 "pref_vibrate" = "진동";
 "pref_screen_security" = "화면 보안";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "최근 사용 목록/개요 및 앱 안에서 스크린샷 차단";
 "pref_screen_security_please_restart_hint" = "화면 보안 설정을 적용하려면 앱을 다시 시작하십시오.";
 "pref_notifications" = "알림";
 "pref_notifications_show" = "보이기";
@@ -545,7 +543,6 @@
 "qrshow_join_contact_title" = "QR 초대 코드";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "%1$@과 채팅을 하려면 스캔하시오";
-"qrshow_join_contact_no_connection_toast" = "인터넷에 연결되어 있지 않아 QR 코드 설정을 수행할 수 없습니다.";
 "qraccount_qr_code_cannot_be_used" = "스캔한 QR 코드를 사용하여 새 계정을 설정할 수 없습니다.";
 // first placeholder will be replaced by name of the inviter, second placeholder will be replaced by the name of the inviter.
 "secure_join_started" = "%1$@이 그룹에 가입하도록 초대했습니다.\n\n%2$@의 장치가 응답하기를 기다리는 중입니다...";

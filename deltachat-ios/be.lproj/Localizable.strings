@@ -279,9 +279,12 @@
 "menu_message_details" = "Звесткі пра паведамленне";
 "menu_copy_to_clipboard" = "Скапіяваць у буфер абмену";
 "share_invite_link" = "Абагуліць запрашальную спасылку";
+// deprecated
 "share_invite_link_explain" = "Кожны, хто мае гэтую спасылку, зможа паглядзець ваш профіль і напісаць вам. Абагульвайце яе толькі з тымі, каму давяраеце.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "Абагульвайце яе толькі з тымі, каго ведаеце";
 "invite_friends" = "Запрасіць сяброў";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Напішыце мне ў Delta Chat:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Скапіяваць выбранае";
 "menu_copy_link_to_clipboard" = "Скапіяваць спасылку";
@@ -558,7 +561,7 @@
 "connectivity_updating" = "Абнаўленне…";
 // Shown in the setting if the app is "Connected"
 "connectivity_connected" = "Злучана";
-"sending" = "Адпраўка…";
+"sending" = "Адпраўленне…";
 "last_msg_sent_successfully" = "Апошняе паведамленне адпраўлена паспяхова.";
 // Subtitle in quota context of "Connectivity" view. Should be be plural always, no number is prefixed.
 "messages" = "Паведамленні";
@@ -690,8 +693,7 @@
 "pref_outgoing_worse" = "Горшая якасць, захоўвае даныя";
 "pref_vibrate" = "Вібрацыя";
 "pref_screen_security" = "Абарона экрана";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Запытаць блакаванне здымкаў экрана ў спісе нядаўніх праграм і ў самой праграме";
+"pref_screen_security_explain" = "Блакаваць магчымасць рабіць здымкі экрана і перашкаджаць тыповым памочнікам са штучным інтэлектам сканаваць паведамленні";
 "pref_screen_security_please_restart_hint" = "Каб дастасаваць наладу абароны экрана, перазапусціце праграму.";
 "pref_notifications" = "Апавяшчэнні";
 "pref_mention_notifications" = "Упамінанні";
@@ -935,7 +937,8 @@
 "qrshow_join_contact_title" = "Запрашальны QR-код";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Адскануйце, каб перапісвацца з карыстальнікам %1$@";
-"qrshow_join_contact_no_connection_toast" = "Няма злучэння з сецівам, немагчыма выканаць наладжванне па QR-кодзе.";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "Не можа адсканаваць?";
 "set_name_and_avatar_explain" = "Задайце імя, якое вашыя кантакты пазнаюць. Вы таксама можаце задаць відарыс профілю.";
 "please_enter_name" = "Увядзіце імя.";
 "qraccount_qr_code_cannot_be_used" = "Адсканаваны QR-код не можа быць выкарыстаны для таго, каб наладзіць новы профіль.";
@@ -1015,6 +1018,8 @@
 "global_menu_help_about_desktop" = "Пра Delta Chat";
 "global_menu_file_open_desktop" = "Адкрыць Delta Chat";
 "global_menu_minimize_to_tray" = "Згарнуць";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "Згарнуць";
 "no_account_selected" = "Выберыце профіль або стварыце новы";
 "no_chat_selected_suggestion_desktop" = "Выберыце чат або стварыце новы";
 "write_message_desktop" = "Напішыце паведамленне";
@@ -1056,7 +1061,7 @@
 "insert_newline" = "Устаўка новага радка";
 // accessibility, the general idea is to use the normal strings for accessibility hints wherever possible
 "a11y_delivery_status_error" = "Стан дастаўкі: памылка";
-"a11y_delivery_status_sending" = "Стан дастаўкі: адпраўка";
+"a11y_delivery_status_sending" = "Стан дастаўкі: адпраўленне";
 "a11y_delivery_status_draft" = "Стан дастаўкі: чарнавік";
 "a11y_delivery_status_delivered" = "Стан дастаўкі: дастаўлена";
 "a11y_delivery_status_read" = "Стан дастаўкі: прачытана";

@@ -279,9 +279,10 @@
 "menu_message_details" = "Podrobnosti správy";
 "menu_copy_to_clipboard" = "Skopírovať do schránky";
 "share_invite_link" = "Zdieľať pozývací odkaz";
+// deprecated
 "share_invite_link_explain" = "Každý, kto má tento odkaz, môže nájsť váš účet a začať s vami konverzáciu. Zdieľajte ho len s ľuďmi, ktorým dôverujete.";
 "invite_friends" = "Pozvať priateľov";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Kontaktujte ma cez aplikáciu Delta Chat: %1$@";
 "menu_copy_selection_to_clipboard" = "Kopírovať výber";
 "menu_copy_link_to_clipboard" = "Skopírovať odkaz";
@@ -690,8 +691,6 @@
 "pref_outgoing_worse" = "Horšia kvalita, šetrenie údajov";
 "pref_vibrate" = "Vibrovať";
 "pref_screen_security" = "Zabezpečenie obrazovky";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Požiadať o blokovanie snímok obrazovky v zozname posledných položiek aj v aplikácii";
 "pref_screen_security_please_restart_hint" = "Ak chcete použiť nastavenie zabezpečenia obrazovky, reštartujte aplikáciu.";
 "pref_notifications" = "Oznámenia";
 "pref_mention_notifications" = "Zmienky";
@@ -935,7 +934,6 @@
 "qrshow_join_contact_title" = "QR pozývací kód";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Naskenujte a konverzujte s %1$@";
-"qrshow_join_contact_no_connection_toast" = "Žiadne pripojenie na internet, Nie je možné vykonať nastavenie QR kódom.";
 "set_name_and_avatar_explain" = "Zadajte meno, pod ktorým vás budú poznať ostatní. Môžete si tiež nastaviť profilový obrázok.";
 "please_enter_name" = "Prosím, zadajte meno.";
 "qraccount_qr_code_cannot_be_used" = "Naskenovaný QR kód nie je možné použiť na nastavenie nového účtu.";

@@ -279,9 +279,10 @@
 "menu_message_details" = "Sõnumi teave";
 "menu_copy_to_clipboard" = "Kopeeri lõikelauale.";
 "share_invite_link" = "Jaga kutselinki";
+// deprecated
 "share_invite_link_explain" = "Kellel iganes on see link, saab vaadata sinu profiili ja alustada sinuga vestlust. Jaga seda nendega, keda sa tõeliselt usaldad.";
 "invite_friends" = "Kutsu sõptu";
-// %1$s is replaced by the user's invitation link ("https://i.delta.chat/...")
+// %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Suhtle minuga Delta Chati abil:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopeeri valik";
 "menu_copy_link_to_clipboard" = "Kopeeri link";
@@ -690,8 +691,7 @@
 "pref_outgoing_worse" = "Kõige kehvem kvaliteet, aga väikseim maht";
 "pref_vibrate" = "Väristamine";
 "pref_screen_security" = "Ekraani turvalisus";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Palu, et operatsioonisüsteem keelaks ekraanitõmmiste tegemise hiljutiste sõnumite loendis ja rakenduse sees, kuid palun arvesta, et see ei pruugi olla alati tagatud";
+"pref_screen_security_explain" = "Blokeeri ekraanitõmmiste tegemine ja takista tavalistel tehisaru abilistel sõnumite lugemine/skaneerimine";
 "pref_screen_security_please_restart_hint" = "Ekraaniturvalisusega seotud seadistuste kasutamisele võtmiseks palun käivita rakendus uuesti.";
 "pref_notifications" = "Teavitused";
 "pref_mention_notifications" = "Mainimised";
@@ -935,7 +935,8 @@
 "qrshow_join_contact_title" = "Kutse QR-koodina";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Skaneeri vestlemaks kasutajaga „%1$@“";
-"qrshow_join_contact_no_connection_toast" = "Internetiühendus puudub ja QR-koodil põhinevat seadistamist kasutada ei saa.";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "Kas koodi skaneerimine ei õnnestu?";
 "set_name_and_avatar_explain" = "Vali nimi, mida sinu kontaktid ära tunnevad. Saad ka lisada profiili tunnuspildi.";
 "please_enter_name" = "Palun sisesta nimi.";
 "qraccount_qr_code_cannot_be_used" = "Selle skaneeritud QR-koodi abil ei saa uut profiili kasutusele võtta.";
@@ -1015,6 +1016,8 @@
 "global_menu_help_about_desktop" = "Rakenduse teave: Delta Chat";
 "global_menu_file_open_desktop" = "Ava Delta Chat";
 "global_menu_minimize_to_tray" = "Minimeeri";
+// Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
+"move_to_background" = "Tõsta taustale";
 "no_account_selected" = "Vali olemasolev profiil või loo uus profiil";
 "no_chat_selected_suggestion_desktop" = "Vali olemasolev vestlus või liitu uuega";
 "write_message_desktop" = "Koosta sõnum";

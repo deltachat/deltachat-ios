@@ -403,7 +403,6 @@
 // Question shown when group's/channel's QR code is scanned from onboarding screen
 "instant_onboarding_confirm_group" = "Искате ли да създадете нов профил и да се присъедините към чат групата \"%1$@\"?";
 "welcome_chat_over_email" = "Защитен децентрализиран чат";
-"scan_invitation_code" = "Сканиране на код за покана";
 "login_inbox" = "Входящи";
 "login_imap_login" = " Име за влизане на IMAP";
 "login_imap_server" = "IMAP сървър";
@@ -457,8 +456,6 @@
 "pref_outgoing_worse" = "По-ниско качество, малък размер";
 "pref_vibrate" = "Вибриране";
 "pref_screen_security" = "Сигурност на екрана";
-// Translators: Must indicate that there is no guarantee as the system may not honor our request.
-"pref_screen_security_explain" = "Да се изиска да бъдат блокирани екранните снимки в списъка със скорошни приложения и вътре в приложението";
 "pref_screen_security_please_restart_hint" = "За да приложите настройката за сигурност на екрана, моля рестартирайте приложението.";
 "pref_notifications" = "Уведомления";
 "pref_notifications_show" = "Показване";
@@ -653,7 +650,6 @@
 "qrshow_join_contact_title" = "QR код за покана";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Сканирайте, за да чатите с %1$@";
-"qrshow_join_contact_no_connection_toast" = "Няма връзка към Интернет, не може да бъде извършена настройка чрез QR код.";
 "set_name_and_avatar_explain" = "Задайте име, което Вашите контакти ще разпознават. Можете също да установите изображение за профил.";
 "please_enter_name" = "Моля, въведете име.";
 "qraccount_qr_code_cannot_be_used" = "Не може да бъде създаден нов акаунт със сканирания QR код.";
