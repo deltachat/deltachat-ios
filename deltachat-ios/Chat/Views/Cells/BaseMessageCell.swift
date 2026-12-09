@@ -459,6 +459,8 @@ public class BaseMessageCell: UITableViewCell {
         let hasHtml = msg.hasHtml
         let hasWebxdc = msg.type == DC_MSG_WEBXDC
         
+        configureFullMessageAccessibility(false)
+        actionButton.isEnabled = true
         switch downloadState {
         case DC_DOWNLOAD_AVAILABLE:
             actionButton.setTitle(String.localized("download"), for: .normal)
@@ -472,6 +474,7 @@ public class BaseMessageCell: UITableViewCell {
             isActionButtonHidden = false
         default:
             if hasHtml {
+                configureFullMessageAccessibility(true)
                 actionButton.setTitle(String.localized("show_full_message"), for: .normal)
                 isActionButtonHidden = false
             } else if hasWebxdc {
@@ -584,9 +587,42 @@ public class BaseMessageCell: UITableViewCell {
         return nil
     }
 
+    private final class MessageSummary: UIAccessibilityElement {
+        override var accessibilityLabel: String? {
+            get { (accessibilityContainer as? BaseMessageCell)?.messageAnnouncement() }
+            set { super.accessibilityLabel = newValue }
+        }
+    }
+
+    private var messageSummary: MessageSummary?
+
+    func configureFullMessageAccessibility(_ enabled: Bool) {
+        isAccessibilityElement = !enabled
+        accessibilityLabel = nil
+        if enabled {
+            let summary = MessageSummary(accessibilityContainer: self)
+            summary.accessibilityTraits = .staticText
+            messageSummary = summary
+            accessibilityElements = [summary, actionButton]
+            setNeedsLayout()
+        } else {
+            messageSummary = nil
+            accessibilityElements = nil
+        }
+    }
+
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        messageSummary?.accessibilityFrameInContainerSpace = messageBackgroundContainer.convert(messageBackgroundContainer.bounds, to: self)
+    }
+
     public override func accessibilityElementDidBecomeFocused() {
+        accessibilityLabel = messageAnnouncement()
+    }
+
+    private func messageAnnouncement() -> String? {
         logger.info("jit-rendering accessibility string")  // jit-rendering is needed as the reactions summary require quite some database calls
-        guard let dcContextId, let dcMsgId else { return }
+        guard let dcContextId, let dcMsgId else { return nil }
         let dcContext = DcAccounts.shared.get(id: dcContextId)
         let msg = dcContext.getMessage(id: dcMsgId)
         let dcChat = dcContext.getChat(chatId: msg.chatId)
@@ -620,7 +656,7 @@ public class BaseMessageCell: UITableViewCell {
             }
         }
 
-        accessibilityLabel = "\(topLabelAccessibilityString) " +
+        return "\(topLabelAccessibilityString) " +
             "\(quoteAccessibilityString) " +
             "\(additionalAccessibilityString) " +
             "\(messageLabelAccessibilityString) " +
@@ -653,7 +689,7 @@ public class BaseMessageCell: UITableViewCell {
     }
 
     override public func prepareForReuse() {
-        accessibilityLabel = nil
+        configureFullMessageAccessibility(false)
         textLabel?.text = nil
         textLabel?.attributedText = nil
         topLabel.text = nil

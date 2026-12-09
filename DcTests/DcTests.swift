@@ -14,6 +14,21 @@ import UIKit
         DcTestContext.cleanup()
     }
 
+    @Test @MainActor func fullMessageAccessibilityOrderAndReuse() throws {
+        let cell = BaseMessageCell(style: .subtitle, reuseIdentifier: "message")
+        cell.configureFullMessageAccessibility(true)
+        #expect(!cell.isAccessibilityElement)
+        let elements = try #require(cell.accessibilityElements)
+        #expect(elements.count == 2)
+        let summary = try #require(elements.first as? UIAccessibilityElement)
+        cell.layoutIfNeeded()
+        #expect(summary.accessibilityFrameInContainerSpace == cell.messageBackgroundContainer.convert(cell.messageBackgroundContainer.bounds, to: cell))
+        #expect((elements.last as? UIButton) === cell.actionButton)
+        cell.prepareForReuse()
+        #expect(cell.isAccessibilityElement)
+        #expect(cell.accessibilityElements == nil)
+    }
+
     @Test @MainActor func webxdcShouldNotLeak() async throws {
         // send a webxdc message
         let selfChat = context.createChatByContactId(contactId: Int(DC_CONTACT_ID_SELF))
