@@ -10,6 +10,7 @@
 - Chats tab now always opens after restarting the app
 - Fixed wallpaper selection not applying until you restarted the app
 - Fixed success alert not showing when done exporting backup
+- Fixed VoiceOver not reaching the "Show Full Message" button
 - Message info for mini apps now show last updated date
 - Scroll down after sending a message on current device
 - More prominent "Send" button
