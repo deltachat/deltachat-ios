@@ -236,7 +236,7 @@ class AudioRecorderController: UIViewController, AVAudioRecorderDelegate {
             do {
                 try FileManager.default.removeItem(atPath: recordingFilePath)
             } catch {
-                logger.error("Cannot cancel action: \(error)")
+                logger.error("Cannot remove recording: \(error)")
             }
         }
     }
