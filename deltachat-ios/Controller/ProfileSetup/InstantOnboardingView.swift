@@ -10,7 +10,7 @@ class InstantOnboardingView: UIView {
     let privacyButton: UIButton
     private let privacyButtonWrapper: UIView
     let agreeButton: UIButton
-    let otherOptionsButton: UIButton
+    let scanQrButton: UIButton
 
     private let contentStackView: UIStackView
     private(set) var contentScrollView: UIScrollView
@@ -57,12 +57,12 @@ class InstantOnboardingView: UIView {
         privacyButtonWrapper.translatesAutoresizingMaskIntoConstraints = false
         privacyButtonWrapper.addSubview(privacyButton)
 
-        otherOptionsButton = UIButton(type: .system)
-        otherOptionsButton.setTitle(String.localized("instant_onboarding_show_more_instances"), for: .normal)
-        otherOptionsButton.translatesAutoresizingMaskIntoConstraints = false
-        otherOptionsButton.secondaryCapsule()
+        scanQrButton = UIButton(type: .system)
+        scanQrButton.setTitle(String.localized("scan_invitation_code"), for: .normal)
+        scanQrButton.translatesAutoresizingMaskIntoConstraints = false
+        scanQrButton.secondaryCapsule()
 
-        contentStackView = UIStackView(arrangedSubviews: [imageButton, nameTextField, hintLabelWrapper, privacyButtonWrapper, agreeButton, otherOptionsButton])
+        contentStackView = UIStackView(arrangedSubviews: [imageButton, nameTextField, hintLabelWrapper, privacyButtonWrapper, agreeButton, scanQrButton])
         contentStackView.translatesAutoresizingMaskIntoConstraints = false
         contentStackView.axis = .vertical
         contentStackView.alignment = .center
@@ -123,7 +123,7 @@ class InstantOnboardingView: UIView {
             hintLabelWrapper.trailingAnchor.constraint(greaterThanOrEqualTo: hintLabel.trailingAnchor),
             hintLabelWrapper.bottomAnchor.constraint(equalTo: hintLabel.bottomAnchor),
 
-            otherOptionsButton.widthAnchor.constraint(greaterThanOrEqualTo: agreeButton.widthAnchor)
+            scanQrButton.widthAnchor.constraint(greaterThanOrEqualTo: agreeButton.widthAnchor)
         ]
 
         NSLayoutConstraint.activate(constraints)
@@ -131,6 +131,5 @@ class InstantOnboardingView: UIView {
 
     func validateTextfield(text: String?) {
         agreeButton.isEnabled = text?.isEmpty == false
-        otherOptionsButton.isEnabled = text?.isEmpty == false
     }
 }
