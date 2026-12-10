@@ -232,12 +232,12 @@ class AudioRecorderController: UIViewController, AVAudioRecorderDelegate {
     }
 
     @objc func cancelAction() {
-        audioRecorder?.stop()
-        endRecordingSession()
-        do {
-            try FileManager.default.removeItem(atPath: recordingFilePath)
-        } catch {
-            logger.error("Cannot cancel action: \(error)")
+        dismiss(animated: true) { [recordingFilePath] in
+            do {
+                try FileManager.default.removeItem(atPath: recordingFilePath)
+            } catch {
+                logger.error("Cannot cancel action: \(error)")
+            }
         }
     }
 
