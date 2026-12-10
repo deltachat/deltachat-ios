@@ -84,7 +84,7 @@ class InstantOnboardingViewController: UIViewController {
         contentView.agreeButton.addTarget(self, action: #selector(InstantOnboardingViewController.acceptAndCreateButtonPressed), for: .touchUpInside)
         contentView.imageButton.addTarget(self, action: #selector(InstantOnboardingViewController.onAvatarTapped), for: .touchUpInside)
         contentView.privacyButton.addTarget(self, action: #selector(InstantOnboardingViewController.showPrivacy(_:)), for: .touchUpInside)
-        contentView.otherOptionsButton.addTarget(self, action: #selector(InstantOnboardingViewController.showOtherOptions(_:)), for: .touchUpInside)
+        contentView.scanQrButton.addTarget(self, action: #selector(InstantOnboardingViewController.scanQrCode), for: .touchUpInside)
 
         NotificationCenter.default.addObserver(
             self,
@@ -169,54 +169,21 @@ class InstantOnboardingViewController: UIViewController {
         self.present(alert, animated: true, completion: nil)
     }
 
-    @objc private func showOtherOptions(_ sender: UIButton) {
-        let alertController = UIAlertController(title: String.localized("instant_onboarding_show_more_instances"), message: nil, preferredStyle: .safeActionSheet)
-        let otherServersAction = UIAlertAction(title: String.localized("instant_onboarding_other_server").markAsExternal(), style: .default) { [weak self] _ in
+    @objc private func scanQrCode() {
+        let qrReader = QrCodeReaderController(title: String.localized("scan_invitation_code"))
+        qrReader.delegate = self
+        navigationController?.pushViewController(qrReader, animated: true)
+        qrCodeReader = qrReader
+    }
 
-            self?.storeImageAndName()
-
-            guard let url = URL(string: "https://chatmail.at/relays") else { return }
-
-            if UIApplication.shared.canOpenURL(url) {
-                UIApplication.shared.open(url)
+    private func showClassicEmailSetup() {
+        let accountSetupController = EditTransportViewController(dcAccounts: dcAccounts)
+        accountSetupController.onLoginSuccess = {
+            if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
+                appDelegate.reloadDcContext()
             }
         }
-
-        let manualAccountSetup = UIAlertAction(title: String.localized("manual_account_setup_option"), style: .default) { [weak self] _ in
-            DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
-
-                let accountSetupController = EditTransportViewController(dcAccounts: self.dcAccounts)
-                accountSetupController.onLoginSuccess = {
-                    if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
-                        appDelegate.reloadDcContext()
-                    }
-                }
-                self.navigationController?.pushViewController(accountSetupController, animated: true)
-            }
-        }
-
-        let scanQRCode = UIAlertAction(title: String.localized("scan_invitation_code"), style: .default) { [weak self] _ in
-            DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
-
-                let qrReader = QrCodeReaderController(title: String.localized("scan_invitation_code"))
-                qrReader.delegate = self
-
-                navigationController?.pushViewController(qrReader, animated: true)
-
-                self.qrCodeReader = qrReader
-            }
-        }
-
-        let cancelAction = UIAlertAction(title: String.localized("cancel"), style: .cancel)
-
-        alertController.addAction(otherServersAction)
-        alertController.addAction(scanQRCode)
-        alertController.addAction(manualAccountSetup)
-        alertController.addAction(cancelAction)
-
-        present(alertController, animated: true)
+        navigationController?.pushViewController(accountSetupController, animated: true)
     }
 
     private func moreButtonMenu() -> UIMenu {
@@ -229,8 +196,11 @@ class InstantOnboardingViewController: UIViewController {
         if dcContext.isTeamProfile {
             teamProfileAction.state = .on
         }
+        let classicEmailAction = UIAction(title: String.localized("manual_account_setup_option")) { [weak self] _ in
+            self?.showClassicEmailSetup()
+        }
 
-        return UIMenu(children: [proxyAction, teamProfileAction])
+        return UIMenu(children: [proxyAction, teamProfileAction, classicEmailAction])
     }
 
     @objc private func showProxySettings() {
@@ -293,7 +263,7 @@ class InstantOnboardingViewController: UIViewController {
         if dcContext.getProxies().isEmpty {
             navigationItem.setRightBarButtonItems([menuButton], animated: true)
         } else {
-            navigationItem.setRightBarButtonItems([proxyShieldButton], animated: true)
+            navigationItem.setRightBarButtonItems([menuButton, proxyShieldButton], animated: true)
         }
 
         updateProxyButton()
