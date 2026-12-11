@@ -701,6 +701,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				LiveActivities/WebxdcLiveActivityShared.swift,
+				ShortcutsWidgetProvider.swift,
 			);
 			target = 7A9FB13F1FB061E2001FEA36 /* deltachat-ios */;
 		};
