@@ -23,6 +23,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     }
     private var reactionMessageId: Int?
     private var contextMenuVisible = false
+    private var refreshMessagesAfterContextMenu = false
     private var isDraggingScrollView = false
     private var quoteReturnMessageIds: [Int] = []
 
@@ -1220,13 +1221,17 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
                     rightBarButtonItems.append(callButton)
                 }
             }
-            
+
             navigationItem.rightBarButtonItems = rightBarButtonItems
         }
     }
 
     private var refreshMessagesAfterEditing = false
     private func refreshMessages() {
+        // Keep the preview's source cell alive until the context menu has closed.
+        guard !contextMenuVisible else {
+            return refreshMessagesAfterContextMenu = true
+        }
         guard !tableView.isEditing else {
             return refreshMessagesAfterEditing = true
         }
@@ -2002,36 +2007,39 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 extension ChatViewController {
 
     func tableView(_ tableView: UITableView, willDisplayContextMenu configuration: UIContextMenuConfiguration, animator: UIContextMenuInteractionAnimating?) {
-        guard let messageId = configuration.identifier as? NSString, let index = messages.firstIndex(where: { $0.id == messageId.integerValue }) else { return }
-
-        let indexPath = IndexPath(row: index, section: 0)
-
-        guard let cell = tableView.cellForRow(at: indexPath) as? BaseMessageCell else { return }
-
-        cell.messageBackgroundContainer.isHidden = true
-        cell.reactionsView.isHidden = true
+        if let messageId = configuration.identifier as? NSString,
+           let index = messages.firstIndex(where: { $0.id == messageId.integerValue }),
+           let cell = tableView.cellForRow(at: IndexPath(row: index, section: 0)) as? BaseMessageCell {
+            cell.reactionsView.isHidden = true
+        }
         contextMenuVisible = true
-
         updateScrollDownButtonVisibility()
     }
 
     func tableView(_ tableView: UITableView, willEndContextMenuInteraction configuration: UIContextMenuConfiguration, animator: UIContextMenuInteractionAnimating?) {
-        guard let messageId = configuration.identifier as? NSString, let index = messages.firstIndex(where: { $0.id == messageId.integerValue }) else {
-            debugPrint("booooom")
-            return
+        if let messageId = configuration.identifier as? NSString,
+           let index = messages.firstIndex(where: { $0.id == messageId.integerValue }),
+           let cell = tableView.cellForRow(at: IndexPath(row: index, section: 0)) as? BaseMessageCell {
+            cell.reactionsView.isHidden = false
         }
 
-        let indexPath = IndexPath(row: index, section: 0)
-        guard let cell = tableView.cellForRow(at: indexPath) as? BaseMessageCell else {
-            debugPrint("booooom")
-            return
+        let finishDismissal = { [weak self] in
+            guard let self else { return }
+            assert(Thread.isMainThread)
+            contextMenuVisible = false
+            if refreshMessagesAfterContextMenu {
+                refreshMessagesAfterContextMenu = false
+                refreshMessages()
+                markSeenMessagesInVisibleArea()
+            }
+            updateScrollDownButtonVisibility()
         }
 
-        cell.messageBackgroundContainer.isHidden = false
-        cell.reactionsView.isHidden = false
-        contextMenuVisible = false
-
-        updateScrollDownButtonVisibility()
+        if let animator {
+            animator.addCompletion(finishDismissal)
+        } else {
+            finishDismissal()
+        }
     }
 
     func tableView(_ tableView: UITableView, previewForHighlightingContextMenuWithConfiguration configuration: UIContextMenuConfiguration) -> UITargetedPreview? {
@@ -2046,27 +2054,15 @@ extension ChatViewController {
         guard let messageId = configuration.identifier as? NSString else { return nil }
         guard let index = messages.firstIndex(where: { $0.id == messageId.integerValue }) else { return nil }
         let indexPath = IndexPath(row: index, section: 0)
-
-        guard let cell = tableView.cellForRow(at: indexPath) as? BaseMessageCell,
-              let messageSnapshotView = cell.messageBackgroundContainer.snapshotView(afterScreenUpdates: false) else { return nil }
-
-        let messageFrame = cell.messageBackgroundContainer.frame
-        let messageCenter = CGPoint(x: messageFrame.midX, y: messageFrame.midY)
-        let messageCenterInSuper = cell.convert(messageCenter, to: tableView)
-        let previewTarget = UIPreviewTarget(container: tableView, center: messageCenterInSuper)
+        guard let cell = tableView.cellForRow(at: indexPath) as? BaseMessageCell else { return nil }
+        let messageView = cell.messageBackgroundContainer
 
         let parameters = UIPreviewParameters()
         parameters.backgroundColor = .clear
-        
         // Apply the same rounded corners as the message bubble to preserve the shape during transition
-        let radius: CGFloat = 16
-        let rectCorners = cell.messageBackgroundContainer.rectCorners ?? UIRectCorner()
-        let path = UIBezierPath(roundedRect: messageSnapshotView.bounds,
-                                byRoundingCorners: rectCorners,
-                                cornerRadii: CGSize(width: radius, height: radius))
-        parameters.visiblePath = path
+        parameters.visiblePath = messageView.maskPath
 
-        return UITargetedPreview(view: messageSnapshotView, parameters: parameters, target: previewTarget)
+        return UITargetedPreview(view: messageView, parameters: parameters)
     }
 
     private func reactionItems(for messageId: Int) -> [UIMenuElement] {
@@ -2742,8 +2738,8 @@ extension ChatViewController: ChatEditingDelegate {
         let ids = rows.compactMap { messages[$0.row].id }
         if ids.contains(where: { dcContext.getMessage(id: $0).file != nil }) {
             actions.append(UIAction(title: String.localized("menu_share"), image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
-                    self?.shareAttachments(of: ids)
-                    self?.setEditing(isEditing: false)
+                self?.shareAttachments(of: ids)
+                self?.setEditing(isEditing: false)
             })
         }
         return UIMenu(children: actions)
