@@ -21,6 +21,14 @@ struct SelectShortcutsIntent: WidgetConfigurationIntent {
 
 @available(iOS 16.0, *)
 struct ShortcutQuery: EntityStringQuery {
+    struct QueryOptions: OptionSet {
+        let rawValue: Int
+        static let includeWebxdc = Self(rawValue: 1 << 0)
+        static let includeChats  = Self(rawValue: 1 << 1)
+        static let includeAll: Self = [.includeWebxdc, .includeWebxdc]
+    }
+    
+    var options: QueryOptions = .includeAll
 
     /// ----------------------------------
     /// **DO NOT** start dcAccounts.startIo() in widget.
@@ -38,15 +46,18 @@ struct ShortcutQuery: EntityStringQuery {
             guard parts.count == 3 else { return nil }
             let (type, accountId, id) = (parts[0], Int(Int32(parts[1]) ?? 0), Int(Int32(parts[2]) ?? 0))
             let dcContext = dcAccounts.get(id: accountId)
-            if type == "chat" {
+            if type == "chat" && options.contains(.includeChats) {
                 let chat = dcContext.getChat(chatId: id)
                 guard chat.isValid else { return nil }
                 return .chat(accountId: accountId, chatId: id, title: chat.name, image: chat.profileImage, color: chat.color)
-            } else if type == "app" {
+            } else if type == "app" && options.contains(.includeWebxdc) {
                 let msg = dcContext.getMessage(id: id)
-                guard msg.isValid else { return nil }
-                return .app(accountId: accountId, chatId: msg.chatId, messageId: msg.id, title: msg.getWebxdcAppName(), image: msg.getWebxdcPreviewImage()
-                )
+                guard msg.isValid, let info = msg.getWebxdcInfo() else { return nil }
+                let document = info.document ?? ""
+                let title = document.isEmpty ? info.name : "\(document) – \(info.name)"
+                let chat = dcContext.getChat(chatId: msg.chatId)
+                let subtitle = chat.name.isEmpty ? nil : "Shared with " + chat.name
+                return .app(accountId: accountId, chatId: msg.chatId, messageId: msg.id, title: title, subtitle: subtitle, image: msg.getWebxdcPreviewImage())
             } else {
                 return nil
             }
@@ -65,15 +76,25 @@ struct ShortcutQuery: EntityStringQuery {
         #endif
         var results: [Shortcut] = []
         for context in dcAccounts.getAll().map(dcAccounts.get(id:)) {
-            let chatlist = context.getChatlist(flags: 0 | DC_GCL_NO_SPECIALS, queryString: string.nilIfEmpty, queryId: 0)
-            for i in 0..<chatlist.length {
-                let chat = context.getChat(chatId: chatlist.getChatId(index: i))
-                results.append(.chat(accountId: context.id, chatId: chat.id, title: chat.name, image: chat.profileImage, color: chat.color))
+            if options.contains(.includeChats) {
+                let chatlist = context.getChatlist(flags: 0 | DC_GCL_NO_SPECIALS, queryString: string.nilIfEmpty, queryId: 0)
+                for i in 0..<chatlist.length {
+                    let chat = context.getChat(chatId: chatlist.getChatId(index: i))
+                    results.append(.chat(accountId: context.id, chatId: chat.id, title: chat.name, image: chat.profileImage, color: chat.color))
+                }
             }
-            let apps = context.getChatMedia(chatId: 0, messageType: DC_MSG_WEBXDC, messageType2: 0, messageType3: 0)
-            for msg in apps.reversed().map(context.getMessage(id:))
-                    where string.isEmpty || msg.getWebxdcAppName().localizedStandardContains(string) {
-                results.append(.app(accountId: context.id, chatId: msg.chatId, messageId: msg.id, title: msg.getWebxdcAppName(), image: msg.getWebxdcPreviewImage()))
+            if options.contains(.includeWebxdc) {
+                let apps = context.getChatMedia(chatId: 0, messageType: DC_MSG_WEBXDC, messageType2: 0, messageType3: 0)
+                for msg in apps.reversed().map(context.getMessage(id:))
+                        where string.isEmpty || msg.getWebxdcAppName().localizedStandardContains(string) {
+                    if let info = msg.getWebxdcInfo() {
+                        let document = info.document ?? ""
+                        let title = document.isEmpty ? info.name : "\(document) – \(info.name)"
+                        let chat = context.getChat(chatId: msg.chatId)
+                        let subtitle = chat.name.isEmpty ? nil : "Shared with " + chat.name
+                        results.append(.app(accountId: context.id, chatId: msg.chatId, messageId: msg.id, title: title, subtitle: subtitle, image: msg.getWebxdcPreviewImage()))
+                    }
+                }
             }
         }
         return results
@@ -113,14 +134,14 @@ struct ShortcutsProvider: AppIntentTimelineProvider {
 @available(iOS 16.0, *)
 enum Shortcut: Identifiable, AppEntity {
     case chat(accountId: Int, chatId: Int, title: String, image: UIImage?, color: UIColor)
-    case app(accountId: Int, chatId: Int, messageId: Int, title: String, image: UIImage?)
+    case app(accountId: Int, chatId: Int, messageId: Int, title: String, subtitle: String? = nil, image: UIImage?)
 
     static var defaultQuery = ShortcutQuery()
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Shortcut")
     var displayRepresentation: DisplayRepresentation {
         return switch self {
-        case let .app(_, _, _, title, image):
-            DisplayRepresentation(title: "\(title)", image: image?.representation)
+        case let .app(_, _, _, title, subtitle, image):
+            DisplayRepresentation(title: "\(title)", subtitle: subtitle.map { "\($0)" }, image: image?.representation)
         case let .chat(_, _, title, image, _):
             DisplayRepresentation(title: "\(title)", image: image?.circularRepresentation)
         }
@@ -129,7 +150,7 @@ enum Shortcut: Identifiable, AppEntity {
     var id: String {
         return switch self {
         case let .chat(accountId, chatId, _, _, _): "chat-\(accountId)-\(chatId)"
-        case let .app(accountId, _, messageId, _, _): "app-\(accountId)-\(messageId)"
+        case let .app(accountId, _, messageId, _, _, _): "app-\(accountId)-\(messageId)"
         }
     }
 
@@ -137,7 +158,7 @@ enum Shortcut: Identifiable, AppEntity {
         var urlComponents = URLComponents()
         urlComponents.scheme = "chat.delta.deeplink"
         switch self {
-        case let .app(accountId, chatId, messageId, _, _):
+        case let .app(accountId, chatId, messageId, _, _, _):
             urlComponents.host = "webxdc"
             urlComponents.queryItems = [
                 URLQueryItem(name: "msgId", value: "\(messageId)"),

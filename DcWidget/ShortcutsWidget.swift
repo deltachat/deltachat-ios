@@ -28,7 +28,7 @@ private struct DcShortcutWidgetView: View {
             LazyHGrid(rows: rows) {
                 ForEach(entry.shortcuts) { shortcut in
                     switch shortcut {
-                    case let .app(_, _, _, _, image):
+                    case let .app(_, _, _, _, _, image):
                         AppShortcutView(url: shortcut.url, image: image)
                     case let .chat(_, _, title, image, color):
                         ChatShortcutView(url: shortcut.url, title: title, image: image, color: color)
