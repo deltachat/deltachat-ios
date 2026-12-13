@@ -140,7 +140,16 @@ class WebxdcViewController: WebViewViewController {
             try {
                 const updates = await fetch("webxdc-update.json?"+lastSerial).then((response) => response.json())
                 updates.forEach((update) => {
-                  update_listener(update);
+                  try {
+                    update_listener(update);
+                  } catch (e) {
+                    reportError(
+                      new Error('status update callback threw', {
+                        cause: e,
+                      })
+                    )
+                  }
+
                   if (lastSerial < update["max_serial"]){
                     lastSerial = update["max_serial"]
                   }
