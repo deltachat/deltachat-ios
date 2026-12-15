@@ -61,11 +61,11 @@ struct ChatCardView: View {
                 VStack {
                     if isGroup {
                         Button(action: addMembers) {
-                            Text(String.localized("group_add_members")).frame(maxWidth: .infinity)
+                            Label(String.localized("group_add_members"), systemImage: "person.badge.plus").frame(maxWidth: .infinity)
                         }
                     }
                     Button(action: qrInvite) {
-                        Text(String.localized("invite_via_link_or_qr_code")).frame(maxWidth: .infinity)
+                        Label(String.localized("invite_via_link_or_qr_code"), systemImage: "qrcode").frame(maxWidth: .infinity)
                     }
                 }
                 .fixedSize(horizontal: true, vertical: false) // all buttons as wide as the widest one
