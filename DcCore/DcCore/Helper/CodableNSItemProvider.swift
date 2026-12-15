@@ -45,8 +45,8 @@ public enum CodableNSItemProvider: Codable, Equatable {
             case UTType.video.identifier: loadFile(forType: .video, DC_MSG_VIDEO)
             case UTType.fileURL.identifier: loadFileURL()
             case UTType.url.identifier: loadImageAtUrlOrUrlAsText()
-            case UTType.plainText.identifier: loadText()
-            case UTType.text.identifier: loadText()
+            case UTType.plainText.identifier: loadText(for: .plainText)
+            case UTType.text.identifier: loadText(for: .text)
             case UTType.item.identifier: loadFile(forType: .item, DC_MSG_FILE)
             default: continuation.resume(throwing: Error.unknownType)
             }
@@ -66,7 +66,7 @@ public enum CodableNSItemProvider: Codable, Equatable {
                     if provider.hasItemConformingToTypeIdentifier(UTType.item.identifier) {
                         loadFile(forType: .item, DC_MSG_FILE)
                     } else {
-                        loadText()
+                        loadText(for: .fileURL)
                     }
                 }
             }
@@ -114,14 +114,14 @@ public enum CodableNSItemProvider: Codable, Equatable {
                     } else if let url {
                         continuation.resume(returning: .text(text: url.absoluteString))
                     } else {
-                        loadText()
+                        loadText(for: .url)
                     }
                 }
             }
-            func loadText() {
-                _ = provider.loadObject(ofClass: String.self) { string, error in
+            func loadText(for identifier: UTType) {
+                provider.loadObjectWithKeyedUnarchiverFallback(ofClass: NSString.self, for: identifier) { string, error in
                     if let string {
-                        continuation.resume(returning: .text(text: string))
+                        continuation.resume(returning: .text(text: string as String))
                     } else {
                         continuation.resume(throwing: error ?? Error.loadingStringFailed)
                     }
@@ -160,6 +160,24 @@ extension FileManager {
                 try FileManager.default.removeItem(at: dst)
             }
             try FileManager.default.copyItem(at: src, to: dst)
+        }
+    }
+}
+
+extension NSItemProvider {
+    func loadObjectWithKeyedUnarchiverFallback<T: NSItemProviderReading & NSSecureCoding & NSObject>(ofClass: T.Type, for contentType: UTType, completion: @escaping @Sendable (T?, (any Error)?) -> Void) {
+        loadObject(ofClass: T.self) { [self] t, loadObjectError in
+            if let t = t as? T {
+                completion(t, loadObjectError)
+            } else {
+                loadDataRepresentation(forTypeIdentifier: contentType.identifier) { data, loadDataError in
+                    if let data, let unarchived = try? NSKeyedUnarchiver.unarchivedObject(ofClass: T.self, from: data) {
+                        completion(unarchived, nil)
+                    } else {
+                        completion(nil, loadObjectError ?? loadDataError)
+                    }
+                }
+            }
         }
     }
 }
