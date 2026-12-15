@@ -38,6 +38,9 @@ struct ChatCardView: View {
             }
             .contentShape(Rectangle())
             .onTapGesture(perform: showProfile)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(.default, showProfile)
 
             if !description.isEmpty {
                 Text(description).lineLimit(8)
@@ -69,6 +72,7 @@ struct ChatCardView: View {
         .frame(maxWidth: 500)
         .background(Color(DcColors.defaultBackgroundColor).opacity(0.9), in: RoundedRectangle(cornerRadius: 16))
         .padding()
+        .ignoresSafeArea() // the card scrolls below navigation bar and input bar, their safe area must not shift it
     }
 
     private var avatar: some View {
