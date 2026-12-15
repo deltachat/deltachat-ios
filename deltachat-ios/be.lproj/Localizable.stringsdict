@@ -422,5 +422,25 @@
 			<string>%d непрачытаных паведамленняў</string>
 		</dict>
 	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Вы абодва — удзельнікі суполкі «%1$@» і %2$d іншага чата</string>
+			<key>few</key>
+			<string>Вы абодва — удзельнікі суполкі «%1$@» і %2$d іншых чатаў</string>
+			<key>many</key>
+			<string>Вы абодва — удзельнікі суполкі «%1$@» і %2$d іншых чатаў</string>
+			<key>other</key>
+			<string>Вы абодва — удзельнікі суполкі «%1$@» і %2$d іншых чатаў</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

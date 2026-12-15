@@ -281,6 +281,8 @@
 "share_invite_link" = "Compartir ligazón de convite";
 // deprecated
 "share_invite_link_explain" = "Calquera persoa con esta ligazón pode ver o teu perfil e comezar a conversar contigo. Compártea só coas persoas de confianza.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "Comparta só con xente coñecida";
 "invite_friends" = "Convidar amizades";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Contacta comigo en Delta Chat:\n %1$@";
@@ -341,23 +343,23 @@
 "device_talk_welcome_message2" = "Ponte en contacto!\n\n🙌 Preme \"Código QR\" na pantalla principal de ambos dispositivos. Escolle \"Escanear código QR\" nun dispositivo e apúntao ao outro.\n\n🌍 Se non estás na mesma habitación, escanea mediante videochamada ou comparte unha ligazón de invitación dende \"Escanear código QR\".\n\nDespois: Goza da túa experiencia de mensaxería descentralizada. A diferenza doutras aplicacións populares, sen control central nin seguimento, nin venderte a ti, amizades ou familiares a grandes organizacións.";
 "edit_contact" = "Editar contacto";
 // Verb "to pin", making something sticky, not a noun or abbreviation for "pin number".
-"pin_chat" = "Cravar conversa";
+"pin_chat" = "Prender conversa";
 // Opposite of "Pin chat", removing the sticky-state from a chat.
-"unpin_chat" = "Descravar conversa";
+"unpin_chat" = "Desprender conversa";
 // Verb "to pin", making something sticky, not a noun or abbreviation for "pin number".
-"pin" = "Cravar";
+"pin" = "Prender";
 // Adj. of "pin", describing a state of being pinned.
-"pinned" = "Cravado";
-"pin_for_everyone_ask" = "Crava-la mensaxe para tódalas persoas na conversa?";
-"pin_for_everyone" = "Cravar para tódalas persoas";
+"pinned" = "Prendido";
+"pin_for_everyone_ask" = "Prende-la mensaxe para tódalas persoas na conversa?";
+"pin_for_everyone" = "Prender para tódalas persoas";
 // Opposite of "Pin", removing the sticky-state from a chat or message.
-"unpin" = "Descravar";
-"unpin_for_everyone_ask" = "Descrava-la mensaxe para tódalas persoas na conversa?";
-"unpin_for_everyone" = "Descravar para tódalas persoas";
-"message_pinned_by_you" = "Cravou unha mensaxe";
-"message_pinned_by_other" = "Mensaxe cravada por %1$@";
-"message_unpinned_by_you" = "Descravou a mensaxe";
-"message_unpinned_by_other" = "Mensaxe descravada por %1$@";
+"unpin" = "Desprender";
+"unpin_for_everyone_ask" = "Desprende-la mensaxe para tódalas persoas na conversa?";
+"unpin_for_everyone" = "Desprender para tódalas persoas";
+"message_pinned_by_you" = "Prendeu unha mensaxe";
+"message_pinned_by_other" = "Mensaxe prendida por %1$@";
+"message_unpinned_by_you" = "Desprendeu a mensaxe";
+"message_unpinned_by_other" = "Mensaxe desprendida por %1$@";
 "ConversationFragment_quoted_message_not_found" = "Non se atopa a mensaxe orixinal";
 "reply_privately" = "Responder de xeito privado";
 "source_code" = "Código Fonte";
@@ -466,6 +468,16 @@
 "attachment_failed_to_load" = "Erro ao cargar o anexo";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Gravación continua";
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Tódolos membros poden engadir e eliminar outros.";
+"chat_card_channel_explain" = "Engadir membros mediante convite.";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Ningunha conversa en común";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Ambos sodes membros de %1$@";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Engadir descrición";
+"invite_via_link_or_qr_code" = "Convidar mediate ligazón ou código QR";
 // mailing lists
 "mailing_list" = "Lista de correo";
 // webxdc
@@ -691,6 +703,7 @@
 "pref_outgoing_worse" = "Menor calidade, aforro de datos";
 "pref_vibrate" = "Vibrar";
 "pref_screen_security" = "Seguridade da pantalla";
+"pref_screen_security_explain" = "Bloquear capturas de pantalla e evitar que os asistentes de IA escaneen as súas mensaxes";
 "pref_screen_security_please_restart_hint" = "Para aplicar o axuste de seguridade da pantalla debes reiniciar a app.";
 "pref_notifications" = "Notificacións";
 "pref_mention_notifications" = "Mencións";
@@ -934,6 +947,8 @@
 "qrshow_join_contact_title" = "Código QR de convite";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Escanea isto para conectar con %1$@-";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "Non pode escanear o código?";
 "set_name_and_avatar_explain" = "Define un nome recoñecíbel polos teus contactos. Tamén podes definir unha imaxe de perfil.";
 "please_enter_name" = "Por favor escribe un nome.";
 "qraccount_qr_code_cannot_be_used" = "O código QR escaneado non se pode utilizar para crear unha nova conta.";

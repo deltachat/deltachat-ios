@@ -281,6 +281,8 @@
 "share_invite_link" = "Udostępnij link zaproszenia";
 // deprecated
 "share_invite_link_explain" = "Każdy, kto ma ten link, może zobaczyć twój profil i rozpocząć z tobą czat. Udostępniaj go tylko osobom, którym ufasz.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "Udostępniaj tylko osobom, które znasz";
 "invite_friends" = "Zaproś znajomych";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Skontaktuj się ze mną przez Delta Chat:\n%1$@";
@@ -466,6 +468,16 @@
 "attachment_failed_to_load" = "Nie udało się załadować załącznika";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Zablokuj nagrywanie";
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Wszyscy członkowie mogą dodawać i usuwać inne osoby.";
+"chat_card_channel_explain" = "Dodaj członków, wysyłając im zaproszenie.";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Brak wspólnych czatów";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Oboje jesteście członkami %1$@";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Dodaj opis";
+"invite_via_link_or_qr_code" = "Zaproś poprzez link lub kod QR";
 // mailing lists
 "mailing_list" = "Lista mailingowa";
 // webxdc
@@ -691,6 +703,7 @@
 "pref_outgoing_worse" = "Gorsza jakość, mały rozmiar";
 "pref_vibrate" = "Wibracje";
 "pref_screen_security" = "Zabezpieczenie ekranu";
+"pref_screen_security_explain" = "Blokuj zrzuty ekranu i uniemożliwiaj typowym asystentom AI skanowanie twoich wiadomości";
 "pref_screen_security_please_restart_hint" = "Aby zastosować ustawienia bezpieczeństwa ekranu, uruchom ponownie aplikację.";
 "pref_notifications" = "Powiadomienia";
 "pref_mention_notifications" = "Wzmianki";
@@ -934,6 +947,8 @@
 "qrshow_join_contact_title" = "Kod QR zaproszenia";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Zeskanuj go w celu skonfigurowania kontaktu z %1$@";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "Nie możesz zeskanować kodu?";
 "set_name_and_avatar_explain" = "Ustaw nazwę, którą rozpoznają twoje kontakty. Możesz także ustawić zdjęcie profilowe.";
 "please_enter_name" = "Wpisz nazwę.";
 "qraccount_qr_code_cannot_be_used" = "Zeskanowanego kodu QR nie można użyć do założenia nowego konta.";

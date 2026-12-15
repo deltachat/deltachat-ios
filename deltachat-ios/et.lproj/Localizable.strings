@@ -281,6 +281,8 @@
 "share_invite_link" = "Jaga kutselinki";
 // deprecated
 "share_invite_link_explain" = "Kellel iganes on see link, saab vaadata sinu profiili ja alustada sinuga vestlust. Jaga seda nendega, keda sa tõeliselt usaldad.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "Jag vaid inimestega, keda sa tead";
 "invite_friends" = "Kutsu sõptu";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Suhtle minuga Delta Chati abil:\n%1$@";
@@ -466,6 +468,16 @@
 "attachment_failed_to_load" = "Manuse laadimine ei õnnestunud";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Jätka salvestamist";
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Kõik liikmed saavad lisada ja eemaldada teisi liikmeid.";
+"chat_card_channel_explain" = "Uue liikme lisamiseks saada talle kutse.";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Pole ühiseid vestlusi";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Te olete mõlemad „%1$@“ grupi liikmed";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Lisa kirjeldus";
+"invite_via_link_or_qr_code" = "Saada kutse lingina või QR-koodina";
 // mailing lists
 "mailing_list" = "Postiloend";
 // webxdc
