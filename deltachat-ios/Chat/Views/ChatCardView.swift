@@ -57,6 +57,7 @@ struct ChatCardView: View {
                 Text(String.localized(isGroup ? "chat_card_group_explain" : "chat_card_channel_explain"))
                     .font(.preferredFont(for: .subheadline, weight: .regular))
                     .foregroundColor(.secondary)
+                    .padding(.top, 8)
                 VStack {
                     if isGroup {
                         Button(action: addMembers) {
