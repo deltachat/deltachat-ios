@@ -51,7 +51,7 @@ struct ChatCardView: View {
 
             if chat.canSend && (isGroup || chat.isOutBroadcast) {
                 Text(String.localized(isGroup ? "chat_card_group_explain" : "chat_card_channel_explain"))
-                    .font(.footnote)
+                    .font(.subheadline)
                     .foregroundColor(.secondary)
                 if isGroup {
                     Button(String.localized("group_add_members"), action: addMembers)
@@ -59,6 +59,7 @@ struct ChatCardView: View {
                 Button(String.localized("invite_via_link_or_qr_code"), action: qrInvite)
             }
         }
+        .fixedSize(horizontal: false, vertical: true) // wrap texts instead of truncating them
         .multilineTextAlignment(.center)
         .modifier { view in
             if #available(iOS 26.0, *) {
