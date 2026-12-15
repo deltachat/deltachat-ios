@@ -46,6 +46,7 @@ struct ChatCardView: View {
                 Text(description).lineLimit(8)
             } else if chat.canSend && (isGroup || chat.isOutBroadcast) {
                 Button(String.localized("chat_card_set_description"), action: editDescription)
+                    .buttonStyle(.borderless)
             }
 
             if chat.canSend && (isGroup || chat.isOutBroadcast) {
@@ -71,7 +72,8 @@ struct ChatCardView: View {
         .padding()
         .frame(maxWidth: 500)
         .background(Color(DcColors.defaultBackgroundColor).opacity(0.9), in: RoundedRectangle(cornerRadius: 16))
-        .padding()
+        .padding(.vertical)
+        .padding(.horizontal, 40) // same as EmptyStateLabel
         .ignoresSafeArea() // the card scrolls below navigation bar and input bar, their safe area must not shift it
     }
 
