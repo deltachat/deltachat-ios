@@ -383,7 +383,7 @@
 	<key>chat_card_shared_chats_and_more</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@localized_format_key@</string>
+		<string>%2$#@localized_format_key@</string>
 		<key>localized_format_key</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>
