@@ -527,9 +527,7 @@
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by contact name
 "instant_onboarding_contact_info" = "%1$@ ကို အဆက်အသွယ်အဖြစ် ထည့်မည်";
 // Question shown when another user's QR code is scanned from onboarding screen
-"instant_onboarding_confirm_contact" = "အဆက်အသွယ်ကို အတည်ပြုပါသလား?";
 // Question shown when group's/channel's QR code is scanned from onboarding screen
-"instant_onboarding_confirm_group" = "အဖွဲ့ကို အတည်ပြုပါသလား?";
 "welcome_chat_over_email" = "အီးမေးလ်မှတစ်ဆင့် ချတ်လုပ်ပါ";
 "scan_invitation_code" = "ဖိတ်ကြားချက်ကုဒ်ကို စကင်ဖတ်ပါ";
 "login_advanced_hint" = "ဤလော့ဂ်အင်သည် အဆင့်မြင့် အသုံးပြုသူများအတွက်ဖြစ်သည်။\n\nအခြားအက်ပ်တွင် သင်အသုံးပြုနေသောလိပ်စာကို မသုံးပါနှင့်။";
@@ -553,8 +551,6 @@
 "proxy_invalid" = "ပရောက်ဆီ မမှန်ကန်ပါ";
 "proxy_list_header" = "ပရောက်ဆီ စာရင်း";
 "proxy_delete" = "ပရောက်ဆီကို ဖျက်ပါ";
-"proxy_delete_explain" = "ဤပရောက်ဆီကို ဖျက်ချင်တာ သေချာပါသလား?";
-"proxy_use_proxy_confirm" = "ဤပရောက်ဆီကို အသုံးပြုမည်လား?";
 "proxy_share_explain" = "သင်၏ ပရောက်ဆီကို အခြားသူများအား မျှဝေပါ";
 "proxy_share_link" = "ပရောက်ဆီ လင့်ခ်ကို မျှဝေပါ";
 "proxy_enabled" = "ပရောက်ဆီကို ဖွင့်ထားသည်";
@@ -572,8 +568,6 @@
 // deprecated
 "login_error_mail" = "အီးမေးလ် လိပ်စာ မှားယွင်းနေသည်";
 "import_backup_title" = "မိတ္တူကို တင်သွင်းပါ";
-"import_backup_ask" = "မိတ္တူမှ ဒေတာများကို တင်သွင်းမည်လား?";
-"import_backup_no_backup_found" = "မိတ္တူ ရှာမတွေ့ပါ";
 // TLS certificate checks
 "accept_invalid_certificates" = "မမှန်ကန်သော လက်မှတ်များကို လက်ခံပါ";
 "switch_account" = "အကောင့် ပြောင်းပါ";
@@ -598,8 +592,6 @@
 "forward_to" = "သို့ ထပ်ဆင့်ပို့ပါ";
 // first placeholder is replaced by the number of files (always 2 or more); second placeholder is replaced by a chat name
 "ask_send_files_to_chat" = "ဖိုင် %1$d ခုကို %2$@ သို့ ပို့မည်လား?";
-"ask_send_files_to_selected_chats" = "ရွေးချယ်ထားသော ချတ်များသို့ ဖိုင်များကို ပို့မည်လား?";
-"share_text_multiple_chats" = "ချတ်အများအပြားသို့ စာသားမျှဝေပါ";
 "share_abort" = "မျှဝေခြင်းကို ပယ်ဖျက်ပါ";
 // preferences
 "pref_profile_info_headline" = "ပရိုဖိုင် အချက်အလက်";
@@ -741,14 +733,9 @@
 "after_5_weeks" = "၅ ပတ်အကြာ";
 "autodel_after_1_year" = "၁ နှစ်အကြာ";
 // system messages
-"systemmsg_subject_for_new_contact" = "အဆက်အသွယ်အသစ်";
-"systemmsg_failed_sending_to" = "သို့ပေးပို့ခြင်း မအောင်မြင်ပါ";
 // %1$s will be replaced by the old group name, %2$s will be replaced by the new group name
-"group_name_changed_by_you" = "သင်သည် အဖွဲ့အမည်ကို \"%2$@\" သို့ ပြောင်းလဲခဲ့သည်";
 // %1$s will be replaced by the old group name, %2$s will be replaced by the new group name, %3$s will be replaced by name and address of the contact who did the action.
-"group_name_changed_by_other" = "%3$@ သည် အဖွဲ့အမည်ကို \"%2$@\" သို့ ပြောင်းလဲခဲ့သည်";
 // %1$s will be replaced by the old channel name, %2$s will be replaced by the new channel name
-"channel_name_changed" = "ချန်နယ်အမည်ကို \"%2$@\" သို့ ပြောင်းလဲလိုက်သည်";
 "group_image_changed_by_you" = "သင်သည် အဖွဲ့ရုပ်ပုံကို ပြောင်းလဲခဲ့သည်";
 // %1$s will be replaced by name of the contact who did the action
 "group_image_changed_by_other" = "%1$@ သည် အဖွဲ့ရုပ်ပုံကို ပြောင်းလဲခဲ့သည်";
@@ -820,7 +807,6 @@
 "messages_are_e2ee" = "မက်ဆေ့ချ်များကို အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားသည်။";
 "chat_protection_enabled_tap_to_learn_more" = "ချတ်ကို ကာကွယ်ထားသည်။ ပိုမိုလေ့လာရန် နှိပ်ပါ။";
 "chat_protection_enabled_explanation" = "ဤချတ်၏ မက်ဆေ့ချ်များအားလုံးကို အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားပါသည်။";
-"invalid_unencrypted_tap_to_learn_more" = "ကုဒ်ဝှက်မထားပါ။ ပိုမိုလေ့လာရန် နှိပ်ပါ။";
 "invalid_unencrypted_explanation" = "ဤချတ်သည် ကုဒ်ဝှက်စနစ်ကို အပြည့်အဝ အသုံးမပြုနိုင်ပါ။";
 "learn_more" = "ပိုမိုလေ့လာရန်";
 "devicemsg_self_deleted" = "ဤမက်ဆေ့ချ်ကို မိမိကိုယ်တိုင် ဖျက်လိုက်ပြီ။";
@@ -836,13 +822,7 @@
 "qrscan_hint" = "QR ကုဒ်ကို ဘောင်အတွင်း ချိန်ပါ။";
 "qrscan_hint_desktop" = "သင့်ဖုန်းမှ QR ကုဒ်ကို စကင်ဖတ်ပါ။";
 "qrscan_failed" = "QR စကင်ဖတ်ခြင်း မအောင်မြင်ပါ";
-"qrscan_ask_join_group" = "ဤအဖွဲ့သို့ ဝင်မည်လား?";
-"qrscan_ask_join_channel" = "ဤချန်နယ်သို့ ဝင်မည်လား?";
-"qrscan_contains_text" = "၎င်းတွင် စာသားပါဝင်သည်";
-"qrscan_contains_url" = "၎င်းတွင် လင့်ခ်ပါဝင်သည်";
 "withdraw_verifycontact_explain" = "အဆက်အသွယ် အတည်ပြုခြင်းကို ရုပ်သိမ်းမည်လား?";
-"withdraw_verifygroup_explain" = "အဖွဲ့ အတည်ပြုခြင်းကို ရုပ်သိမ်းမည်လား?";
-"withdraw_joinbroadcast_explain" = "အသံလွှင့်ချန်နယ်သို့ ဝင်ရောက်ခြင်းကို ရုပ်သိမ်းမည်လား?";
 "withdraw_qr_code" = "QR ကုဒ်ကို ရုပ်သိမ်းပါ";
 "revive_verifycontact_explain" = "အဆက်အသွယ် အတည်ပြုခြင်းကို ပြန်လည်အသက်သွင်းမည်လား?";
 "revive_qr_code" = "QR ကုဒ်ကို ပြန်လည်အသက်သွင်းပါ";
@@ -867,12 +847,10 @@
 // placeholder will be replaced by the name of the inviter.
 "secure_join_replies" = "%1$@ ထံမှ အကြောင်းပြန်ကြားမှုများ...";
 "secure_join_wait" = "ကျေးဇူးပြု၍ ခဏစောင့်ပါ...";
-"contact_verified" = "အဆက်အသွယ် အတည်ပြုပြီးပါပြီ";
 "contact_blocked" = "အဆက်အသွယ်ကို ပိတ်ပင်ထားသည်";
 "mailto_dialog_header_select_chat" = "ချတ်ကို ရွေးချယ်ပါ";
 // first placeholder is the name of the chat
 "confirm_replace_draft" = "%1$@ ရှိ မူကြမ်းကို အစားထိုးမည်လား?";
-"mailto_link_could_not_be_decoded" = "လင့်ခ်ကို ဖတ်၍မရပါ";
 "remove_quote" = "ကိုးကားချက်ကို ဖယ်ရှားပါ";
 "remove_attachment" = "ပူးတွဲပါဖိုင်ကို ဖယ်ရှားပါ";
 // notifications
