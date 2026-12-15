@@ -131,5 +131,8 @@ class InstantOnboardingView: UIView {
 
     func validateTextfield(text: String?) {
         agreeButton.isEnabled = text?.isEmpty == false
+
+        // dim to not let it look like the primary button if "Agree" is disabled on entering the dialog
+        scanQrButton.alpha = text?.isEmpty == false ? 1 : 0.3
     }
 }
