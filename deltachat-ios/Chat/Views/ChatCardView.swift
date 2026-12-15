@@ -35,6 +35,12 @@ struct ChatCardView: View {
                 }
                 .font(.subheadline)
                 .foregroundColor(.secondary)
+
+                if !description.isEmpty {
+                    Text(description)
+                        .lineLimit(8)
+                        .multilineTextAlignment(.leading) // the text box is centered, its lines are left-aligned
+                }
             }
             .contentShape(Rectangle())
             .onTapGesture(perform: showProfile)
@@ -42,11 +48,7 @@ struct ChatCardView: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityAction(.default, showProfile)
 
-            if !description.isEmpty {
-                Text(description)
-                    .lineLimit(8)
-                    .multilineTextAlignment(.leading) // the text box is centered, its lines are left-aligned
-            } else if chat.canSend && (isGroup || chat.isOutBroadcast) {
+            if description.isEmpty && chat.canSend && (isGroup || chat.isOutBroadcast) {
                 Button(String.localized("chat_card_set_description"), action: editDescription)
                     .buttonStyle(.borderless)
             }
