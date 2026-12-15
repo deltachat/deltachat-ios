@@ -616,7 +616,12 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        toolbarHeight = toolbarContainerView.frame.height - view.keyboardLayoutGuide.layoutFrame.height
+        // after returning from a controller that showed the keyboard, keyboardLayoutGuide may still report the keyboard
+        // while the toolbar has already shrunk; the difference would be negative then and must not be used
+        let toolbarHeight = toolbarContainerView.frame.height - view.keyboardLayoutGuide.layoutFrame.height
+        if toolbarHeight > 0 {
+            self.toolbarHeight = toolbarHeight
+        }
 
         if tableView.bounds.size != lastTableViewBoundsSize {
             // - on the first layout, start at the bottom, with the newest message
