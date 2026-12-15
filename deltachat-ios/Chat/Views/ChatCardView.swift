@@ -15,8 +15,8 @@ struct ChatCardView: View {
         let contact = chat.isMultiUser ? nil : chat.getContactIds(dcContext).first.map { dcContext.getContact(id: $0) }
         let description = (contact?.status ?? dcContext.getChatDescription(chatId: chat.id)).trimmingCharacters(in: .whitespacesAndNewlines)
 
-        VStack(spacing: 8) {
-            VStack(spacing: 8) {
+        VStack(spacing: 12) {
+            VStack(spacing: 12) {
                 avatar
                 Text(chat.name).font(.preferredFont(for: .title3, weight: .bold))
                 Group {
@@ -57,7 +57,7 @@ struct ChatCardView: View {
                 Text(String.localized(isGroup ? "chat_card_group_explain" : "chat_card_channel_explain"))
                     .font(.preferredFont(for: .subheadline, weight: .regular))
                     .foregroundColor(.secondary)
-                    .padding(.top, 8)
+                    .padding(.top, 12)
                 VStack {
                     if isGroup {
                         Button(action: addMembers) {
