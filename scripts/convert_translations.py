@@ -51,7 +51,8 @@ def generate_stringsdict(plurals: list, xml: TextIO) -> None:
         xml.write(f"\t<key>{key}</key>\n")
         xml.write("\t<dict>\n")
         xml.write("\t\t<key>NSStringLocalizedFormatKey</key>\n")
-        xml.write("\t\t<string>%#@localized_format_key@</string>\n")
+        count_arg = "%2$" if "%2$d" in "".join(item.text or "" for item in elem) else "%"
+        xml.write(f"\t\t<string>{count_arg}#@localized_format_key@</string>\n")
         xml.write("\t\t<key>localized_format_key</key>\n")
         xml.write("\t\t<dict>\n")
         xml.write("\t\t\t<key>NSStringFormatSpecTypeKey</key>\n")
