@@ -18,23 +18,25 @@ struct ChatCardView: View {
         VStack(spacing: 12) {
             VStack(spacing: 12) {
                 avatar
-                Text(chat.name).font(.preferredFont(for: .title3, weight: .bold))
-                Group {
-                    if let contact {
-                        if let lastSeen = contact.getSubtitle(oldOnly: false) {
-                            Text(lastSeen)
+                VStack(spacing: 4) {
+                    Text(chat.name).font(.preferredFont(for: .title3, weight: .bold))
+                    Group {
+                        if let contact {
+                            if let lastSeen = contact.getSubtitle(oldOnly: false) {
+                                Text(lastSeen)
+                            }
+                            Text(sharedChats(contactId: contact.id))
+                        } else if isGroup {
+                            Text(String.localized("tab_group") + " · " + String.localized("n_members", chat.getContactIds(dcContext).count))
+                        } else if chat.isOutBroadcast {
+                            Text(String.localized("channel") + " · " + String.localized("n_recipients", chat.getContactIds(dcContext).count))
+                        } else {
+                            Text(String.localized("channel"))
                         }
-                        Text(sharedChats(contactId: contact.id))
-                    } else if isGroup {
-                        Text(String.localized("tab_group") + " · " + String.localized("n_members", chat.getContactIds(dcContext).count))
-                    } else if chat.isOutBroadcast {
-                        Text(String.localized("channel") + " · " + String.localized("n_recipients", chat.getContactIds(dcContext).count))
-                    } else {
-                        Text(String.localized("channel"))
                     }
+                    .font(.preferredFont(for: .subheadline, weight: .regular))
+                    .foregroundColor(.secondary)
                 }
-                .font(.preferredFont(for: .subheadline, weight: .regular))
-                .foregroundColor(.secondary)
 
                 if !description.isEmpty {
                     Text(description)
