@@ -385,6 +385,8 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         return view
     }()
 
+    private var chatCardHost: UIHostingController<ChatCardView>?
+
     private var _bag: [Any/*Cancellable*/] = []
     private var bag: [AnyCancellable] {
         get { _bag.compactMap { $0 as? AnyCancellable } }
@@ -622,6 +624,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             //   if at the bottom, stay at the bottom, otherwise, the scroll position is kept.
             let wasScrolledToBottom = lastTableViewBoundsSize == .zero || isScrolledToBottom(tableViewBoundsHeight: lastTableViewBoundsSize.height)
             lastTableViewBoundsSize = tableView.bounds.size
+            updateChatCard()
             if wasScrolledToBottom {
                 scrollToBottom(animated: false)
             }
@@ -717,6 +720,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
             dcChat = self.dcContext.getChat(chatId: chatId)
             updateTitle()
+            updateChatCard()
             checkInputBarVisibility()
         }
     }
@@ -728,6 +732,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             dcChat = self.dcContext.getChat(chatId: chatId)
             refreshMessages()
             updateTitle()
+            updateChatCard()
             checkInputBarVisibility()
         }
     }
@@ -1396,8 +1401,42 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         }
     }
 
+    private var showsChatCard: Bool {
+        dcChat.isEncrypted && !dcChat.isSelfTalk && !dcChat.isDeviceTalk
+    }
+
+    private func updateChatCard() {
+        guard showsChatCard, tableView.bounds.width > 0 else { return }
+        let wasScrolledToBottom = isScrolledToBottom()
+        let chatId = chatId
+        let host = UIHostingController(rootView: ChatCardView(
+            dcContext: dcContext,
+            chat: dcChat,
+            addMembers: { [weak self] in
+                guard let self else { return }
+                navigationController?.pushViewController(AddGroupMembersViewController(dcContext: dcContext, chatId: chatId), animated: true)
+            },
+            qrInvite: { [weak self] in
+                guard let self else { return }
+                navigationController?.pushViewController(QrViewController(dcContext: dcContext, chatId: chatId), animated: true)
+            },
+            editDescription: { [weak self] in
+                guard let self else { return }
+                navigationController?.pushViewController(EditGroupViewController(dcContext: dcContext, chat: dcChat, focusDescription: true), animated: true)
+            }
+        ))
+        host.view.backgroundColor = .clear
+        let width = tableView.bounds.width
+        host.view.frame.size = CGSize(width: width, height: host.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude)).height)
+        chatCardHost = host
+        tableView.tableHeaderView = host.view
+        if wasScrolledToBottom {
+            scrollToBottom(animated: false)
+        }
+    }
+
     private func showEmptyStateView(_ show: Bool) {
-        if show {
+        if show && !showsChatCard {
             if dcChat.isMultiUser {
                 if dcChat.isOutBroadcast {
                     emptyStateView.text = String.localized("chat_new_channel_hint")

@@ -50,9 +50,12 @@ class EditGroupViewController: UITableViewController, MediaPickerDelegate {
         return button
     }()
 
-    init(dcContext: DcContext, chat: DcChat) {
+    private var focusDescription: Bool
+
+    init(dcContext: DcContext, chat: DcChat, focusDescription: Bool = false) {
         self.dcContext = dcContext
         self.chat = chat
+        self.focusDescription = focusDescription
         self.avatarSelectionCell = AvatarSelectionCell(image: chat.profileImage)
         self.editRows = [.name, .avatar, .description]
         super.init(style: .insetGrouped)
@@ -70,6 +73,14 @@ class EditGroupViewController: UITableViewController, MediaPickerDelegate {
         navigationItem.rightBarButtonItem = doneButton
         navigationItem.leftBarButtonItem = cancelButton
         tableView.rowHeight = UITableView.automaticDimension
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if focusDescription {
+            focusDescription = false
+            descriptionCell.textField.becomeFirstResponder()
+        }
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {

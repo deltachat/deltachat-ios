@@ -1,0 +1,87 @@
+import SwiftUI
+import DcCore
+
+/// Card shown atop of a chat, summarizing the chat and offering first actions
+struct ChatCardView: View {
+    let dcContext: DcContext
+    let chat: DcChat
+    let addMembers: () -> Void
+    let qrInvite: () -> Void
+    let editDescription: () -> Void
+
+    var body: some View {
+        let isGroup = chat.type == DC_CHAT_TYPE_GROUP
+        let contact = chat.isMultiUser ? nil : chat.getContactIds(dcContext).first.map { dcContext.getContact(id: $0) }
+        let description = (contact?.status ?? dcContext.getChatDescription(chatId: chat.id)).trimmingCharacters(in: .whitespacesAndNewlines)
+
+        VStack(spacing: 8) {
+            avatar
+            Text(chat.name).font(.title3.bold())
+            Group {
+                if let contact {
+                    if let lastSeen = contact.getSubtitle(oldOnly: false) {
+                        Text(lastSeen)
+                    }
+                    Text(sharedChats(contactId: contact.id))
+                } else if isGroup {
+                    Text(String.localized("tab_group") + " · " + String.localized("n_members", chat.getContactIds(dcContext).count))
+                } else if chat.isOutBroadcast {
+                    Text(String.localized("channel") + " · " + String.localized("n_recipients", chat.getContactIds(dcContext).count))
+                } else {
+                    Text(String.localized("channel"))
+                }
+            }
+            .font(.subheadline)
+            .foregroundColor(.secondary)
+
+            if !description.isEmpty {
+                Text(description).lineLimit(8)
+            } else if chat.canSend && (isGroup || chat.isOutBroadcast) {
+                Button(String.localized("chat_card_set_description"), action: editDescription)
+            }
+
+            if chat.canSend && (isGroup || chat.isOutBroadcast) {
+                Text(String.localized(isGroup ? "chat_card_group_explain" : "chat_card_channel_explain"))
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                if isGroup {
+                    Button(String.localized("group_add_members"), action: addMembers)
+                }
+                Button(String.localized("invite_via_link_or_qr_code"), action: qrInvite)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .buttonStyle(.bordered)
+        .padding()
+        .frame(maxWidth: 500)
+        .background(Color(DcColors.defaultBackgroundColor).opacity(0.9), in: RoundedRectangle(cornerRadius: 16))
+        .padding()
+    }
+
+    private var avatar: some View {
+        Group {
+            if let image = chat.profileImage {
+                Image(uiImage: image).resizable().scaledToFill()
+            } else {
+                Text(DcUtils.getInitials(inputName: chat.name))
+                    .font(.largeTitle)
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(chat.color))
+            }
+        }
+        .frame(width: 80, height: 80)
+        .clipShape(Circle())
+    }
+
+    private func sharedChats(contactId: Int) -> String {
+        let chatlist = dcContext.getChatlist(flags: 0, queryString: nil, queryId: contactId)
+        let chatIds = (0..<chatlist.length).map { chatlist.getChatId(index: $0) }.filter { $0 != chat.id }
+        guard let first = chatIds.first else { return String.localized("chat_card_no_shared_chats") }
+        let name = dcContext.getChat(chatId: first).name
+        if chatIds.count == 1 {
+            return String.localized("chat_card_shared_chats", name)
+        }
+        return String.localized("chat_card_shared_chats_and_more", name, chatIds.count - 1)
+    }
+}

@@ -406,20 +406,7 @@ class ProfileViewController: UITableViewController {
     }
 
     private func showAddGroupMember(chatId: Int) {
-        let groupMemberViewController = AddGroupMembersViewController(dcContext: dcContext, chatId: chatId)
-        groupMemberViewController.onMembersSelected = { [weak self] memberIds in
-            guard let self else { return }
-            let chat = dcContext.getChat(chatId: chatId)
-            var chatMembersToRemove = chat.getContactIds(dcContext)
-            chatMembersToRemove.removeAll(where: { memberIds.contains($0)})
-            for contactId in chatMembersToRemove {
-                _ = dcContext.removeContactFromChat(chatId: chatId, contactId: contactId)
-            }
-            for contactId in memberIds {
-                _ = dcContext.addContactToChat(chatId: chatId, contactId: contactId)
-            }
-        }
-        navigationController?.pushViewController(groupMemberViewController, animated: true)
+        navigationController?.pushViewController(AddGroupMembersViewController(dcContext: dcContext, chatId: chatId), animated: true)
     }
 
     private func showQrCodeInvite(chatId: Int) {
