@@ -468,6 +468,16 @@
 "attachment_failed_to_load" = "De bijlage kan niet worden geladen";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Opname vergrendelen";
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Alle deelnemers kunnen anderen toevoegen en verwijderen.";
+"chat_card_channel_explain" = "Voeg deelnemers toe door ze een uitnodiging te sturen.";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Er zijn geen gemeenschappelijke gesprekken";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Jullie nemen beiden deel aan ‘%1$@’";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Beschrijving toevoegen";
+"invite_via_link_or_qr_code" = "Uitnodigen met link of QR-code";
 // mailing lists
 "mailing_list" = "Mailinglijst";
 // webxdc

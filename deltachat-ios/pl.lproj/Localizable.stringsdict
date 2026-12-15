@@ -422,5 +422,25 @@
 			<string>%d nieprzeczytanej wiadomości</string>
 		</dict>
 	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Oboje jesteście członkami %1$@ i %2$d innego czatu</string>
+			<key>few</key>
+			<string>Oboje jesteście członkami %1$@ i %2$d innych czatów</string>
+			<key>many</key>
+			<string>Oboje jesteście członkami %1$@ i %2$d innych czatów</string>
+			<key>other</key>
+			<string>Oboje jesteście członkami %1$@ i %2$d innego czatu</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

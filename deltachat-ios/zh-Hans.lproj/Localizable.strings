@@ -468,6 +468,16 @@
 "attachment_failed_to_load" = "加载附件失败";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "锁定录音";
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "所有成员均可添加或移除他人。";
+"chat_card_channel_explain" = "通过发送邀请来添加成员。";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "没有共有聊天";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "你们都是 %1$@ 的成员";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "添加描述";
+"invite_via_link_or_qr_code" = "通过链接或二维码邀请";
 // mailing lists
 "mailing_list" = "邮件列表";
 // webxdc

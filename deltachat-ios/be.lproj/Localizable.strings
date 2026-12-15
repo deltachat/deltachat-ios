@@ -468,6 +468,16 @@
 "attachment_failed_to_load" = "Не ўдалося загрузіць далучаны файл";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Зафіксаваць запіс";
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Усе ўдзельнікі могуць дадаваць і выдаляць іншых.";
+"chat_card_channel_explain" = "Дадавайце ўдзельнікаў, дасылаючы ім запрашальную спасылку.";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Няма агульных чатаў";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Вы абодва — удзельнікі суполкі «%1$@»";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Дадайце апісанне";
+"invite_via_link_or_qr_code" = "Запрасіце праз спасылку або QR-код";
 // mailing lists
 "mailing_list" = "Спіс рассылання";
 // webxdc

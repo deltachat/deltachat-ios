@@ -380,5 +380,23 @@
 			<string>%d messages non lus</string>
 		</dict>
 	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Vous êtes tous les deux membres de \"%1$@\" et de %2$d autre discussion</string>
+			<key>many</key>
+			<string>Vous êtes tous les deux membres de \"%1$@\" et de %2$d autres discussions</string>
+			<key>other</key>
+			<string>Vous êtes tous les deux membres de \"%1$@\" et de %2$d autres discussions</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

@@ -338,5 +338,21 @@
 			<string>%d unread messages</string>
 		</dict>
 	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>You are both members of %1$@ and %2$d other chat</string>
+			<key>other</key>
+			<string>You are both members of %1$@ and %2$d other chats</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

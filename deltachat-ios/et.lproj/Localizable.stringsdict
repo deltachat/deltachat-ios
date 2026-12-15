@@ -338,5 +338,21 @@
 			<string>%d lugemata sõnumit</string>
 		</dict>
 	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Te olete mõlemad „%1$@“ grupi ja veel %2$d muu vestluse liikmed</string>
+			<key>other</key>
+			<string>Te olete mõlemad „%1$@“ grupi ja veel %2$d muu vestluse liikmed</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

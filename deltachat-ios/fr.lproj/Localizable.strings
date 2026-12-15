@@ -468,6 +468,15 @@
 "attachment_failed_to_load" = "Échec du chargement de la pièce jointe";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Maintenir l\'enregistrement";
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Tous les membres peuvent en ajouter et supprimer d\'autres.";
+"chat_card_channel_explain" = "Ajoutez des membres en leur envoyant une invitation.";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Aucune discussion en commun";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Vous êtes tous les deux membres de \"%1$@\"";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Ajouter une description";
 // mailing lists
 "mailing_list" = "Liste de diffusion";
 // webxdc

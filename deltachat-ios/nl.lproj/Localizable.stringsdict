@@ -338,5 +338,21 @@
 			<string>%d ongelezen berichten</string>
 		</dict>
 	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Jullie nemen beiden deel aan ‘%1$@’ en %2$d ander gesprek</string>
+			<key>other</key>
+			<string>Jullie nemen beiden deel aan ‘%1$@’ en %2$d andere gesprekken</string>
+		</dict>
+	</dict>
 </dict>
 </plist>
