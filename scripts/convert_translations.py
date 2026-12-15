@@ -94,6 +94,44 @@ def normalize_plurals_text(original: str) -> str:
     text = text.replace("%1$d", "%d") # "d" hard-referenced as <key>NSStringFormatValueTypeKey</key><string>d</string>
     return text.replace("%s", "%2$@") # non-indexed string is the second parameter
 
+PLACEHOLDER = re.compile(r"%(?:(\d+)\$)?([sd])")
+
+
+def placeholders(text: str | None, plural: bool) -> set[str]:
+    # non-indexed "%s" is the second parameter in plurals, see normalize_plurals_text()
+    return {
+        f"{m[1] or (2 if plural and m[2] == 's' else 1)}${m[2]}"
+        for m in PLACEHOLDER.finditer((text or "").replace("%%", ""))
+    }
+
+
+def element_placeholders(element) -> set[str]:
+    if element.tag == "plurals":
+        return set().union(*(placeholders(item.text, True) for item in element))
+    return placeholders(element.text, False)
+
+
+def load_source_placeholders(path: Path) -> dict[str, set[str]]:
+    # translations are at <dir>/<lang>/strings.xml, the english source at <dir>/en/strings.xml
+    source = path.parent.parent / "en" / path.name
+    if not source.exists() or source.resolve() == path.resolve():
+        return {}
+    return {
+        element.attrib["name"]: element_placeholders(element)
+        for element in etree.parse(source).getroot()
+        if element.tag in ("string", "plurals")
+    }
+
+
+def has_placeholder_mismatch(element, source: dict[str, set[str]]) -> bool:
+    name = element.attrib["name"]
+    found = element_placeholders(element)
+    expected = source.get(name, found)
+    if found != expected:
+        logging.warning(f"Skipping {name!r}, placeholders {sorted(found)} do not match english {sorted(expected)}, english will be used")
+    return found != expected
+
+
 def get_resources(paths: list[Path]):
     for path in paths:
         resources = etree.parse(path).getroot()
@@ -112,12 +150,15 @@ def main() -> None:
     plurals = []
     plurals_keys: dict[str, str] = {}
     strings_keys: dict[str, str] = {}
+    source = load_source_placeholders(args.input[0])
 
     with localizable.open("w") as loc, infoplist.open("w") as inf:
         for path, element in get_resources(args.input):
             if element.tag is etree.Comment:
                 for line in element.text.strip().split("\n"):
                     loc.write(f"// {line}\n")
+            elif element.tag in ("string", "plurals") and has_placeholder_mismatch(element, source):
+                continue
             elif element.tag == "string":
                 name = element.attrib["name"]
                 if name in strings_keys:
