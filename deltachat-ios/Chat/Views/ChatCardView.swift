@@ -18,7 +18,7 @@ struct ChatCardView: View {
         VStack(spacing: 8) {
             VStack(spacing: 8) {
                 avatar
-                Text(chat.name).font(.title3.bold())
+                Text(chat.name).font(.preferredFont(for: .title3, weight: .bold))
                 Group {
                     if let contact {
                         if let lastSeen = contact.getSubtitle(oldOnly: false) {
@@ -33,7 +33,7 @@ struct ChatCardView: View {
                         Text(String.localized("channel"))
                     }
                 }
-                .font(.subheadline)
+                .font(.preferredFont(for: .subheadline, weight: .regular))
                 .foregroundColor(.secondary)
 
                 if !description.isEmpty {
@@ -55,7 +55,7 @@ struct ChatCardView: View {
 
             if chat.canSend && (isGroup || chat.isOutBroadcast) {
                 Text(String.localized(isGroup ? "chat_card_group_explain" : "chat_card_channel_explain"))
-                    .font(.subheadline)
+                    .font(.preferredFont(for: .subheadline, weight: .regular))
                     .foregroundColor(.secondary)
                 VStack {
                     if isGroup {
@@ -71,6 +71,7 @@ struct ChatCardView: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true) // wrap texts instead of truncating them
+        .font(.preferredFont(for: .body, weight: .regular)) // same font as the bubbles; SwiftUI's text style fonts have larger line heights
         .multilineTextAlignment(.center)
         .modifier { view in
             if #available(iOS 26.0, *) {
