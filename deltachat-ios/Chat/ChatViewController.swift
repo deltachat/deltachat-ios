@@ -1423,6 +1423,9 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             editDescription: { [weak self] in
                 guard let self else { return }
                 navigationController?.pushViewController(EditGroupViewController(dcContext: dcContext, chat: dcChat, focusDescription: true), animated: true)
+            },
+            showProfile: { [weak self] in
+                self?.showChatDetail(chatId: chatId)
             }
         ))
         host.view.backgroundColor = .clear

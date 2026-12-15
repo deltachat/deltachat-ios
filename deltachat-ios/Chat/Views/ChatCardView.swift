@@ -8,6 +8,7 @@ struct ChatCardView: View {
     let addMembers: () -> Void
     let qrInvite: () -> Void
     let editDescription: () -> Void
+    let showProfile: () -> Void
 
     var body: some View {
         let isGroup = chat.type == DC_CHAT_TYPE_GROUP
@@ -15,24 +16,28 @@ struct ChatCardView: View {
         let description = (contact?.status ?? dcContext.getChatDescription(chatId: chat.id)).trimmingCharacters(in: .whitespacesAndNewlines)
 
         VStack(spacing: 8) {
-            avatar
-            Text(chat.name).font(.title3.bold())
-            Group {
-                if let contact {
-                    if let lastSeen = contact.getSubtitle(oldOnly: false) {
-                        Text(lastSeen)
+            VStack(spacing: 8) {
+                avatar
+                Text(chat.name).font(.title3.bold())
+                Group {
+                    if let contact {
+                        if let lastSeen = contact.getSubtitle(oldOnly: false) {
+                            Text(lastSeen)
+                        }
+                        Text(sharedChats(contactId: contact.id))
+                    } else if isGroup {
+                        Text(String.localized("tab_group") + " · " + String.localized("n_members", chat.getContactIds(dcContext).count))
+                    } else if chat.isOutBroadcast {
+                        Text(String.localized("channel") + " · " + String.localized("n_recipients", chat.getContactIds(dcContext).count))
+                    } else {
+                        Text(String.localized("channel"))
                     }
-                    Text(sharedChats(contactId: contact.id))
-                } else if isGroup {
-                    Text(String.localized("tab_group") + " · " + String.localized("n_members", chat.getContactIds(dcContext).count))
-                } else if chat.isOutBroadcast {
-                    Text(String.localized("channel") + " · " + String.localized("n_recipients", chat.getContactIds(dcContext).count))
-                } else {
-                    Text(String.localized("channel"))
                 }
+                .font(.subheadline)
+                .foregroundColor(.secondary)
             }
-            .font(.subheadline)
-            .foregroundColor(.secondary)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: showProfile)
 
             if !description.isEmpty {
                 Text(description).lineLimit(8)
@@ -51,7 +56,15 @@ struct ChatCardView: View {
             }
         }
         .multilineTextAlignment(.center)
-        .buttonStyle(.bordered)
+        .modifier { view in
+            if #available(iOS 26.0, *) {
+                GlassEffectContainer {
+                    view.buttonStyle(.glass)
+                }
+            } else {
+                view.buttonStyle(.bordered)
+            }
+        }
         .padding()
         .frame(maxWidth: 500)
         .background(Color(DcColors.defaultBackgroundColor).opacity(0.9), in: RoundedRectangle(cornerRadius: 16))
