@@ -43,7 +43,9 @@ struct ChatCardView: View {
             .accessibilityAction(.default, showProfile)
 
             if !description.isEmpty {
-                Text(description).lineLimit(8)
+                Text(description)
+                    .lineLimit(8)
+                    .multilineTextAlignment(.leading) // the text box is centered, its lines are left-aligned
             } else if chat.canSend && (isGroup || chat.isOutBroadcast) {
                 Button(String.localized("chat_card_set_description"), action: editDescription)
                     .buttonStyle(.borderless)
@@ -53,10 +55,17 @@ struct ChatCardView: View {
                 Text(String.localized(isGroup ? "chat_card_group_explain" : "chat_card_channel_explain"))
                     .font(.subheadline)
                     .foregroundColor(.secondary)
-                if isGroup {
-                    Button(String.localized("group_add_members"), action: addMembers)
+                VStack {
+                    if isGroup {
+                        Button(action: addMembers) {
+                            Text(String.localized("group_add_members")).frame(maxWidth: .infinity)
+                        }
+                    }
+                    Button(action: qrInvite) {
+                        Text(String.localized("invite_via_link_or_qr_code")).frame(maxWidth: .infinity)
+                    }
                 }
-                Button(String.localized("invite_via_link_or_qr_code"), action: qrInvite)
+                .fixedSize(horizontal: true, vertical: false) // all buttons as wide as the widest one
             }
         }
         .fixedSize(horizontal: false, vertical: true) // wrap texts instead of truncating them
