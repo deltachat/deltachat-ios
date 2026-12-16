@@ -55,9 +55,10 @@ struct SendMessageIntent: AppIntent {
         Summary("Send \(\.$text) to \(\.$chat)")
     }
 
-    func perform() async throws -> some IntentResult {
+    @MainActor func perform() async throws -> some IntentResult {
         switch chat {
         case let .chat(accountId, chatId, _, _, _):
+            (UIApplication.shared.delegate as? AppDelegate)?.ensureMainIoIsRunning()
             let dcContext = DcAccounts.shared.get(id: accountId)
             let msg = dcContext.newMessage(viewType: DC_MSG_TEXT)
             msg.text = text
