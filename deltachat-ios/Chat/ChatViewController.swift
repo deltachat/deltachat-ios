@@ -1414,7 +1414,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         guard showsChatCard, tableView.bounds.width > 0 else { return }
         let wasScrolledToBottom = isScrolledToBottom()
         let chatId = chatId
-        let host = UIHostingController(rootView: ChatCardView(
+        let card = ChatCardView(
             dcContext: dcContext,
             chat: dcChat,
             addMembers: { [weak self] in
@@ -1432,12 +1432,21 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             showProfile: { [weak self] in
                 self?.showChatDetail(chatId: chatId)
             }
-        ))
-        host.view.backgroundColor = .clear
+        )
+        let host: UIHostingController<ChatCardView>
+        if let chatCardHost {
+            host = chatCardHost
+            host.rootView = card
+        } else {
+            host = UIHostingController(rootView: card)
+            host.view.backgroundColor = .clear
+            addChild(host)
+            chatCardHost = host
+        }
         let width = tableView.bounds.width
         host.view.frame.size = CGSize(width: width, height: host.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude)).height)
-        chatCardHost = host
-        tableView.tableHeaderView = host.view
+        tableView.tableHeaderView = host.view // reset to use new height
+        host.didMove(toParent: self)
         if wasScrolledToBottom {
             scrollToBottom(animated: false)
         }
