@@ -39,6 +39,7 @@ struct ChatCardView: View {
                 }
 
                 if !description.isEmpty {
+                    Divider()
                     Text(description)
                         .lineLimit(8)
                         .multilineTextAlignment(.leading) // the text box is centered, its lines are left-aligned
