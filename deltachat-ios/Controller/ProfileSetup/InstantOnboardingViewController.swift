@@ -46,6 +46,7 @@ class InstantOnboardingViewController: UIViewController {
     }()
     
     /// Creates Instant Onboarding-Screen. You can inject some QR-Code-Data to change the chatmail provider
+    /// or to chat with a contact or group once the profile is created.
     /// If `qrCodeData` is `nil`, the default server is used
     /// - Parameters:
     ///   - dcAccounts: Account to be used
@@ -55,14 +56,14 @@ class InstantOnboardingViewController: UIViewController {
         self.dcContext = dcAccounts.getSelected()
 
         if let qrCodeData {
-            let parsedQrCode = dcContext.checkQR(qrCode: qrCodeData)
-            if parsedQrCode.state == DC_QR_LOGIN || parsedQrCode.state == DC_QR_ACCOUNT {
-                self.providerQrData = qrCodeData
-            } else {
-                self.providerQrData = nil
+            switch Int32(dcContext.checkQR(qrCode: qrCodeData).state) {
+            case DC_QR_LOGIN, DC_QR_ACCOUNT:
+                providerQrData = qrCodeData
+            case DC_QR_ASK_VERIFYCONTACT, DC_QR_ASK_VERIFYGROUP, DC_QR_ASK_VERIFYBROADCAST:
+                securejoinQrData = qrCodeData
+            default:
+                break
             }
-        } else {
-            self.providerQrData = nil
         }
 
         super.init(nibName: nil, bundle: nil)

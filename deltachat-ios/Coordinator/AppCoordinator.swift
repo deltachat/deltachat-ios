@@ -223,9 +223,7 @@ class AppCoordinator: NSObject {
     }
 
     func handleQRCode(_ code: String) {
-        if code.lowercased().starts(with: "dcaccount:")
-           || code.lowercased().starts(with: "dclogin:"),
-           !dcAccounts.getSelected().isConfigured() {
+        if !dcAccounts.getSelected().isConfigured() {
             presentWelcomeController(accountCode: code)
         } else {
             coordinate(qrCode: code, from: navigationController)
