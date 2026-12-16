@@ -39,10 +39,10 @@ struct ChatCardView: View {
                 }
 
                 if !description.isEmpty {
-                    Divider()
                     Text(description)
                         .lineLimit(8)
                         .multilineTextAlignment(.leading) // the text box is centered, its lines are left-aligned
+                        .padding(.top, 12)
                 }
             }
             .contentShape(Rectangle())
@@ -55,6 +55,7 @@ struct ChatCardView: View {
                 Button(String.localized("chat_card_set_description"), action: editDescription)
                     .buttonStyle(.borderless)
                     .font(.preferredFont(for: .subheadline, weight: .regular))
+                    .padding(.top, 12)
             }
 
             if chat.canSend && (isGroup || chat.isOutBroadcast) {
