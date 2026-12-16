@@ -54,6 +54,7 @@ struct ChatCardView: View {
             if description.isEmpty && chat.canSend && (isGroup || chat.isOutBroadcast) {
                 Button(String.localized("chat_card_set_description"), action: editDescription)
                     .buttonStyle(.borderless)
+                    .font(.preferredFont(for: .subheadline, weight: .regular))
             }
 
             if chat.canSend && (isGroup || chat.isOutBroadcast) {
