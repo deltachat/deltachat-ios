@@ -10,6 +10,7 @@
 - "QR code" and the new "⋯" menu with "Settings" are now at the top right
 - Image edits are now applied in the draft preview
 - Chats tab now always opens after restarting the app
+- Fix: Process invite links if no profile was created yet
 - Fixed wallpaper selection not applying until you restarted the app
 - Fixed success alert not showing when done exporting backup
 - Fixed voice message recorder not closing on "Cancel" when recording could not start
