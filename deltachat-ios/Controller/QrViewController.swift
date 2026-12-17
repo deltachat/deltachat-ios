@@ -21,12 +21,6 @@ class QrViewController: UIViewController {
                         self?.handleQrCode(UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString ?? "")
                     }
                 }
-                if self?.dcContext.forceEncryption == false {
-                    UIAction(title: String.localized("menu_new_classic_contact"), image: UIImage(systemName: "highlighter")) { [weak self] _ in
-                        guard let self else { return }
-                        self.navigationController?.pushViewController(NewContactController(dcContext: self.dcContext), animated: true)
-                    }
-                }
             } else {
                 UIAction(title: String.localized("menu_share"), image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
                     self?.share()

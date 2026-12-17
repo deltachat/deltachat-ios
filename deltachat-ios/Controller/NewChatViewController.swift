@@ -9,10 +9,9 @@ class NewChatViewController: UITableViewController {
         case scanQRCode
         case newGroup
         case newBroadcastList
-        case newEmail
     }
 
-    private let newOptions: [NewOption]
+    private let newOptions: [NewOption] = [.scanQRCode, .newGroup, .newBroadcastList]
 
     private let sectionNew = 0
     private let sectionContacts = 1
@@ -62,13 +61,6 @@ class NewChatViewController: UITableViewController {
     init(dcContext: DcContext) {
         self.dcContext = dcContext
         self.contactIds = dcContext.getContacts(flags: DC_GCL_ADD_SELF)
-
-        var newOptions: [NewOption]
-        newOptions = [.scanQRCode, .newGroup, .newBroadcastList]
-        if self.dcContext.forceEncryption == false {
-            newOptions.append(.newEmail)
-        }
-        self.newOptions = newOptions
 
         super.init(style: .insetGrouped)
     }
@@ -145,9 +137,6 @@ class NewChatViewController: UITableViewController {
             case .newBroadcastList:
                 actionCell.imageView?.image = UIImage(systemName: "plus")
                 actionCell.actionTitle = String.localized("new_channel")
-            case .newEmail:
-                actionCell.imageView?.image = UIImage(systemName: "plus")
-                actionCell.actionTitle = String.localized("new_email")
             }
 
             return actionCell
@@ -188,8 +177,6 @@ class NewChatViewController: UITableViewController {
                 showNewGroupController(createMode: .createGroup)
             } else if newOption == .newBroadcastList {
                 showNewGroupController(createMode: .createBroadcast)
-            } else if newOption == .newEmail {
-                showNewGroupController(createMode: .createEmail)
             }
         } else if section == sectionInviteFriends, let cell = tableView.cellForRow(at: indexPath) {
             inviteFriends(cell: cell)

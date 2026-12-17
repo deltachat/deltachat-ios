@@ -14,7 +14,6 @@ class NewGroupController: UITableViewController, MediaPickerDelegate {
     enum CreateMode {
         case createGroup
         case createBroadcast
-        case createEmail
     }
     private let createMode: CreateMode
 
@@ -48,7 +47,6 @@ class NewGroupController: UITableViewController, MediaPickerDelegate {
     lazy var groupNameCell: TextFieldCell = {
         let (title, placeholder) = switch createMode {
         case .createBroadcast: ("channel_name", "name_desktop")
-        case .createEmail: ("subject", "subject")
         case .createGroup: ("group_name", "name_desktop")
         }
         let cell = TextFieldCell(description: String.localized(title), placeholder: String.localized(placeholder))
@@ -75,11 +73,7 @@ class NewGroupController: UITableViewController, MediaPickerDelegate {
     init(dcContext: DcContext, createMode: CreateMode, templateChatId: Int? = nil) {
         self.createMode = createMode
         self.dcContext = dcContext
-        if createMode == .createEmail {
-            self.detailsRows = [.name]
-        } else {
-            self.detailsRows = [.name, .avatar, .description]
-        }
+        self.detailsRows = [.name, .avatar, .description]
         self.inviteRows = [.addMembers]
         if createMode == .createBroadcast {
             self.sections = [.details, .members]
@@ -109,7 +103,6 @@ class NewGroupController: UITableViewController, MediaPickerDelegate {
         switch createMode {
         case .createGroup: title = String.localized("menu_new_group")
         case .createBroadcast: title = String.localized("new_channel")
-        case .createEmail: title = String.localized("new_email")
         }
         if let templateChat = self.templateChat {
             groupNameCell.textField.text = templateChat.name
@@ -119,7 +112,7 @@ class NewGroupController: UITableViewController, MediaPickerDelegate {
                 changeGroupImage = image
             }
         }
-        doneButton = UIBarButtonItem(title: String.localized(createMode == .createEmail ? "perm_continue" : "create"), style: .done, target: self, action: #selector(doneButtonPressed))
+        doneButton = UIBarButtonItem(title: String.localized("create"), style: .done, target: self, action: #selector(doneButtonPressed))
         navigationItem.rightBarButtonItem = doneButton
         tableView.register(ContactCell.self, forCellReuseIdentifier: ContactCell.reuseIdentifier)
         tableView.register(ActionCell.self, forCellReuseIdentifier: ActionCell.reuseIdentifier)
@@ -137,7 +130,6 @@ class NewGroupController: UITableViewController, MediaPickerDelegate {
         guard let groupName = groupNameCell.textField.text else { return }
         let groupChatId = switch createMode {
         case .createBroadcast: dcContext.createBroadcast(name: groupName)
-        case .createEmail: dcContext.createGroupChatUnencrypted(name: groupName)
         case .createGroup: dcContext.createGroupChat(name: groupName)
         }
 
@@ -335,7 +327,7 @@ class NewGroupController: UITableViewController, MediaPickerDelegate {
     }
 
     private func showAddMembers(preselectedMembers: Set<Int>) {
-        let newGroupController = AddGroupMembersViewController(dcContext: dcContext, preselected: preselectedMembers, createMode: createMode)
+        let newGroupController = AddGroupMembersViewController(dcContext: dcContext, preselected: preselectedMembers)
         newGroupController.onMembersSelected = { [weak self] memberIds in
             guard let self else { return }
             var memberIds = memberIds

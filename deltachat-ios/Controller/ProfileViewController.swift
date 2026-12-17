@@ -33,13 +33,13 @@ class ProfileViewController: UITableViewController {
     private var contact: DcContact?
     private var memberIds: [Int] = []
     private var sharedChats: DcChatlist?
-    private let isMultiUser, isGroup, isMailinglist, isOutBroadcast, isInBroadcast, isSavedMessages, isDeviceChat, isBot: Bool
+    private let isMultiUser, isGroup, isOutBroadcast, isInBroadcast, isSavedMessages, isDeviceChat, isBot: Bool
 
     // MARK: - subviews
 
     private lazy var headerCell: ProfileHeader = {
         let isContact = contact != nil
-        let header = ProfileHeader(hasSubtitle: isGroup || isOutBroadcast || isMailinglist || isContact)
+        let header = ProfileHeader(hasSubtitle: isGroup || isOutBroadcast || isContact)
         header.onAvatarTap = { [weak self] in self?.showEnlargedAvatar() }
         header.setRecentlySeen(contact?.freshness == DC_FRESHNESS_RECENTLY_SEEN)
         return header
@@ -79,14 +79,13 @@ class ProfileViewController: UITableViewController {
         isGroup = (chat?.type ?? 0) == DC_CHAT_TYPE_GROUP
         isOutBroadcast = chat?.isOutBroadcast ?? false
         isInBroadcast = chat?.isInBroadcast ?? false
-        isMailinglist = chat?.isMailinglist ?? false
         isSavedMessages = chat?.isSelfTalk ?? false
         isDeviceChat = chat?.isDeviceTalk ?? false
         isBot = contact?.isBot ?? false
         sharedChats = if contactId != 0, !isSavedMessages, !isDeviceChat { dcContext.getChatlist(flags: 0, queryString: nil, queryId: contactId) } else { nil }
 
         sections.append(.options)
-        if isMultiUser && !isMailinglist && !isInBroadcast {
+        if isMultiUser && !isInBroadcast {
             sections.append(.members)
         }
         if let sharedChats, sharedChats.length > 0 {
@@ -111,9 +110,7 @@ class ProfileViewController: UITableViewController {
         super.viewDidLoad()
         tableView.register(ActionCell.self, forCellReuseIdentifier: ActionCell.reuseIdentifier)
         tableView.register(ContactCell.self, forCellReuseIdentifier: ContactCell.reuseIdentifier)
-        if isMailinglist {
-            title = String.localized("mailing_list")
-        } else if isOutBroadcast || isInBroadcast {
+        if isOutBroadcast || isInBroadcast {
             title = String.localized("channel")
         } else if isMultiUser {
             title = String.localized("tab_group")
@@ -231,7 +228,7 @@ class ProfileViewController: UITableViewController {
         if let chat {
             if isOutBroadcast {
                 manageMembersActions.append(.qrInvite)
-            } else if isGroup && chat.canSend && chat.isEncrypted {
+            } else if isGroup && chat.canSend {
                 manageMembersActions.append(.addMembers)
                 manageMembersActions.append(.qrInvite)
             }
@@ -261,7 +258,7 @@ class ProfileViewController: UITableViewController {
                     image: UIImage(systemName: "square.and.arrow.up"),
                     handler: { [weak self] _ in self?.shareContact() }
                 )
-            } else if isMultiUser && !isMailinglist && chat?.canSend == true && chat?.isEncrypted == true {
+            } else if isMultiUser && chat?.canSend == true {
                 UIAction(
                     title: String.localized("global_menu_edit_desktop"),
                     image: UIImage(systemName: "pencil"),
@@ -291,7 +288,7 @@ class ProfileViewController: UITableViewController {
                         handler: { [weak self] _ in self?.toggleBlockContact() }
                     )
                 }
-                if isMultiUser && !isMailinglist && !isInBroadcast && !isOutBroadcast {
+                if isMultiUser && !isInBroadcast && !isOutBroadcast {
                     UIAction(
                         title: String.localized("clone_chat"),
                         image: UIImage(systemName: "rectangle.portrait.on.rectangle.portrait"),
@@ -377,7 +374,7 @@ class ProfileViewController: UITableViewController {
 
     private func showEnlargedAvatar() {
         if let chat {
-            if chat.isEncrypted && !chat.isSelfTalk && !chat.isDeviceTalk, let url = chat.profileImageURL {
+            if !chat.isSelfTalk && !chat.isDeviceTalk, let url = chat.profileImageURL {
                 let previewController = PreviewController(dcContext: dcContext, type: .single(url))
                 previewController.customTitle = chat.name
                 navigationController?.pushViewController(previewController, animated: true)
@@ -615,7 +612,7 @@ class ProfileViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         guard let chat else { return nil }
-        if chat.canSend && chat.isEncrypted && sections[indexPath.section] == .members && !isMemberManagementRow(row: indexPath.row) && getMemberIdFor(indexPath.row) != DC_CONTACT_ID_SELF {
+        if chat.canSend && sections[indexPath.section] == .members && !isMemberManagementRow(row: indexPath.row) && getMemberIdFor(indexPath.row) != DC_CONTACT_ID_SELF {
             let deleteAction = UIContextualAction(style: .destructive, title: String.localized("remove_desktop")) { [weak self] _, _, completionHandler in
                 guard let self else { return }
                 let otherContact = dcContext.getContact(id: getMemberIdFor(indexPath.row))

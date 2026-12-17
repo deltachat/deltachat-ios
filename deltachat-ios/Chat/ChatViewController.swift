@@ -305,7 +305,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
                 setEditing(isEditing: true)
             }
         }
-        if dcChat.isEncrypted, dcChat.canSend {
+        if dcChat.canSend {
             let ephemeralTimer = dcContext.getChatEphemeralTimer(chatId: chatId)
             UIAction(
                 title: String.localized("ephemeral_messages"),
@@ -982,7 +982,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     }
 
     private func configureContactRequestBar() {
-        let bar = ChatContactRequestBar(dcChat.isMultiUser && !dcChat.isMailinglist ? .delete : .block)
+        let bar = ChatContactRequestBar(dcChat.isMultiUser ? .delete : .block)
         bar.delegate = self
         bar.translatesAutoresizingMaskIntoConstraints = false
         removeToolbar()
@@ -1111,8 +1111,6 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             }
         case (_, DC_INFO_PROTECTION_ENABLED), (_, DC_INFO_CHAT_E2EE):
             showProtectionEnabledDialog()
-        case (_, DC_INFO_INVALID_UNENCRYPTED_MAIL):
-            showInvalidUnencryptedDialog()
         case (_, DC_INFO_GROUP_DESCRIPTION_CHANGED):
             navigationController?.pushViewController(ProfileViewController(dcContext, chatId: chatId), animated: true)
         case (_, DC_INFO_LOCATIONSTREAMING_ENABLED):
@@ -1169,9 +1167,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         } else {
             let subtitle: String?
             let chatContactIds = dcChat.getContactIds(dcContext)
-            if dcChat.isMailinglist {
-                subtitle = String.localized("mailing_list")
-            } else if dcChat.isInBroadcast {
+            if dcChat.isInBroadcast {
                 subtitle = String.localized("channel")
             } else if dcChat.isOutBroadcast {
                 subtitle = String.localized("n_recipients", chatContactIds.count)
@@ -1543,7 +1539,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             }
         }
 
-        let canDeleteForEveryone = if dcChat.canSend && dcChat.isEncrypted && !dcChat.isSelfTalk {
+        let canDeleteForEveryone = if dcChat.canSend && !dcChat.isSelfTalk {
             ids.allSatisfy { msgId in
                 let msg = dcContext.getMessage(id: msgId)
                 return msg.isFromCurrentSender && !msg.isMarkerOrInfo
@@ -1717,20 +1713,6 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         let alert = UIAlertController(title: String.localized("chat_protection_enabled_explanation"), message: nil, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: String.localized("learn_more"), style: .default, handler: { [weak self] _ in
             self?.openHelp(fragment: "#e2ee")
-        }))
-        alert.addAction(UIAlertAction(title: String.localized("ok"), style: .default, handler: nil))
-        navigationController?.present(alert, animated: true, completion: nil)
-    }
-
-    private func showInvalidUnencryptedDialog() {
-        let alert = UIAlertController(title: String.localized("invalid_unencrypted_explanation"), message: nil, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: String.localized("learn_more"), style: .default, handler: { [weak self] _ in
-            self?.openHelp(fragment: "#howtoe2ee")
-        }))
-        alert.addAction(UIAlertAction(title: String.localized("qrscan_title"), style: .default, handler: { _ in
-            if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
-                appDelegate.appCoordinator.presentQrCodeController()
-            }
         }))
         alert.addAction(UIAlertAction(title: String.localized("ok"), style: .default, handler: nil))
         navigationController?.present(alert, animated: true, completion: nil)
@@ -2850,12 +2832,7 @@ extension ChatViewController: UISearchControllerDelegate {
 extension ChatViewController: ChatContactRequestDelegate {
     func onAcceptRequest() {
         dcContext.acceptChat(chatId: chatId)
-        let chat = dcContext.getChat(chatId: chatId)
-        if chat.isMailinglist {
-            removeToolbar()
-        } else {
-            configureUIForWriting()
-        }
+        configureUIForWriting()
     }
 
     func onBlockRequest() {

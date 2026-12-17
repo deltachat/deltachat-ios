@@ -20,6 +20,7 @@
 - Scroll down after sending a message on current device
 - More prominent "Send" button
 - Fixed the "..." button in the message context menu not respecting dark mode
+- Don't allow to send/receive unencrypted messages
 
 
 ## v2.69.0
