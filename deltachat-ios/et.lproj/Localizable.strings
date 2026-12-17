@@ -241,7 +241,9 @@
 "slow" = "Aeglane";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Uus kontakt";
+// deprecated
 "menu_new_classic_contact" = "Lisa kontakt käsitsi";
+// deprecated
 "new_classic_contact_explain" = "Käsitsi lisatud kontakte saad kasutada sõnumite saatmiseks klassikalistele e-posti kontodele ning nende sõnumite läbiv krüptimine pole tagatud.";
 "menu_new_chat" = "Uus vestlus";
 "menu_new_group" = "Uus grupp";
@@ -258,9 +260,9 @@
 "channel_name" = "Kanali nimi";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-post";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Uus e-kiri";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Teema";
 "menu_send" = "Saada";
 "menu_toggle_keyboard" = "Lülita emojide klahvistik sisse/välja";
@@ -471,6 +473,8 @@
 // For the "cards" shown atop of chats
 "chat_card_group_explain" = "Kõik liikmed saavad lisada ja eemaldada teisi liikmeid.";
 "chat_card_channel_explain" = "Uue liikme lisamiseks saada talle kutse.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
 // For one-to-one chats, showing information about groups in common
 "chat_card_no_shared_chats" = "Pole ühiseid vestlusi";
 // The placeholder will be replaced by a group name
@@ -478,7 +482,7 @@
 // The first placeholder will be replaced by a group name, the second one by the number of other chats in common
 "chat_card_set_description" = "Lisa kirjeldus";
 "invite_via_link_or_qr_code" = "Saada kutse lingina või QR-koodina";
-// mailing lists
+// deprecated
 "mailing_list" = "Postiloend";
 // webxdc
 // "Start" button for an app
@@ -588,8 +592,9 @@
 "instant_onboarding_title" = "Sinu profiil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Nõustun ja alustan profiili loomist";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Kasuta muud serverid";
+// deprecated
 "instant_onboarding_other_server" = "Edastusserverite loend";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "„%1$@“ grupiga liitumiseks loo profiil.";
@@ -906,13 +911,14 @@
 "ephemeral_timer_weeks_by_you" = "Sa määrasid isekustuvate sõnumite kehtivuseks %1$@ nädalat.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@ määras isekustuvate sõnumite kehtivuseks %1$@ nädalat.";
+// deprecated
 "chat_unencrypted_explanation" = "Sõnumid siin vestluses kasutavad klassikalist e-postiliidestust ja pole läbivalt krüptitud.";
 "messages_are_e2ee" = "Sõnumid on läbivalt krüptitud.";
 "chat_protection_enabled_tap_to_learn_more" = "Sõnumid on läbivalt krüptitud. Lisateabe ligemiseks klõpsi.";
 "chat_protection_enabled_explanation" = "Kõik selle vestluse sõnumid on läbivalt krüptitud.\n\nSee tagab, et sõnumid on loetavad vaid sinu ja vestluse teis(t)e osapool(t)e poolt. Ei teenusepakkujad, serverihaldajad, ega põrgatajad ei saa neid sõnumeid lugeda.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ eeldab läbiva krüptimise kasutamist, aga see pole veel antud vestluse jaoks seadistatud. Lisateabe ligemiseks klõpsi.";
 "invalid_unencrypted_explanation" = "Läbiva krüptimise kasutuselevõtmiseks oarim viis on omavahel kohtuda ning teise osapoole QR-koodi skaneerimisega lisada ta vestlusesse.";
 "learn_more" = "Lisateave";
+"devicemsg_no_more_unencrypted" = "Tõhusama turvalisuse nimel Delta Chat enam ei toeta krüptimata sõnumite saatmist ja vastuvõtmist.\n\nKui minevikus  kasutasid krüptimata vestlusi, siis need ei kao ja on jätkuvalt loetavad. Kui tahad saata ja vastuvõtta krüptimata e-kirju, siis kasuta tavalist e-posti klienti.";
 "devicemsg_self_deleted" = "Sa kustutasid vestluse nimega „Salvestatud sõnumid“.\n\nℹ️ Kui tahad uuesti kasutada võimalust „Salvestatud sõnumid“, siis lisa vestlus iseendaga.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Sinu seadme kuupäev või kellaaeg tundub olema ebatäpne (%1$@).\n\nPalun seadista kella ⏰🔧 ja taga, et sõnumivahetus, sh selle krüptimine toimib korrektselt.";

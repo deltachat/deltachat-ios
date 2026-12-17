@@ -155,7 +155,9 @@
 "slow" = "Бавно";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Нов контакт";
+// deprecated
 "menu_new_classic_contact" = "Ръчно добавяне на контакт";
+// deprecated
 "new_classic_contact_explain" = "С помощта на ръчно добавените контакти можете да пращате текстови съобщение до получатели, използващи класическа електронна поща. Не е гарантирано, че те ще са криптирани \"от край до край\".";
 "menu_new_chat" = "Нов чат";
 "menu_new_group" = "Нова група";
@@ -290,7 +292,7 @@
 "attachment_failed_to_load" = "Неуспешно зареждане на прикрепен файл";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Заключване на записа";
-// mailing lists
+// deprecated
 "mailing_list" = "Пощенски списък";
 // webxdc
 // "Start" button for an app
@@ -391,8 +393,9 @@
 "instant_onboarding_title" = "Вашият профил";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Съгласявам се, профилът да бъде създаден";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Да се използва друг сървър";
+// deprecated
 "instant_onboarding_other_server" = "Списък със сървъри за чат поща";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Създайте профил, за да се присъедините към групата \"%1$@\".";
@@ -616,7 +619,6 @@
 "ephemeral_timer_weeks_by_other" = "Таймерът на изчезващите съобщения е установен на %1$@ седмици от %2$@.";
 "chat_protection_enabled_tap_to_learn_more" = "От тук нататък е гарантирано, че съобщенията ще бъдат криптирани от край до край. Докоснете, за да научите повече.";
 "chat_protection_enabled_explanation" = "От тук нататък е гарантирано, че всички съобщения в този чат са криптирани от край до край.\n\nКриптирането от край до край запазва поверителността на съобщенията между вас и вашите партньори в чата. Дори Вашият e-mail доставчик не може да ги прочете.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️%1$@ изисква криптиране от край до край, което все още не е установено за този чат. Докоснете, за да научите повече.";
 "invalid_unencrypted_explanation" = "За да установите криптиране от край до край, бихте могли да се срещате с лицата, с които желаете да контактувате, лично и да сканирате техните QR кодове, за да ги въведете.";
 "learn_more" = "Научете повече";
 "devicemsg_self_deleted" = "Изтрихте чата \"Запазени съобщения\".\n\nℹ️ За да използвате възможността \"Запазени съобщения\" отново, създайте нов чат със себе си.";

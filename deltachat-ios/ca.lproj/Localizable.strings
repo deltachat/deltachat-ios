@@ -241,7 +241,9 @@
 "slow" = "Lent";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Contacte nou";
+// deprecated
 "menu_new_classic_contact" = "Afegeix un contacte manualment";
+// deprecated
 "new_classic_contact_explain" = "Els contactes afegits manualment es poden usar per a enviar correus electrònics clàssics i no es garanteix que se xifrin d\'extrem a extrem.";
 "menu_new_chat" = "Xat nou";
 "menu_new_group" = "Grup nou";
@@ -258,9 +260,9 @@
 "channel_name" = "Nom del Canal";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Correu electrònic";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nou correu electrònic";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Assumpte";
 "menu_send" = "Envia";
 "menu_toggle_keyboard" = "Canvia al teclat d\'emojis";
@@ -468,7 +470,7 @@
 "attachment_failed_to_load" = "La càrrega de l\'adjunt ha fallat";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Bloqueja la gravació";
-// mailing lists
+// deprecated
 "mailing_list" = "Llista de correu";
 // webxdc
 // "Start" button for an app
@@ -578,8 +580,9 @@
 "instant_onboarding_title" = "El vostre perfil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "D\'acord i crea el perfil";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Usa un altre servidor";
+// deprecated
 "instant_onboarding_other_server" = "Llista els servidors chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Creeu un perfil per unir-vos al grup \"%1$@\".";
@@ -896,11 +899,11 @@
 "ephemeral_timer_weeks_by_you" = "Heu definit el temporitzador dels missatges fonedissos a %1$@ setmanes.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@ ha definit el temporitzador dels missatges efímers a %1$@ setmanes.";
+// deprecated
 "chat_unencrypted_explanation" = "Els missatges en aquest xat fan servir el correu electrònic tradicional i no estan xifrats d\'extrem a extrem.";
 "messages_are_e2ee" = "Els missatges són xifrats d\'extrem a extrem";
 "chat_protection_enabled_tap_to_learn_more" = "Us garantim que a partir d\'ara els missatges són xifrats d\'extrem a extrem. Toqueu per a obtenir més informació.";
 "chat_protection_enabled_explanation" = "Tots els missatges en aquest xat estan xifrats d\'extrem a extrem. El xifrat d\'extrem a extrem manté els missatges privats entre tu i els destinataris. Ni tan sols els servidors, els proveïdors o els retransmissors els poden llegir.";
-"invalid_unencrypted_tap_to_learn_more" = "%1$@requereix xifratge d\'extrem a extrem, que encara no s\'ha configurat per a aquest xat. Toqueu per a obtenir més informació.";
 "invalid_unencrypted_explanation" = "Per a establir xifratge d\'extrem a extrem, heu de trobar-vos amb els contactes en persona i escanejar el seu codi QR per a afegir-los.";
 "learn_more" = "Més informació";
 "devicemsg_self_deleted" = "Heu esborrat el xat «Missatges desats».\n\nℹ️ Per a usar altre cop la funcionalitat de «Missatges desats», creeu un xat nou amb vós mateix.";

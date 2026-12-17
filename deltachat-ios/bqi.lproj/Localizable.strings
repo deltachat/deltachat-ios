@@ -185,6 +185,7 @@
 "slow" = "هووار";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "هومدنگ نۊ";
+// deprecated
 "menu_new_classic_contact" = "ٱووردن هومدنگ و هالت دستی";
 "menu_new_chat" = "گوفت وو لوفت نۊ";
 "menu_new_group" = "جرگه نۊ";
@@ -200,9 +201,9 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "نوم تورگه";
 "email" = "ایمیل";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "ایمیل نۊ";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "سرتال";
 "menu_send" = "فشناڌن";
 "menu_toggle_keyboard" = "آلشت تخته کیلیت ایموجی یل";
@@ -290,7 +291,7 @@
 "saved_messages" = "پیوما زفت بیڌه";
 // Should match "Saved" from "Saved messages"
 "saved" = "زفت وابی";
-// mailing lists
+// deprecated
 "mailing_list" = "نومگه پوستی";
 // title shown above a list of chats where one should be selected (eg. when sharing files from a webxdc). the placeholder will be replaced by a file name
 "send_file_to" = "فشناڌن \"%1$@\" و...";

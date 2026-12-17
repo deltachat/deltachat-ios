@@ -241,7 +241,9 @@
 "slow" = "慢";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "新建联系人";
+// deprecated
 "menu_new_classic_contact" = "手动添加联系人";
+// deprecated
 "new_classic_contact_explain" = "手动添加的联系人可用于向传统电子邮件发送文本，并且不能保证端到端加密。";
 "menu_new_chat" = "新建聊天";
 "menu_new_group" = "新建群组";
@@ -258,9 +260,9 @@
 "channel_name" = "频道名称";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "邮件";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "新建邮件";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "主题";
 "menu_send" = "发送";
 "menu_toggle_keyboard" = "切换表情符号键盘";
@@ -478,7 +480,7 @@
 // The first placeholder will be replaced by a group name, the second one by the number of other chats in common
 "chat_card_set_description" = "添加描述";
 "invite_via_link_or_qr_code" = "通过链接或二维码邀请";
-// mailing lists
+// deprecated
 "mailing_list" = "邮件列表";
 // webxdc
 // "Start" button for an app
@@ -588,8 +590,9 @@
 "instant_onboarding_title" = "您的账号";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "同意并创建账号";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "使用其他服务器";
+// deprecated
 "instant_onboarding_other_server" = "列出聊天邮件服务器";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "创建账号加入“%1$@”。";
@@ -906,11 +909,11 @@
 "ephemeral_timer_weeks_by_you" = "你将消息定时销毁计时器设为 %1$@ 周";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@ 将消息定时销毁计时器设为 %1$@ 周";
+// deprecated
 "chat_unencrypted_explanation" = "此聊天中的消息使用传统电子邮件，未进行端到端加密。";
 "messages_are_e2ee" = "消息是端到端加密的。";
 "chat_protection_enabled_tap_to_learn_more" = "消息是端到端加密的。点按即可了解详情。";
 "chat_protection_enabled_explanation" = "此聊天中的所有消息都是端到端加密的。\n\n端到端加密可确保您与聊天对象之间的消息保持私密。即使是服务器、提供者或中继也无法读取。";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ 需要端到端加密，但此聊天尚未设置。点按即可了解详情。";
 "invalid_unencrypted_explanation" = "要建立端到端加密，您可以亲自和联系人碰面并扫描联系人的二维码。";
 "learn_more" = "了解更多";
 "devicemsg_self_deleted" = "您已删除“保存的消息”聊天。\n\nℹ️ 要再次使用“保存的消息”功能，请创建一个与自己的新聊天。";

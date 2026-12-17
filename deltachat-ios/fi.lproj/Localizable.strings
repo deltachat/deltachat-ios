@@ -221,7 +221,9 @@
 "slow" = "Hidas";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Uusi yhteystieto";
+// deprecated
 "menu_new_classic_contact" = "Lisää yhteystieto manuaalisesti";
+// deprecated
 "new_classic_contact_explain" = "Manuaalisesti lisättyjä yhteystietoja voidaan käyttää tavanomaisiin sähköposteihin ja niiden päästä-päähän salausta ei ole taattu.";
 "menu_new_chat" = "Uusi keskustelu";
 "menu_new_group" = "Uusi ryhmä";
@@ -238,9 +240,9 @@
 "channel_name" = "Kanavan nimi";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Sähköposti";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Uusi sähköposti";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Aihe";
 "menu_send" = "Lähetä";
 "menu_toggle_keyboard" = "Näytä emoji-näppäimistö";
@@ -429,7 +431,7 @@
 "attachment_failed_to_load" = "Liitteiden lataaminen epäonnistui";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Lukitse äänitys";
-// mailing lists
+// deprecated
 "mailing_list" = "Sähköpostilista";
 // webxdc
 // "Start" button for an app
@@ -536,8 +538,9 @@
 "instant_onboarding_title" = "Profiilisi";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Hyväksy & luo profiili";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Käytä toista palvelinta";
+// deprecated
 "instant_onboarding_other_server" = "Listaa chatmail -palvelimet";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Liity ryhmään \"%1$@\" luomalla profiili.";
@@ -832,7 +835,6 @@
 "messages_are_e2ee" = "Viestit ovat päästä päähän -salattuja.";
 "chat_protection_enabled_tap_to_learn_more" = "Tästä eteenpäin viestit on taatusti päästä-päähän salattuja. Lisätietoja napauttamalla.";
 "chat_protection_enabled_explanation" = "Kaikki viestit tässä keskustelussa ovat taatusti päästä-päähän salattuja.\n\nPäästä-päähän -salaus pitää viestisi sinun ja keskustelukumppanisi välillä. Edes sähköpostipalveluntarjoaja ei pysty niitä lukemaan.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ vaatii päästä-päähän -salausta joka ei enää ole käytössä tässä keskustelussa. Lue lisää napauttamalla.";
 "invalid_unencrypted_explanation" = "Päästä-päähän salauksen saat käyttöön tapaamalla yhteystietosi ja skannaamalla hänen QR -koodinsa.";
 "learn_more" = "Lue lisää";
 "devicemsg_self_deleted" = "Poistit \"Tallennetut viestit\" -keskustelun.\n\nℹ️ Aloita uusi keskustelu itsesi kanssa, niin voit jälleen käyttää \"Tallennetut viestit\" -ominaisuutta.";

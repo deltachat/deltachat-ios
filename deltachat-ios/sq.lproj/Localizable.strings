@@ -238,7 +238,9 @@
 "slow" = "Ngadalë";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Kontakt i Ri";
+// deprecated
 "menu_new_classic_contact" = "Shtoni Kontakt Dorazi";
+// deprecated
 "new_classic_contact_explain" = "Kontaktet e shtuar dorazi mund të përdoren për të dërguar tekst te email klasik dhe për ta s’garantohet fshehtëzim skaj-më-skaj.";
 "menu_new_chat" = "Fjalosje e Re";
 "menu_new_group" = "Grup i Ri";
@@ -255,9 +257,9 @@
 "channel_name" = "Emër Kanali";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Email";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Email i Ri";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Subjekt";
 "menu_send" = "Dërgoje";
 "menu_toggle_keyboard" = "Shfaq/fshih Tastierë Emoji-sh";
@@ -465,7 +467,19 @@
 "attachment_failed_to_load" = "S’u arrit të ngarkohet bashkëngjitje";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Kyçe Incizimin";
-// mailing lists
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Krejt anëtarë mund të shtojë dhe heqin të tjerët.";
+"chat_card_channel_explain" = "Shtoni anëtarë duke u dërguar një ftesë.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Pa fjalosje të përbashkëta";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Jeni të dy anëtarë të %1$@";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Shtoni përshkrim";
+"invite_via_link_or_qr_code" = "Ftojeni përmes Lidhjeje, ose kodi QR";
+// deprecated
 "mailing_list" = "Listë Postimesh";
 // webxdc
 // "Start" button for an app
@@ -575,8 +589,9 @@
 "instant_onboarding_title" = "Profili Juaj";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Pranojeni & Krijoni Profil";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Përdor Shërbyes Tjetër";
+// deprecated
 "instant_onboarding_other_server" = "Paraqit Shërbyes Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Krijoni një profil, që të merrni pjesë te grupi “%1$@”.";
@@ -893,13 +908,14 @@
 "ephemeral_timer_weeks_by_you" = "E vutë kohëmatësin e zhdukjes së mesazheve në %1$@ javë.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Kohëmatësi i zhdukjes së mesazheve u vu në %1$@ javë nga %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "Mesazhet në këtë fjalosje përdorin email klasik dhe s’janë të fshehtëzuar skaj-më-skaj.";
 "messages_are_e2ee" = "Mesazhet janë të fshehtëzuara skaj-më-skaj";
 "chat_protection_enabled_tap_to_learn_more" = "Mesazhet fshehtëzohen skaj-më-skaj. Prekeni, që të mësoni më tepër.";
 "chat_protection_enabled_explanation" = "Krejt mesazhet në këtë fjalosje janë të fshehtëzuar skaj-më-skaj.\n\nFshehtëzimi skaj-më-skaj i mban private mesazhet mes jush dhe partnerëve tuaj të fjalosjes. Ato s’mund t’i lexojnë as shërbyesit, shërbime apo reletë.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ lyp fshehtëzim, i cili s’është ujdisur ende për këtë fjalosje. Që të mësoni më tepër, prekeni.";
 "invalid_unencrypted_explanation" = "Për të vendosur fshehtëzim skaj-më-skaj, mund të takoheni personalisht me kontaktet dhe të skanoni kodin e tyre QR, për t’i pranuar.";
 "learn_more" = "Mësoni Më Tepër";
+"devicemsg_no_more_unencrypted" = "Që të përmirësohet më tej siguria, Delta Chat-i s’mbulon më dërgim dhe marrje mesazhesh të pafshehtëzuar.\n\nNëse përdornit fjalosje të pafshehtëzuara në të kaluarën, ato s’kanë humbur dhe mbesin të lexueshme. Që të vazhdoni të dërgoni dhe merrni email të pafshehtëzuar në të ardhmen, përdorni një aplikacion të zakonshëm email-i.";
 "devicemsg_self_deleted" = "Fshitë fjalosjen “Mesazhe të ruajtur”.\n\nℹ️ Që të përdorni sërish veçorinë “Mesazhe të ruajtur”, krijoni një fjalosje të re me veten tuaj.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Data ose koha në pajisjen tuaj duket të jetë e pasaktë (%1$@).\n\nRregulloni sahatin tuaj ⏰🔧 që të garantohet se mesazhet tuaj merren saktë.";

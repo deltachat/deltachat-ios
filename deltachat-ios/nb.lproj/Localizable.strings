@@ -201,7 +201,9 @@
 "slow" = "Langsomt";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Ny kontakt";
+// deprecated
 "menu_new_classic_contact" = "Legg til kontakt manuelt";
+// deprecated
 "new_classic_contact_explain" = "Manuelle kontakter kan brukes til å sende tekst til klassisk e-post og er ikke garantert ende-til-ende-kryptert";
 "menu_new_chat" = "Ny chat";
 "menu_new_group" = "Ny gruppe";
@@ -218,9 +220,9 @@
 "channel_name" = "Kanalnavn";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-post";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Ny e-post";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Emne";
 "menu_send" = "Send";
 "menu_toggle_keyboard" = "Slå på/av emoji-tastatur";
@@ -406,7 +408,7 @@
 "attachment_failed_to_load" = "Kunne ikke laste vedlegg";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Lås opptak";
-// mailing lists
+// deprecated
 "mailing_list" = "E-postliste";
 // this is a warning that is shown when one tries to send something to a chat that is not yet accepted.
 "accept_request_first" = "Du må akseptere chatte-forespørselen før du kan sende.";

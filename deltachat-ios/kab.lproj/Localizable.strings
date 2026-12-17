@@ -196,7 +196,9 @@
 "slow" = " Ẓẓay";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Anermis amaynut";
+// deprecated
 "menu_new_classic_contact" = "Rnu anermis s ufus";
+// deprecated
 "new_classic_contact_explain" = "Inermisen yettwarnan s ufus zemren ad ttwasqedcen i uḍris n yimayl aklasiki, yerna ur ttwaḍemnen ara tawgelhant seg yixef ɣer wayeḍ.";
 "menu_new_chat" = "Adiwenni usrid amaynut";
 "menu_new_group" = "Agraw amaynut";
@@ -213,9 +215,9 @@
 "channel_name" = "Isen n ubadu";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Imayl";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Imayl amaynut";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Asentel";
 "menu_send" = "Azen";
 "menu_toggle_keyboard" = "Ldi/Fer anasiw n yimujit ";
@@ -392,7 +394,7 @@
 "attachment_failed_to_load" = "Asali n imeddayen ur yeddi ara";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Sekkeṛ asekles";
-// mailing lists
+// deprecated
 "mailing_list" = "Tabdart n tnezwit";
 // webxdc
 // "Start" button for an app
@@ -499,8 +501,9 @@
 "instant_onboarding_title" = "Amaɣnu-ik·im";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Qebleɣ & Rnu amaɣnu";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Seqdec aqeddac nniḍen";
+// deprecated
 "instant_onboarding_other_server" = "Umuɣ n yiqeddacen n Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Rnu amaɣnu akken ad tkecmeḍ ɣer ugraw \"%1$@\".";
@@ -789,11 +792,11 @@
 "ephemeral_timer_weeks_by_you" = "Tesbeddeḍ amkud n yiznan ue nettdum ara ɣer %1$@ n yimalas.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Amkud n yiznan ur nettdum ara yettwasbed ar %1$@ n yimalas sɣur %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "Iznan deg udiwenni-a sseqdacen imayl aklasiki, ur ttwawgelhen ara seg yixef ɣer yixef.";
 "messages_are_e2ee" = "Iznan tteddun s wudem n uwgelhen seg yixef ɣer yixef.";
 "chat_protection_enabled_tap_to_learn_more" = "Iznan ttwawgelhen seg yixef ɣer yixef. Sit akken ad tissineḍ ugar.";
 "chat_protection_enabled_explanation" = "Iznan akk yellan deg udiwenni-a ttwawgelhen seg yixef ɣer yixef.\n\nAwgelhen n yixef ɣer yixef yettaǧǧa iznan d usligen gar-ak·am d yecriken n udiwenni. Ula d iqeddacen, isaǧǧawen neɣ imsawaḍen ur zemren ad ten-ɣren.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️%1$@ Yesra awgelhen n yixef ɣer yixef ur nelli ara yakan i udiwenni-a. Sit akken ad tissineḍ ugar.";
 "invalid_unencrypted_explanation" = "Akken ad tesbeddeḍ awgelhen n yixef ɣer yixef, tzemreḍ ad temlileḍ inermisen s timmad-nsen u ad ḍummeḍ tangalt-nsen QR akken ad ten-id-tesmendeḍ.";
 "learn_more" = "Issin ugar";
 "devicemsg_self_deleted" = "Tekkseḍ adiwenni n \" iznan yettwakelsen \".\n\nℹ️ Akken ad tesqedceḍ tamahilt \" iznan yettwakelsen \", rnu adiwenni amaynut akked yiman-ik·im. ";

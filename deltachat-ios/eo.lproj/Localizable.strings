@@ -241,7 +241,9 @@
 "slow" = "Malrapida";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Nova kontakto";
+// deprecated
 "menu_new_classic_contact" = "Aldonu kontakton mane";
+// deprecated
 "new_classic_contact_explain" = "Mane aldonitaj kontaktoj povas esti uzataj por alteksti klasikajn retpoŝtajn adresojn kaj ili ne estas garantiataj je tutvoja cifrado.  ";
 "menu_new_chat" = "Nova babilo";
 "menu_new_group" = "Nova grupo";
@@ -258,9 +260,9 @@
 "channel_name" = "Kanala nomo";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Retpoŝto";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nova retpoŝtmesaĝo ";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Temo";
 "menu_send" = "Sendi";
 "menu_toggle_keyboard" = "Baskuligi emoĝian klavaron";
@@ -466,7 +468,7 @@
 "attachment_failed_to_load" = "La alkroĉaĵa ŝarĝo fiaskis";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Fiksiĝemigu registradon";
-// mailing lists
+// deprecated
 "mailing_list" = "Dissendolisto";
 // webxdc
 // "Start" button for an app

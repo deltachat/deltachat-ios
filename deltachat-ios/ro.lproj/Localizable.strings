@@ -273,7 +273,7 @@
 "attachment_failed_to_load" = "Nu s-a reușit încărcarea atașamentului";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Blocarea înregistrării";
-// mailing lists
+// deprecated
 "mailing_list" = "Lista de corespondență";
 // webxdc
 // "Start" button for an app

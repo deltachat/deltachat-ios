@@ -194,7 +194,9 @@
 "slow" = "慢";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "新增聯絡人";
+// deprecated
 "menu_new_classic_contact" = "手動新增聯絡人";
+// deprecated
 "new_classic_contact_explain" = "手動添加的聯絡人可用於向傳統電子郵件發送文本，並且不能保證端到端加密。";
 "menu_new_chat" = "新增聊天";
 "menu_new_group" = "新增群組";
@@ -211,9 +213,9 @@
 "channel_name" = "頻道名稱";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "郵件";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "新郵件";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "主題";
 "menu_send" = "送出";
 "menu_toggle_keyboard" = "切換表情符號鍵盤";
@@ -391,7 +393,7 @@
 "attachment_failed_to_load" = "載入附件失敗";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "鎖定錄製";
-// mailing lists
+// deprecated
 "mailing_list" = "郵寄列表";
 // webxdc
 // "Start" button for an app
@@ -498,8 +500,9 @@
 "instant_onboarding_title" = "你的個人檔案";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "同意並創建賬戶";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "使用其他伺服器";
+// deprecated
 "instant_onboarding_other_server" = "列出 Chatmail 伺服器";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "創建個人資料以加入群組 “%1$@ ”";
@@ -788,10 +791,10 @@
 "ephemeral_timer_weeks_by_you" = "您將自動刪除訊息計時器設置為%1$@週。";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@將自動刪除訊息計時器設置為%1$@週。";
+// deprecated
 "chat_unencrypted_explanation" = "此聊天中的訊息使用傳統電子郵件，並未進行端對端加密。";
 "chat_protection_enabled_tap_to_learn_more" = "從現在開始，保證消息進行端到端加密。輕觸以瞭解更多資訊。";
 "chat_protection_enabled_explanation" = "現在可以保證此聊天中的所有消息都是端到端加密的。\n\n端到端加密使您和您的聊天夥伴之間的消息保持私密。甚至您的電子郵件供應商也無法讀取它們。";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@需要端到端加密，但尚未為此聊天設置。輕觸以瞭解更多資訊。";
 "invalid_unencrypted_explanation" = "要建立端到端加密，您可以當面掃描聯絡人的QR碼。";
 "learn_more" = "瞭解更多";
 "devicemsg_self_deleted" = "您刪除了「已保存的訊息」聊天。\n\nℹ️要再次使用「已保存的訊息」功能，請與自己創建新聊天。";

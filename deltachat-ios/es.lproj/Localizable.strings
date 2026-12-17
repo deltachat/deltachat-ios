@@ -241,7 +241,9 @@
 "slow" = "Lento";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Nuevo contacto";
+// deprecated
 "menu_new_classic_contact" = "Añadir contacto manualmente";
+// deprecated
 "new_classic_contact_explain" = "Los contactos añadidos manualmente se pueden utilizar para enviar mensajes a contactos que usan clientes de correo electrónico clásico y no se garantiza que estén cifrados de extremo a extremo.";
 "menu_new_chat" = "Nuevo chat";
 "menu_new_group" = "Nuevo grupo";
@@ -258,9 +260,9 @@
 "channel_name" = "Nombre del canal";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Correo electrónico";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nuevo correo electrónico";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Asunto";
 "menu_send" = "Enviar";
 "menu_toggle_keyboard" = "Alternar teclado emoji";
@@ -468,7 +470,7 @@
 "attachment_failed_to_load" = "Fallo al cargar el adjunto";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Bloquear grabación";
-// mailing lists
+// deprecated
 "mailing_list" = "Lista de correo";
 // webxdc
 // "Start" button for an app
@@ -578,8 +580,9 @@
 "instant_onboarding_title" = "Tu perfil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Aceptar y crear perfil";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Usar otro servidor";
+// deprecated
 "instant_onboarding_other_server" = "Listar servidores Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Crear un perfil para unirse al grupo \"%1$@\".";
@@ -896,11 +899,11 @@
 "ephemeral_timer_weeks_by_you" = "Estableciste el temporizador de la desaparición de mensajes en %1$@ semanas.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Temporizador de la desaparición de mensajes establecido en %1$@ semanas por %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "Los mensajes en este chat usan el correo electrónico clásico y no están cifrados de extremo a extremo.";
 "messages_are_e2ee" = "Los mensajes están cifrados de extremo a extremo.";
 "chat_protection_enabled_tap_to_learn_more" = "A partir de ahora se garantiza que los mensajes están cifrados de extremo a extremo . Toca para obtener más información.";
 "chat_protection_enabled_explanation" = "Todos los mensajes de este chat están cifrados de extremo a extremo.\n\nEl cifrado de extremo a extremo mantiene los mensajes privados entre tú y tus interlocutores. Ni siquiera los servidores, proveedores o retransmisores pueden leerlos.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ requiere cifrado de extremo a extremo que aún no está configurado para este chat. Toca para obtener más información.";
 "invalid_unencrypted_explanation" = "Para establecer un cifrado de extremo a extremo, puede reunirse con los contactos en persona y escanear su código QR.";
 "learn_more" = "Aprender más";
 "devicemsg_self_deleted" = "Eliminaste los chats de los \"Mensajes guardados\". \n\nℹ️ Para volver a usar los\"Mensajes guardados\", debes crear un chat contigo mismo.";

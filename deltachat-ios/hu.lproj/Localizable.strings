@@ -187,7 +187,9 @@
 "slow" = "Lassú";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Új névjegy";
+// deprecated
 "menu_new_classic_contact" = "Új névjegy hozzáadása kézzel";
+// deprecated
 "new_classic_contact_explain" = "A kézzel hozzáadott névjegyek szöveges üzenetek küldésére használhatók a klasszikus e-mailekhez és nem garantált a végpontok közötti titkosításuk.";
 "menu_new_chat" = "Új csevegés";
 "menu_new_group" = "Új csoport";
@@ -203,9 +205,9 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Csatorna neve";
 "email" = "E-mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Új e-mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Tárgy";
 "menu_send" = "Küldés";
 "menu_toggle_keyboard" = "Váltás emodzsibillentyűzetre";
@@ -368,7 +370,7 @@
 "attachment_failed_to_load" = "Nem sikerült betölteni a mellékletet";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Felvétel zárolása";
-// mailing lists
+// deprecated
 "mailing_list" = "Levelezőlista";
 // webxdc
 // "Start" button for an app
@@ -475,8 +477,9 @@
 "instant_onboarding_title" = "Profil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Elfogadás és profil létrehozása";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Másik szolgáltató használata";
+// deprecated
 "instant_onboarding_other_server" = "Chatmail-kiszolgálók listája";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Hozzon létre egy profilt, hogy csatlakozni tudjon a(z) „%1$@” nevű csoporthoz.";
@@ -738,7 +741,6 @@
 "ephemeral_timer_weeks_by_other" = "%2$@ az eltűnő üzenetek időzítőjét%1$@ hétre állította be.";
 "chat_protection_enabled_tap_to_learn_more" = "Az üzenetek mostantól garantáltan titkosítva lesznek a végpontok között. Koppintson, ha többet szeretne tudni.";
 "chat_protection_enabled_explanation" = "Mostantól garantált, hogy ebben a csevegésben az összes üzenet végpontok közötti titkosítással rendelkezik.\n\nA végpontok közötti titkosítással az üzenetek bizalmasak maradnak Ön és a partnerei között. Még az e-mail-szolgáltatója sem tudja elolvasni őket.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ A(z) %1$@ végpontok közötti titkosítást igényel, ami még nincs beállítva erre a csevegésre. Koppintson, ha többet szeretne megtudni.";
 "invalid_unencrypted_explanation" = "A végpontok közötti titkosítás létrehozásához személyesen is találkozhat a partnereivel, és a QR-kódjukat beolvasva bemutathatja őket.";
 "learn_more" = "Tudjon meg többet";
 "devicemsg_self_deleted" = "Ön törölte a „Mentett üzenetek” csevegést.\n\nℹ️ A „Mentett üzenetek” funkció újbóli használatához hozzon létre egy új csevegést önmagával.";
