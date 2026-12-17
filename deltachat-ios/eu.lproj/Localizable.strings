@@ -241,7 +241,9 @@
 "slow" = "Motela";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Kontaktu berria";
+// deprecated
 "menu_new_classic_contact" = "Gehitu kontaktua eskuz";
+// deprecated
 "new_classic_contact_explain" = "Eskuz gehitutako kontaktuak eposta helbide klasikoetara idazteko erabil daitezke, eta ez da bermatzen muturretik muturrera zifratuta egotea.";
 "menu_new_chat" = "Txat berria";
 "menu_new_group" = "Talde berria";
@@ -258,9 +260,9 @@
 "channel_name" = "Kanalaren izena";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Posta elektronikoa";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Posta elektroniko berria";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Gaia";
 "menu_send" = "Bidali";
 "menu_toggle_keyboard" = "Txandakatu emoji teklatua";
@@ -466,7 +468,7 @@
 "attachment_failed_to_load" = "Eranskina kargatzean huts egin du";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Blokeatu grabazioa";
-// mailing lists
+// deprecated
 "mailing_list" = "Mailin zerrenda";
 // webxdc
 // "Start" button for an app
@@ -576,8 +578,9 @@
 "instant_onboarding_title" = "Zure kontua";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Ados eta sortu kontua";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Erabili beste zerbitzari bat";
+// deprecated
 "instant_onboarding_other_server" = "Zerrendatu txatmail zerbitzariak";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Sortu kontu bat \"%1$@\" taldean sartzeko.";
@@ -893,11 +896,11 @@
 "ephemeral_timer_weeks_by_you" = "Mezuen desagerpen-denbora %1$@ astekoa dela ezarri duzu.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@(e)k mezuen desagerpen-denbora %1$@ astekoa dela ezarri du.";
+// deprecated
 "chat_unencrypted_explanation" = "Txat honetako mezuek ohiko eposta helbidea erabiltzen dute eta ez daude muturretik muturrera zifratuta.";
 "messages_are_e2ee" = "Mezuak muturretik muturrera zifratuta daude.";
 "chat_protection_enabled_tap_to_learn_more" = "Mezuak muturretik muturrera zifratuta daude. Sakatu gehiago jakiteko.";
 "chat_protection_enabled_explanation" = "Txat honetako mezu guztiak muturretik muturrera zifratuta daude.\n\nMuturretik muturrera zifratzeak mezuak pribatu mantentzen ditu zure eta zure txat kideen artean. Zerbitzariek, hornitzaileek edo erreleek ere ezin dituzte irakurri.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@(e)k muturretik muturrera zifratzea behar du, eta txat honetan oraindik ez dago konfiguratuta. Sakatu gehiago jakiteko.";
 "invalid_unencrypted_explanation" = "Muturretik muturrera zifratzeko, kontaktuekin aurrez aurre elkartu zaitezke eta haien QR kodea eskaneatu dezakezu elkar egiaztatzeko.";
 "learn_more" = "Ikasi gehiago";
 "devicemsg_self_deleted" = "\"Gordetako mezuak\" txata ezabatu duzu.\n\nℹ️ \"Gordetako mezuak\" funtzioa berriro erabiltzeko, sortu txat berri bat zure buruarekin.";

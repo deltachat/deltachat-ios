@@ -203,7 +203,9 @@
 "slow" = "နှေးကွေး";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "အဆက်အသွယ်အသစ်";
+// deprecated
 "menu_new_classic_contact" = "အဆက်အသွယ်ကို ကိုယ်တိုင်ထည့်ပါ";
+// deprecated
 "new_classic_contact_explain" = "ကိုယ်တိုင်ထည့်သွင်းထားသော အဆက်အသွယ်များကို ဂန္ထဝင်အီးမေးလ်သို့ စာတိုပေးပို့ရန် အသုံးပြုနိုင်ပြီး အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားမည်ဟု အာမမခံနိုင်ပါ။";
 "menu_new_chat" = "ချတ်အသစ်";
 "menu_new_group" = "အဖွဲ့သစ်";
@@ -220,9 +222,9 @@
 "channel_name" = "ချန်နယ်အမည်";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "အီးမေးလ်";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "အီးမေးလ်အသစ်";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "အကြောင်းအရာ";
 "menu_send" = "ပို့ပါ";
 "menu_toggle_keyboard" = "အီမိုဂျီ ကီးဘုတ်ကို ပြောင်းပါ";
@@ -414,7 +416,7 @@
 "attachment_failed_to_load" = "ပူးတွဲပါဖိုင်ကို ဖွင့်၍မရပါ";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "အသံဖမ်းခြင်းကို သော့ခတ်ထားပါ";
-// mailing lists
+// deprecated
 "mailing_list" = "မေးလ်လိပ်စာစာရင်း";
 // this is a warning that is shown when one tries to send something to a chat that is not yet accepted.
 "accept_request_first" = "ဦးစွာ တောင်းဆိုချက်ကို လက်ခံပါ";
@@ -521,8 +523,9 @@
 "instant_onboarding_title" = "အမြန်ဖန်တီးခြင်း";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "ဖန်တီးပါ";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "နောက်ထပ် ဆာဗာများ ပြပါ";
+// deprecated
 "instant_onboarding_other_server" = "အခြား ဆာဗာ";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by contact name
 "instant_onboarding_contact_info" = "%1$@ ကို အဆက်အသွယ်အဖြစ် ထည့်မည်";
@@ -803,6 +806,7 @@
 "ephemeral_timer_weeks_by_you" = "သင်သည် %1$@ ပတ်အကြာတွင် မက်ဆေ့ချ်ပျောက်သွားစေရန် သတ်မှတ်ခဲ့သည်";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@ သည် %1$@ ပတ်အကြာတွင် မက်ဆေ့ချ်ပျောက်သွားစေရန် သတ်မှတ်ခဲ့သည်";
+// deprecated
 "chat_unencrypted_explanation" = "ချတ်ကို ကုဒ်ဝှက်မထားပါ။";
 "messages_are_e2ee" = "မက်ဆေ့ချ်များကို အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားသည်။";
 "chat_protection_enabled_tap_to_learn_more" = "ချတ်ကို ကာကွယ်ထားသည်။ ပိုမိုလေ့လာရန် နှိပ်ပါ။";

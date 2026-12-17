@@ -217,7 +217,7 @@
 // Should match "Saved" from "Saved messages"
 "saved" = "پاشەکەوت کرا";
 "attachment_failed_to_load" = "پێوەلکاوەکە دانەگیرا";
-// mailing lists
+// deprecated
 "mailing_list" = "لیستەی ئیمەیلەکان";
 // search
 "search" = "گەڕان";

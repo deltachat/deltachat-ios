@@ -422,5 +422,25 @@
 			<string>%d messaġġ mhux moqri</string>
 		</dict>
 	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>It-tnejn li intom miktuba ma\' %1$@ u taħdita oħra</string>
+			<key>few</key>
+			<string>It-tnejn li intom miktuba ma\' %1$@ u %2$d taħditiet oħra</string>
+			<key>many</key>
+			<string>It-tnejn li intom miktuba ma\' %1$@ u %2$d-il taħdita oħra</string>
+			<key>other</key>
+			<string>It-tnejn li intom miktuba ma\' %1$@ u %2$d taħdita oħra</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

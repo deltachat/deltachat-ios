@@ -201,7 +201,9 @@
 "slow" = "Pomalu";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Nový kontakt";
+// deprecated
 "menu_new_classic_contact" = "Přidat kontakt ručně";
+// deprecated
 "new_classic_contact_explain" = "Ručně přidané kontakty lze použít k posílání zpráv klasickým e-mailem bez garance koncového šifrování.";
 "menu_new_chat" = "Nový chat";
 "menu_new_group" = "Nová skupina";
@@ -217,9 +219,9 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Název kanálu";
 "email" = "E-mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nový e-mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Předmět";
 "menu_send" = "Odeslat";
 "menu_toggle_keyboard" = "Přepnout emoji klávesnici";
@@ -382,7 +384,7 @@
 "attachment_failed_to_load" = "Načtení přílohy se nezdařilo";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Uzamknout nahrávání";
-// mailing lists
+// deprecated
 "mailing_list" = "E-mailový seznam";
 // webxdc
 // "Start" button for an app
@@ -489,8 +491,9 @@
 "instant_onboarding_title" = "Váš profil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Souhlasím, vytvořit profil";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Použít jiný server";
+// deprecated
 "instant_onboarding_other_server" = "Seznam chatmail serverů";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Založit profil k připojení ke skupině \"%1$@\".";
@@ -764,10 +767,10 @@
 "ephemeral_timer_weeks_by_you" = "Samomazací zprávy vyprší po %1$@ týdnech ode mě.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Uživatel %2$@ změnil časovač mizejících zpráv na %1$@ týdnů.";
+// deprecated
 "chat_unencrypted_explanation" = "Zprávy v tomto chatu používají klasický e-mail a nejsou šifrovány end-to-end.";
 "chat_protection_enabled_tap_to_learn_more" = "Nyní je garantováno koncové šifrování vašich zpráv. Stiskněte pro více informací.";
 "chat_protection_enabled_explanation" = "Nyní je garantováno, že všechny zprávy v tomto chatu jsou koncově šifrovány.\n\nKoncové šifrování zajišťuje soukromí mezi vámi a vašimi kontakty. Nedokáže je přečíst ani váš poskytovatel e-mailu.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️%1$@ vyžaduje koncové šifrování, které pro tento chat ještě není nastaveno. Stiskněte pro více informací. ";
 "invalid_unencrypted_explanation" = "Pro navázání koncově šifrovaného spojení se můžete se svými kontakty setkat osobně a naskenovat jejich QR kódy.";
 "learn_more" = "Další informace";
 "devicemsg_self_deleted" = "Smazali jste chat „Uložené zprávy“.\n\nℹ️ Chcete-li znovu použít funkci „Uložené zprávy“, založte nový chat sami se sebou.";

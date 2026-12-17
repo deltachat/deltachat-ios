@@ -241,7 +241,9 @@
 "slow" = "Павольны";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Новы кантакт";
+// deprecated
 "menu_new_classic_contact" = "Дадаць кантакт уручную";
+// deprecated
 "new_classic_contact_explain" = "Кантакты, дададзеныя ўручную, можна выкарыстоўваць для адпраўкі тэкставых паведамленняў па звычайнай электроннай пошце і для іх не гарантавана скразное шыфраванне.";
 "menu_new_chat" = "Новы чат";
 "menu_new_group" = "Новая суполка";
@@ -258,9 +260,9 @@
 "channel_name" = "Назва канала";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Электронная пошта";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Новы ліст";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Тэма";
 "menu_send" = "Адправіць";
 "menu_toggle_keyboard" = "Укл./выкл. клавіятуру эмодзі";
@@ -478,7 +480,7 @@
 // The first placeholder will be replaced by a group name, the second one by the number of other chats in common
 "chat_card_set_description" = "Дадайце апісанне";
 "invite_via_link_or_qr_code" = "Запрасіце праз спасылку або QR-код";
-// mailing lists
+// deprecated
 "mailing_list" = "Спіс рассылання";
 // webxdc
 // "Start" button for an app
@@ -588,8 +590,9 @@
 "instant_onboarding_title" = "Ваш профіль";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Згадзіцца і стварыць профіль";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Выкарыстоўваць іншы сервер";
+// deprecated
 "instant_onboarding_other_server" = "Спіс сервераў Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Стварыце профіль, каб далучыцца да чата «%1$@».";
@@ -906,11 +909,11 @@
 "ephemeral_timer_weeks_by_you" = "Вы задалі таймер самазнішчэння паведамленняў на %1$@ тыд.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Таймер самазнішчэння паведамленняў зададзены на %1$@ тыд карыстальнікам %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "Паведамленні ў гэтым чаце адпраўляюцца па звычайнай эл. пошце і без скразнога шыфравання.";
 "messages_are_e2ee" = "Паведамленні зашыфраваныя.";
 "chat_protection_enabled_tap_to_learn_more" = "Паведамленні зашыфраваныя. Націсніце, каб даведацца больш.";
 "chat_protection_enabled_explanation" = "Усе паведамленні ў гэтым чаце зашыфраваныя.\n\nСкразное шыфраванне захоўвае паведамленні паміж вамі і вашымі суразмоўцамі прыватнымі. Нават серверы або пастаўшчыкі не могуць прачытаць іх.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ патрабуе скразное шыфраванне, якое яшчэ не наладжана для гэтага чата. Націсніце, каб даведацца больш.";
 "invalid_unencrypted_explanation" = "Каб устанавіць скразное шыфраванне, вы можаце сустрэцца з кантактамі асабіста і адсканаваць іхны QR-код, каб спраўдзіць іхныя асобы.";
 "learn_more" = "Даведацца больш";
 "devicemsg_self_deleted" = "Вы выдалілі чат «Захаваныя паведамленні».\n\nℹ️ Каб выкарыстоўваць функцыю «Захаваныя паведамленні» зноў, стварыце новы чат з сабою.";

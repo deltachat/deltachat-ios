@@ -241,7 +241,9 @@
 "slow" = "איטי";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "איש קשר חדש";
+// deprecated
 "menu_new_classic_contact" = "הוספת איש קשר באופן ידני";
+// deprecated
 "new_classic_contact_explain" = "ניתן להשתמש באנשי הקשר שנוספו ידנית כדי לשלוח הודעות טקסט לכתובות דוא\"ל קלאסיות, אך אין ערובה לכך שהן מוצפנות מקצה לקצה.";
 "menu_new_chat" = "צ\'אט חדש";
 "menu_new_group" = "קבוצה חדשה";
@@ -258,9 +260,9 @@
 "channel_name" = "שם הערוץ";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "דוא\"ל";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "דוא\"ל חדש";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "נושא";
 "menu_send" = "שלח";
 "menu_toggle_keyboard" = "הפעל/כבה את מקלדת האמוג\'י";
@@ -471,6 +473,8 @@
 // For the "cards" shown atop of chats
 "chat_card_group_explain" = "כל המשתתפים יכולים להוסיף או להסיר אחרים.";
 "chat_card_channel_explain" = "הוסף חברים על ידי שליחה של הזמנה.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
 // For one-to-one chats, showing information about groups in common
 "chat_card_no_shared_chats" = "אין צ\'אטים במשותף";
 // The placeholder will be replaced by a group name
@@ -478,7 +482,7 @@
 // The first placeholder will be replaced by a group name, the second one by the number of other chats in common
 "chat_card_set_description" = "הוסף תיאור";
 "invite_via_link_or_qr_code" = "הזמן באמצעות קישור או קוד QR";
-// mailing lists
+// deprecated
 "mailing_list" = "רשימת תפוצה";
 // webxdc
 // "Start" button for an app
@@ -588,8 +592,9 @@
 "instant_onboarding_title" = "הפרופיל שלך";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "מסכים & צור פרופיל";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "השתמש בשרת אחר";
+// deprecated
 "instant_onboarding_other_server" = "רשימת שרתים של Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "צרו פרופיל כדי להצטרף לקבוצה \"%1$@\".";
@@ -906,13 +911,14 @@
 "ephemeral_timer_weeks_by_you" = "הגדרת את טיימר ההיעלמות של ההודעות ל- %1$@ שבועות.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "טיימר ההודעות הנעלמות הוגדר ל- %1$@ שבועות על ידי %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "ההודעות בצ\'אט זה נשלחות באמצעות דואר אלקטרוני רגיל ואינן מוצפנות מקצה לקצה.";
 "messages_are_e2ee" = "ההודעות מוצפנות מקצה לקצה.";
 "chat_protection_enabled_tap_to_learn_more" = "ההודעות מוצפנות מקצה לקצה. הקש כדי לקבל מידע נוסף.";
 "chat_protection_enabled_explanation" = "כל ההודעות בצ\'אט זה מוצפנות מקצה לקצה.\n\nהצפנה מקצה לקצה שומרת על פרטיות ההודעות בינך לבין שותפיך לצ\'אט. אפילו שרתים, ספקים או מתווכים אינם יכולים לקרוא אותן.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ שירות \" %1$@ \" דורש הצפנה מקצה לקצה, אשר טרם הוגדרה בצ\'אט זה. הקש כדי לקבל מידע נוסף.";
 "invalid_unencrypted_explanation" = "כדי להגדיר הצפנה מקצה לקצה, תוכל להיפגש עם אנשי הקשר באופן אישי ולסרוק את קוד ה-QR שלהם כדי להוסיף אותם.";
 "learn_more" = "למידע נוסף";
+"devicemsg_no_more_unencrypted" = "בכדי לשפר את האבטחה, Delta Chat אינה תומכת עוד בשליחת וקבלת מסרונים שאינם מוצפנים.\n\nאם השתמשת בעבר בצ\'אטים לא מוצפנים, הם עדיין זמינים וניתנים לקריאה. בכדי להמשיך ולשלוח דוא\"ל לא מוצפן, השתמש בתוכנת דוא\"ל רגילה.";
 "devicemsg_self_deleted" = "מחקת את הצ\'אט \"הודעות שמורות\".\n\nℹ️ כדי להשתמש שוב בתכונה \"הודעות שמורות\", צור צ\'אט חדש עם עצמך.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ נראה כי התאריך או השעה במכשיר שלך אינם מדויקים (%1$@).\n\nכוון את השעון שלך ⏰🔧 כדי להבטיח שההודעות שלך יתקבלו כהלכה.";

@@ -193,7 +193,9 @@
 "slow" = "Långsam";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Ny kontakt";
+// deprecated
 "menu_new_classic_contact" = "Lägg till kontakt manuellt";
+// deprecated
 "new_classic_contact_explain" = "Manuellt tillagda kontakter kan användas för att sms:a till klassisk e-post och är inte garanterat totalsträckskrypterat.";
 "menu_new_chat" = "Ny chatt";
 "menu_new_group" = "Ny grupp";
@@ -210,9 +212,9 @@
 "channel_name" = "Kanalnamn";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-post";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Ny e-post";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Ämne";
 "menu_send" = "Skicka";
 "menu_toggle_keyboard" = "Byt emoji-tangentbord";
@@ -384,7 +386,7 @@
 "attachment_failed_to_load" = "Bilagan kunde inte visas";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Lås inspelning";
-// mailing lists
+// deprecated
 "mailing_list" = "Mejllista";
 // webxdc
 // "Start" button for an app
@@ -491,8 +493,9 @@
 "instant_onboarding_title" = "Din profil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Godkänn & Skapa profil";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Använd annan server";
+// deprecated
 "instant_onboarding_other_server" = "Lista chatmail-servrar";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Skapa en profil för att ansluta till gruppen \"%1$@\".";
@@ -781,10 +784,10 @@
 "ephemeral_timer_weeks_by_you" = "Du satte tiduret för meddelandeborttagning till %1$@ veckor.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Tiduret för meddelandeborttagning är satt till %1$@ veckor av %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "Meddelanden i denna chatt använder klassisk e-post och är inte totalsträckskrypterade.";
 "chat_protection_enabled_tap_to_learn_more" = "Meddelanden är garanterat totalsträckskrypterade från och med nu. Tryck för att få veta mer.";
 "chat_protection_enabled_explanation" = "Det är nu garanterat att alla meddelanden i den här chatten är totalsträckskrypterade.\n\nTotalsträckskryptering håller meddelanden privata mellan dig och dina chattpartners. Inte ens din e-postleverantör kan läsa dem.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ kräver totalsträckskryptering som inte är kofigurerad för den här chatten ännu. Tryck för att lära dig mer.";
 "invalid_unencrypted_explanation" = "För att skapa totalsträckskryptering kan du träffa kontakter personligen och skanna deras QR-kod för att introducera dem.";
 "learn_more" = "Lär dig mer";
 "devicemsg_self_deleted" = "Du har tagit bort chatten \"Sparade meddelanden\".\n\nℹ️ Om du vill använda funktionen \"Sparade meddelanden\" igen skapar du en ny chatt med dig själv.";

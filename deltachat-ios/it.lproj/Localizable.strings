@@ -59,7 +59,7 @@
 "save" = "Salva";
 "chat" = "Chat";
 "media" = "Media";
-"apps_and_media" = "Apps & Media";
+"apps_and_media" = "Media & Apps";
 "profile" = "Profilo";
 "main_menu" = "Menu Principale";
 "start_chat" = "Inizia Chat";
@@ -195,7 +195,7 @@
 // "App" is used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space).
 "webxdc_app" = "App";
 // plural of "App"; used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space).
-"webxdc_apps" = "App";
+"webxdc_apps" = "Apps";
 "webxdc_add" = "Aggiungi App";
 "webxdc_store_url" = "URL Selettore App";
 "webxdc_store_url_explain" = "Se impostato, l\'URL verrà utilizzato come Selettore App anziché quello predefinito";
@@ -241,7 +241,9 @@
 "slow" = "Lento";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Nuovo Contatto";
+// deprecated
 "menu_new_classic_contact" = "Aggiungi Contatto Manualmente";
+// deprecated
 "new_classic_contact_explain" = "I contatti aggiunti manualmente possono essere utilizzati per inviare testo all\' e-mail classica e non sono garantiti con crittografia end-to-end.";
 "menu_new_chat" = "Nuova Chat";
 "menu_new_group" = "Nuovo Gruppo";
@@ -258,9 +260,9 @@
 "channel_name" = "Nome Canale";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-Mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nuova E-Mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Oggetto";
 "menu_send" = "Invia";
 "menu_toggle_keyboard" = "Attiva/Disattiva Tastiera Emoji";
@@ -300,7 +302,7 @@
 "menu_export_attachment" = "Esporta Allegato";
 "menu_export_attachments" = "Esporta Allegati";
 "menu_all_media" = "Tutti i Media";
-"all_apps_and_media" = "Tutte le Apps & Media";
+"all_apps_and_media" = "Tutti i Media & Apps";
 // Command to jump to the original message corresponding to a gallery image or document
 "show_in_chat" = "Mostra in Chat";
 "show_app_in_chat" = "Mostra App in Chat";
@@ -318,7 +320,7 @@
 "menu_scroll_to_top" = "Scorri in Cima";
 "menu_help" = "Aiuto";
 // use the same term for "Apps" as elsewhere
-"what_is_webxdc" = "Cos\'è Webxdc?";
+"what_is_webxdc" = "Informazioni Apps";
 "privacy_policy" = "Politica sulla Riservatezza";
 "menu_select_all" = "Seleziona Tutto";
 "select_chat" = "Seleziona Chat";
@@ -471,6 +473,8 @@
 // For the "cards" shown atop of chats
 "chat_card_group_explain" = "Tutti i membri possono aggiungere e rimuovere altri utenti.";
 "chat_card_channel_explain" = "Aggiungi membri inviando loro un invito.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
 // For one-to-one chats, showing information about groups in common
 "chat_card_no_shared_chats" = "Nessuna chat in comune";
 // The placeholder will be replaced by a group name
@@ -478,7 +482,7 @@
 // The first placeholder will be replaced by a group name, the second one by the number of other chats in common
 "chat_card_set_description" = "Aggiungi descrizione";
 "invite_via_link_or_qr_code" = "Invita tramite Link o codice QR";
-// mailing lists
+// deprecated
 "mailing_list" = "Elenco di Distribuzione";
 // webxdc
 // "Start" button for an app
@@ -588,8 +592,9 @@
 "instant_onboarding_title" = "Il Tuo Profilo";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Accetto & Creo Profilo";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Usa Altro Server";
+// deprecated
 "instant_onboarding_other_server" = "Elenco Server Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Crea un profilo per unirti al gruppo \"%1$@\".";
@@ -906,13 +911,14 @@
 "ephemeral_timer_weeks_by_you" = "Hai impostato il timer dei messaggi a scomparsa su %1$@ settimane.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Timer messaggi a scomparsa impostato su %1$@ settimane da %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "I messaggi in questa chat utilizzano l\' e-mail classica e non sono crittografati end-to-end.";
 "messages_are_e2ee" = "I messaggi sono crittografati end-to-end.";
 "chat_protection_enabled_tap_to_learn_more" = "I messaggi sono crittografati end-to-end. Tocca per saperne di più.";
 "chat_protection_enabled_explanation" = "Tutti i messaggi in questa chat sono crittografati end-to-end. La crittografia end-to-end mantiene privati i messaggi tra te e i tuoi interlocutori. Nemmeno servers, providers o relays possono leggerli.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ richiede la crittografia end-to-end che non è ancora configurata per questa chat. Tocca per saperne di più.";
 "invalid_unencrypted_explanation" = "Per stabilire la crittografia end-to-end, potresti incontrare i contatti di persona e scansionare il loro Codice QR per verificarli.";
 "learn_more" = "Per Saperne di Più";
+"devicemsg_no_more_unencrypted" = "Per migliorare ulteriormente la sicurezza, Delta Chat non supporta più l\'invio e la ricezione di messaggi non crittografati.\n\nSe in passato utilizzavi chat non crittografate, queste non sono andate perse e rimangono leggibili. Per continuare a inviare e ricevere email non crittografate in futuro, utilizza una normale applicazione email.";
 "devicemsg_self_deleted" = "Hai eliminato la chat \"Messaggi salvati\".\n\nℹ️ Per utilizzare nuovamente la funzione \"Messaggi salvati\", crea una nuova chat con te stesso.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ La data o l\'ora del tuo dispositivo sembrano essere imprecise (%1$@).\n\nRegola l\'orologio ⏰🔧 per assicurarti che i tuoi messaggi vengano ricevuti correttamente.";

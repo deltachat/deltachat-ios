@@ -241,7 +241,9 @@
 "slow" = "Bil-mod";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Kuntatt ġdid";
+// deprecated
 "menu_new_classic_contact" = "Żid kuntatt ġdid int stess";
+// deprecated
 "new_classic_contact_explain" = "Tista\' tibgħat il-messaġġi bħala email lill-kuntatti li żidt int stess imma m\'hemm l-ebda garanzija li l-kontenut se jkun kodifikat minn tarf għall-ieħor.";
 "menu_new_chat" = "Taħdita ġdida";
 "menu_new_group" = "Grupp ġdid";
@@ -258,9 +260,9 @@
 "channel_name" = "Isem l-istazzjon";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "Email";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Email ġdida";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Suġġett";
 "menu_send" = "Ibgħat";
 "menu_toggle_keyboard" = "Uri jew aħbi t-tastiera bil-wiċċini";
@@ -281,6 +283,8 @@
 "share_invite_link" = "Aqsam il-ħolqa tal-istedina";
 // deprecated
 "share_invite_link_explain" = "Kull min ikollu din il-ħolqa jista\' jiftaħ il-profil tiegħek u jibda taħdita miegħek. Taqsamhiex ma\' dawk li ma tafdahomx.";
+// Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
+"share_invite_link_hint" = "Taqsamhiex ma\' min ma tafux";
 "invite_friends" = "Stieden lil sħabek";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Ejja nitkellmu fuq Delta Chat:\n%1$@";
@@ -466,7 +470,17 @@
 "attachment_failed_to_load" = "Ma setax itella\' l-hemża";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Sakkar ir-reġistrazzjoni";
-// mailing lists
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Kull membru jista\' jżid jew ineħħi l-membri l-oħra.";
+"chat_card_channel_explain" = "Ibgħat stedina biex iżżid membri ġodda.";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "L-ebda taħdita komuni";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "It-tnejn li intom miktuba ma\' %1$@";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Żid deskrizzjoni";
+"invite_via_link_or_qr_code" = "Ibgħat stedina b\'Ħolqa jew Kodiċi QR";
+// deprecated
 "mailing_list" = "Lista tal-posta";
 // webxdc
 // "Start" button for an app
@@ -576,8 +590,9 @@
 "instant_onboarding_title" = "Il-profil tiegħek";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Aqbel u oħloq profil";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Uża server ieħor";
+// deprecated
 "instant_onboarding_other_server" = "Uri s-servers ta\' Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "L-ewwel oħloq profil biex tinkiteb ma\' \"%1$@\".";
@@ -691,6 +706,7 @@
 "pref_outgoing_worse" = "Kwalità agħar, iffranka l-internet";
 "pref_vibrate" = "Ivvibra";
 "pref_screen_security" = "Sigurtà tal-iskrin";
+"pref_screen_security_explain" = "Imblokka r-ritratti tal-iskrin u tħallix lill-assistenti bl-IA komuni jaqraw il-messaġġi tiegħek";
 "pref_screen_security_please_restart_hint" = "Jekk jogħġbok agħlaq u erġa\' iftaħ l-app biex iddaħħal l-għażla tas-sigurtà tal-iskrin fis-seħħ.";
 "pref_notifications" = "Notifikazzjonijiet";
 "pref_mention_notifications" = "Tismijiet";
@@ -728,6 +744,10 @@
 "pref_saved_log" = "Erfajna r-reġistru fil-fowlder \"Tniżżil\"";
 "pref_save_log_failed" = "Ma stajniex nerfgħu r-reġistru";
 "pref_log_header" = "Reġistru";
+"pref_other" = "Oħrajn";
+"pref_backup" = "Kopji maħżuna";
+"pref_backup_explain" = "Aħżen kopja tat-taħdidiet fuq ħażna barranija";
+"pref_backup_export_explain" = "Kopja maħżuna tgħinek tinstalla l-app mill-ġdid fuq dat-tagħmir jew fuq tagħmir ieħor.\n\nIl-kopja maħżuna se jkun fiha l-messaġġi, il-kuntatti u t-taħditiet kollha u l-għażliet tal-Autocrypt minn tarf għall-ieħor tiegħek. Qiegħed il-fajl tal-kopja maħżuna f\'post sigur jew ħassru mill-iktar fis.";
 // "left" in the meaning of "exited".
 "channel_left_by_you" = "Ħallejt l-istazzjon.";
 "you_joined_the_channel" = "Inktibt mal-istazzjon.";
@@ -742,11 +762,11 @@
 "ephemeral_timer_disabled_by_you" = "Tfejt l-arloġġ tal-messaġġi li jixparixxu.";
 // %1$s will be replaced by name of the contact
 "ephemeral_timer_disabled_by_other" = "L-utent \"%1$@\" tefa l-arloġġ tal-messaġġi li jisparixxu.";
+// deprecated
 "chat_unencrypted_explanation" = "Il-messaġġi f\'dit-taħdita juża l-emails klassiċi u mhux kodifikati minn tarf għall-ieħor.";
 "messages_are_e2ee" = "Il-messaġġi kodifikati minn tarf għall-ieħor.";
 "chat_protection_enabled_tap_to_learn_more" = "Il-messaġġi kodifikati minn tarf għall-ieħor. Agħfas biex issir taf iktar.";
 "chat_protection_enabled_explanation" = "Kull messaġġ f\'dit-taħdita kodifikat minn tarf għall-ieħor.\n\nIl-kodifikazzjoni minn tarf għall-ieħor tiżgura li l-messaġġi bejnek u bejn sħabek jinżammu privati. Is-servers, l-operaturi u l-messaġġiera ma jistgħux jaqrawhom.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ teħtieġ il-kodifikazzjoni minn tarf għall-ieħor li għadha ma tħejjietx għal dit-taħdita. Agħfas biex issir taf iktar.";
 "learn_more" = "Sir af iktar";
 "devicemsg_self_deleted" = "Ħassar it-taħdita \"Messaġġi merfugħa\".\n\nℹ️ Oħloq taħdita miegħek innifsek biex terġa\' tuża l-faċilità \"Messaġġi merfugħa\".";
 // %1%s will be replaced by date and time in some human-readable format

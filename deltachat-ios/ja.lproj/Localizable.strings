@@ -241,7 +241,7 @@
 "attachment_failed_to_load" = "添付ファイルの読み込みに失敗しました";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "ずっと録音";
-// mailing lists
+// deprecated
 "mailing_list" = "メーリングリスト";
 // punycode warning / labeled links
 "puny_code_warning_header" = "疑わしいリンクが検出された";

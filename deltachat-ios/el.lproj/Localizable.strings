@@ -267,7 +267,7 @@
 "attachment_failed_to_load" = "Αποτυχία φόρτωσης συνημμένου";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Κλείδωμα Εγγραφής";
-// mailing lists
+// deprecated
 "mailing_list" = "Λίστα Αλληλογραφίας";
 // webxdc
 // "Start" button for an app

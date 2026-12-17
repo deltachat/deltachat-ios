@@ -241,7 +241,9 @@
 "slow" = "Pomaly";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Nový kontakt";
+// deprecated
 "menu_new_classic_contact" = "Pridať kontakt ručne";
+// deprecated
 "new_classic_contact_explain" = "Ručne pridané kontakty je možné použiť na odosielanie správ na klasické e-mailové adresy, pričom nie je zaručené, že správy odosielané týmto kontaktom budú šifrované od zariadenia k zariadeniu.";
 "menu_new_chat" = "Nová konverzácia";
 "menu_new_group" = "Nová skupina";
@@ -258,9 +260,9 @@
 "channel_name" = "Názov kanálu";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nový e-mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Predmet";
 "menu_send" = "Poslať";
 "menu_toggle_keyboard" = "Prepnúť klávesnicu emodži";
@@ -466,7 +468,7 @@
 "attachment_failed_to_load" = "Prílohu sa nepodarilo načítať";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Zamknúť nahrávanie";
-// mailing lists
+// deprecated
 "mailing_list" = "Distribučný zoznam";
 // webxdc
 // "Start" button for an app
@@ -576,8 +578,9 @@
 "instant_onboarding_title" = "Váš účet";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Súhlasím, vytvoriť účet";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Použiť iný server";
+// deprecated
 "instant_onboarding_other_server" = "Zoznam serverov Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Vytvoriť účet, aby ste sa mohli pridať ku „%1$@“.";
@@ -893,11 +896,11 @@
 "ephemeral_timer_weeks_by_you" = "Nastavili ste časovač zmiznutia správ na %1$@ týždňov.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@ nastavil(a) Časovač zmiznutia správ na %1$@ týždňov.";
+// deprecated
 "chat_unencrypted_explanation" = "Správy v tejto konverzácii sú posielané bežným e-mailom a nie sú šifrované od zariadenia k zariadeniu.";
 "messages_are_e2ee" = "Správy sú šifrované od zariadenia k zariadeniu.";
 "chat_protection_enabled_tap_to_learn_more" = "Správy sú šifrované. Klepnite pre viac informácií.";
 "chat_protection_enabled_explanation" = "Všetky správy v tejto konverzácii sú šifrované od zariadenia k zariadeniu.\n\nToto šifrovanie zaručuje súkromie správ medzi vami a vašimi konverzačnými partnermi. Takto šifrovanú komunikáciu nemôžu čítať ani poskytovatelia serverov.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ Funkcia „%1$@“ vyžaduje šifrovanie od zariadenia k zariadeniu, ktoré v tejto konverzácii ešte nie je nastavené. Klepnutím zistíte viac.";
 "invalid_unencrypted_explanation" = "Ak chcete nastaviť šifrovanie od zariadenia k zariadeniu, môžete kontakty pridať naskenovaním ich QR kódu, ktorý získate pri osobnom stretnutí alebo iným bezpečným spôsobom.";
 "learn_more" = "Zistiť viac";
 "devicemsg_self_deleted" = "Odstránili ste konverzáciu „Uložené správy“.\n\nℹ️ Aby ste mohli ďalej používať funkciu „Uložené správy“ vytvorte si novú konverzáciu so samým sebou.";

@@ -265,7 +265,7 @@
 // Should match "Saved" from "Saved messages"
 "saved" = "저장됨";
 "attachment_failed_to_load" = "첨부 파일을 불러오지 못했습니다.";
-// mailing lists
+// deprecated
 "mailing_list" = "메일 목록";
 // webxdc
 // "Start" button for an app

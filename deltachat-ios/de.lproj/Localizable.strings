@@ -59,7 +59,7 @@
 "save" = "Speichern";
 "chat" = "Chat";
 "media" = "Medien";
-"apps_and_media" = "Apps & Medien";
+"apps_and_media" = "Medien & Apps";
 "profile" = "Profil";
 "main_menu" = "Hauptmenü";
 "start_chat" = "Chat starten";
@@ -241,7 +241,9 @@
 "slow" = "Langsam";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Neuer Kontakt";
+// deprecated
 "menu_new_classic_contact" = "Kontakt manuell hinzufügen";
+// deprecated
 "new_classic_contact_explain" = "Manuell hinzugefügte Kontakte können verwendet werden, um klassische E-Mail-Adressen anzuschreiben; diese sind nicht garantiert Ende-zu-Ende-verschlüsselt.";
 "menu_new_chat" = "Neuer Chat";
 "menu_new_group" = "Neue Gruppe";
@@ -258,9 +260,9 @@
 "channel_name" = "Name des Kanals";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-Mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Neue E-Mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Betreff";
 "menu_send" = "Senden";
 "menu_toggle_keyboard" = "Emojis einblenden";
@@ -300,7 +302,7 @@
 "menu_export_attachment" = "Datei exportieren";
 "menu_export_attachments" = "Dateien exportieren";
 "menu_all_media" = "Alle Medien";
-"all_apps_and_media" = "Alle Apps & Medien";
+"all_apps_and_media" = "Alle Medien & Apps";
 // Command to jump to the original message corresponding to a gallery image or document
 "show_in_chat" = "Im Chat zeigen";
 "show_app_in_chat" = "App im Chat zeigen";
@@ -468,7 +470,19 @@
 "attachment_failed_to_load" = "Kann Anhang nicht laden";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "Aufnahme arretieren";
-// mailing lists
+// For the "cards" shown atop of chats
+"chat_card_group_explain" = "Alle Mitglieder können andere hinzufügen und entfernen.";
+"chat_card_channel_explain" = "Füge Mitglieder hinzu, indem du eine Einladung schickst.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
+// For one-to-one chats, showing information about groups in common
+"chat_card_no_shared_chats" = "Keine gemeinsamen Chats";
+// The placeholder will be replaced by a group name
+"chat_card_shared_chats" = "Ihr seid beide Mitglieder in %1$@";
+// The first placeholder will be replaced by a group name, the second one by the number of other chats in common
+"chat_card_set_description" = "Beschreibung hinzufügen";
+"invite_via_link_or_qr_code" = "Mit Link oder QR-Code einladen";
+// deprecated
 "mailing_list" = "Mailingliste";
 // webxdc
 // "Start" button for an app
@@ -578,8 +592,9 @@
 "instant_onboarding_title" = "Dein Profil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Einverstanden & Profil erstellen";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Anderen Server verwenden";
+// deprecated
 "instant_onboarding_other_server" = "Chatmail-Server anzeigen";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Erstelle ein Profil, um \"%1$@\" beizutreten.";
@@ -896,13 +911,14 @@
 "ephemeral_timer_weeks_by_you" = "Du hast die Ablaufzeit verschwindender Nachrichten auf %1$@ Wochen gesetzt.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "Ablaufzeit verschwindender Nachrichten auf %1$@ Wochen gesetzt von %2$@.";
+// deprecated
 "chat_unencrypted_explanation" = "Dieser Chat verwendet klassische E-Mails und ist nicht Ende-zu-Ende-verschlüsselt.";
 "messages_are_e2ee" = "Nachrichten sind Ende-zu-Ende-verschlüsselt.";
 "chat_protection_enabled_tap_to_learn_more" = "Nachrichten sind Ende-zu-Ende-verschlüsselt. Tippen, um mehr zu erfahren.";
 "chat_protection_enabled_explanation" = "Alle Nachrichten in diesem Chat sind Ende-zu-Ende verschlüsselt.\n\nDurch die Ende-zu-Ende-Verschlüsselung bleiben die Nachrichten zwischen dir und deinen Chat-Partnern privat. Nicht einmal Server, Provider oder Relays können sie lesen.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ verlangt eine Ende-zu-Ende-Verschlüsselung, die für diesen Chat noch nicht hergestellt wurde. Tippen, um mehr zu erfahren.";
 "invalid_unencrypted_explanation" = "Um eine Ende-zu-Ende-Verschlüsselung herzustellen, kannst du Kontakte persönlich treffen und ihren QR-Code scannen.";
 "learn_more" = "Mehr erfahren";
+"devicemsg_no_more_unencrypted" = "Um die Sicherheit weiter zu verbessern, unterstützt Delta Chat das Senden und Empfangen unverschlüsselter Nachrichten nicht mehr.\n\nFalls du in der Vergangenheit unverschlüsselte Chats genutzt hast, gehen diese nicht verloren und bleiben lesbar. Um auch in Zukunft unverschlüsselte E-Mails senden und empfangen zu können, verwende bitte eine herkömmliche E-Mail-App.";
 "devicemsg_self_deleted" = "Du hast den Chat \"Gespeicherte Nachrichten\" gelöscht.\n\nℹ️ Um die Funktion \"Gespeicherte Nachrichten\" erneut zu verwenden, erstelle einfach einen Chat mit dir selbst.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Dein Gerät scheint ein falsches Datum oder eine falsche Uhrzeit (%1$@) zu verwenden.\n\nStelle deine Uhr ⏰🔧 richtig ein, um sicherzustellen, dass deine Nachrichten korrekt empfangen werden.";

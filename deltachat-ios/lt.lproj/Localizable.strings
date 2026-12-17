@@ -193,7 +193,9 @@
 "slow" = "Lėtas";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Naujas adresatas";
+// deprecated
 "menu_new_classic_contact" = "Pridėti adresatą rankiniu būdu";
+// deprecated
 "new_classic_contact_explain" = "Rankiniu būdu pridėtiems adresatams galima rašyti klasikinius el. laiškus, kurie, negarantuojama, jog bus šifruoti ištisiniu būdu.";
 "menu_new_chat" = "Naujas pokalbis";
 "menu_new_group" = "Nauja grupė";
@@ -210,9 +212,9 @@
 "channel_name" = "Kanalo pavadinimas";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "El. paštas";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Naujas el. laiškas";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Tema";
 "menu_send" = "Siųsti";
 "menu_toggle_keyboard" = "Perjungti šypsniukų klaviatūrą";
@@ -384,7 +386,7 @@
 // Should match "Saved" from "Saved messages"
 "saved" = "Įrašyta";
 "attachment_failed_to_load" = "Nepavyko įkelti priedo";
-// mailing lists
+// deprecated
 "mailing_list" = "Pašto prenumeratos sąrašas";
 // webxdc
 // "Start" button for an app
@@ -484,8 +486,9 @@
 "instant_onboarding_title" = "Jūsų profilis";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Sutinku ir sukurti profilį";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Naudoti kitą serverį";
+// deprecated
 "instant_onboarding_other_server" = "Išvardyti retransliavimo serverius";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Sukurti profilį, kad būtų prisijungta prie „%1$@“.";
@@ -752,11 +755,11 @@
 "ephemeral_timer_weeks_by_you" = "Jūs nustatėte išnykstančių žinučių laikmatį į %1$@ sav.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "%2$@ nustatė išnykstančių žinučių laikmatį į %1$@ sav. ";
+// deprecated
 "chat_unencrypted_explanation" = "Žinutės šiame pokalbyje naudoja klasikinius el. laiškus ir nėra šifruotos ištisinio perdavimo būdu.";
 "messages_are_e2ee" = "Žinutės yra šifruotos ištisinio perdavimo būdu.";
 "chat_protection_enabled_tap_to_learn_more" = "Žinutės yra šifruotos ištisinio perdavimo būdu. Bakstelėkite norėdami sužinoti daugiau.";
 "chat_protection_enabled_explanation" = "Visos žinutės šiame pokalbyje yra šifruotos ištisinio perdavimo būdu.\n\nIštisinis šifravimas išlaiko žinutes tarp jūsų ir jūsų pokalbio partnerių privačias. Netgi serveriai, teikėjai ar retransliavimai negali jų perskaityti.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ reikalauja ištisinio šifravimo, kuris kol kas nėra nustatytas šiam pokalbiui. Bakstelėkite norėdami sužinoti daugiau.";
 "learn_more" = "Sužinoti daugiau";
 "devicemsg_self_deleted" = "Jūs ištrynėte „Įrašytų žinučių“ pokalbį.\n\nℹ️ Norėdami vėl naudotis „Įrašytų žinučių“ ypatybe, sukurkite naują pokalbį su savimi.";
 // %1%s will be replaced by date and time in some human-readable format

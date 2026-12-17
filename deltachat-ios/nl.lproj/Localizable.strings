@@ -241,7 +241,9 @@
 "slow" = "Langzaam";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Nieuw contactpersoon";
+// deprecated
 "menu_new_classic_contact" = "Contactpersoon handmatig toevoegen";
+// deprecated
 "new_classic_contact_explain" = "Handmatig toegevoegde contactpersonen zijn bedoeld voor traditionele e-mailcommunicatie - eind-tot-endversleuteling is daarom niet gegarandeerd.";
 "menu_new_chat" = "Nieuw gesprek";
 "menu_new_group" = "Nieuwe groep";
@@ -258,9 +260,9 @@
 "channel_name" = "Kanaalnaam";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nieuwe e-mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Onderwerp";
 "menu_send" = "Versturen";
 "menu_toggle_keyboard" = "Emojitoetsenbord tonen/verbergen";
@@ -471,6 +473,8 @@
 // For the "cards" shown atop of chats
 "chat_card_group_explain" = "Alle deelnemers kunnen anderen toevoegen en verwijderen.";
 "chat_card_channel_explain" = "Voeg deelnemers toe door ze een uitnodiging te sturen.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
 // For one-to-one chats, showing information about groups in common
 "chat_card_no_shared_chats" = "Er zijn geen gemeenschappelijke gesprekken";
 // The placeholder will be replaced by a group name
@@ -478,7 +482,7 @@
 // The first placeholder will be replaced by a group name, the second one by the number of other chats in common
 "chat_card_set_description" = "Beschrijving toevoegen";
 "invite_via_link_or_qr_code" = "Uitnodigen met link of QR-code";
-// mailing lists
+// deprecated
 "mailing_list" = "Mailinglijst";
 // webxdc
 // "Start" button for an app
@@ -588,8 +592,9 @@
 "instant_onboarding_title" = "Mijn profiel";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Akkoord gaan en profiel aanmaken";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Andere server kiezen";
+// deprecated
 "instant_onboarding_other_server" = "Lijst met chatmailservers tonen";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Maak een profiel aan om deel te nemen aan ‘%1$@’.";
@@ -906,13 +911,14 @@
 "ephemeral_timer_weeks_by_you" = "Je hebt de tijdklok van verdwijnende berichten ingesteld op %1$@ weken.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "De tijdklok van verdwijnende berichten is door %2$@ ingesteld op %1$@ weken.";
+// deprecated
 "chat_unencrypted_explanation" = "Berichten in dit gesprek maken gebruik van traditionele e-mailcommunicatie - eind-tot-endversleuteling is daarom niet gegarandeerd.";
 "messages_are_e2ee" = "Berichten zijn van eind-tot-eindversleuteling voorzien.";
 "chat_protection_enabled_tap_to_learn_more" = "Berichten zijn gegarandeerd van eind-tot-eindversleuteling voorzien. Druk hier voor meer informatie.";
 "chat_protection_enabled_explanation" = "Alle berichten in dit gesprek zijn gegarandeerd van eind-tot-eindversleuteling voorzien.\n\nMet behulp van deze versleuteling blijven berichten tussen jou en je gesprekspartners geheim - zelfs je e-mailprovider kan ze niet uitlezen.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ Voor %1$@ is eind-tot-eindversleuteling vereist, maar dit is nog niet ingesteld in het huidige gesprek. Druk voor meer informatie.";
 "invalid_unencrypted_explanation" = "Spreek met elkaar af en scan elkaars QR-code om eind-tot-eindversleuteling op te zetten.";
 "learn_more" = "Meer informatie";
+"devicemsg_no_more_unencrypted" = "De beveiliging is verder opgeschroefd: vanaf nu ondersteunt Delta Chat geen onversleutelde berichten meer.\n\nAls je in het verleden onversleutelde gesprekken hebt gevoerd, blijven die bewaard, maar alleen om terug te lezen. Maak gebruik van een zelfstandige e-mailapp om onversleutelde berichten te blijven ontvangen en versturen.";
 "devicemsg_self_deleted" = "Je hebt het gesprek ‘Bewaarde berichten’ verwijderd.\n\nℹ️ Als je weer gebruik wilt maken van deze functie, begin dan een nieuw gesprek met jezelf.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ De datum en tijd van je apparaat lijken niet te kloppen (%1$@).\n\nVerzet je klok ⏰🔧 om er zeker van te zijn dat je berichten kunt ontvangen.";

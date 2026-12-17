@@ -241,7 +241,9 @@
 "slow" = "Wolne";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "Nowy kontakt";
+// deprecated
 "menu_new_classic_contact" = "Dodaj kontakt ręcznie";
+// deprecated
 "new_classic_contact_explain" = "Ręcznie dodane kontakty mogą być używane do wysyłania tekstu w klasycznych e-mailach i nie ma gwarancji, że będą one szyfrowane metodą end-to-end.";
 "menu_new_chat" = "Nowy czat";
 "menu_new_group" = "Nowa grupa";
@@ -258,9 +260,9 @@
 "channel_name" = "Nazwa kanału";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
 "email" = "E-mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Nowy e-mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Temat";
 "menu_send" = "Wyślij";
 "menu_toggle_keyboard" = "Przełącz klawiaturę emoji";
@@ -471,6 +473,8 @@
 // For the "cards" shown atop of chats
 "chat_card_group_explain" = "Wszyscy członkowie mogą dodawać i usuwać inne osoby.";
 "chat_card_channel_explain" = "Dodaj członków, wysyłając im zaproszenie.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
 // For one-to-one chats, showing information about groups in common
 "chat_card_no_shared_chats" = "Brak wspólnych czatów";
 // The placeholder will be replaced by a group name
@@ -478,7 +482,7 @@
 // The first placeholder will be replaced by a group name, the second one by the number of other chats in common
 "chat_card_set_description" = "Dodaj opis";
 "invite_via_link_or_qr_code" = "Zaproś poprzez link lub kod QR";
-// mailing lists
+// deprecated
 "mailing_list" = "Lista mailingowa";
 // webxdc
 // "Start" button for an app
@@ -588,8 +592,9 @@
 "instant_onboarding_title" = "Twój profil";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "Zgadzam się i Utwórz profil";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "Użyj innego serwera";
+// deprecated
 "instant_onboarding_other_server" = "Lista serwerów Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "Tworzy profil, aby dołączyć do „%1$@”.";
@@ -906,13 +911,14 @@
 "ephemeral_timer_weeks_by_you" = "Ustawiono zegar znikających wiadomości na %1$@ tyg.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = " Użytkownik %2$@ ustawił zegar znikających wiadomości na %1$@ tyg.";
+// deprecated
 "chat_unencrypted_explanation" = "Wiadomości w tym czacie są przesyłane za pomocą klasycznych e-maili i nie są szyfrowane metodą end-to-end.";
 "messages_are_e2ee" = "Wiadomości są szyfrowane metodą end-to-end.";
 "chat_protection_enabled_tap_to_learn_more" = "Wiadomości będą szyfrowane metodą end-to-end. Dotknij, aby przeczytać więcej.";
 "chat_protection_enabled_explanation" = "Wszystkie wiadomości w tym czacie są szyfrowane metodą end-to-end.\n\nSzyfrowanie end-to-end zapewnia prywatność wiadomości między tobą a twoimi partnerami czatów. Nawet serwery, dostawcy i pośrednicy nie są w stanie ich odczytać.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ wymaga szyfrowania end-to-end, które nie zostało jeszcze skonfigurowane dla tego czatu. Dotknij, aby dowiedzieć się więcej.";
 "invalid_unencrypted_explanation" = "Aby ustanowić szyfrowanie end-to-end, możesz spotkać się z kontaktami osobiście i zeskanować ich kod QR, żeby ich zweryfikować.";
 "learn_more" = "Czytaj więcej";
+"devicemsg_no_more_unencrypted" = "Aby jeszcze bardziej zwiększyć bezpieczeństwo, Delta Chat nie obsługuje już wysyłania ani odbierania niezaszyfrowanych wiadomości.\n\nJeśli w przeszłości korzystałeś z niezaszyfrowanych czatów, nie zostały one utracone i nadal można je odczytać. Jeśli chcesz w przyszłości nadal wysyłać i odbierać niezaszyfrowane wiadomości e-mail, użyj do tego standardowej aplikacji pocztowej.";
 "devicemsg_self_deleted" = "Usunięto czat „Zapisane wiadomości”.\n\nℹ️ Aby ponownie użyć funkcji „Zapisane wiadomości”, utwórz nowy czat ze sobą.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Data lub godzina urządzenia wydaje się być niedokładna (%1$@).\n\nDostosuj zegar ⏰🔧, aby upewnić się, że wiadomości są prawidłowo odbierane.";

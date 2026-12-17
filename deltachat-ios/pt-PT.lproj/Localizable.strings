@@ -165,9 +165,9 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Nome do Canal";
 "email" = "E-mail";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "Novo E-mail";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "Assunto";
 "menu_send" = "Enviar";
 "menu_toggle_keyboard" = "Alternar teclado emoji";

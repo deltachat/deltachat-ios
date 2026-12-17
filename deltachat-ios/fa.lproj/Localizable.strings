@@ -191,7 +191,9 @@
 "slow" = "آهسته";
 // menu labels (or icon, buttons...)
 "menu_new_contact" = "مخاطب جدید";
+// deprecated
 "menu_new_classic_contact" = "اضافه کردن مخاطب به صورت دستی";
+// deprecated
 "new_classic_contact_explain" = "مخاطبینی که دستی اضافه شده‌اند می توانند برای ارسال پیام به حساب رایانامه معمولی استفاده شوند و رمزگذاری سراسری برای آن‌ها تضمین نمی‌شود.";
 "menu_new_chat" = "گپ جدید";
 "menu_new_group" = "گروه جدید";
@@ -207,9 +209,9 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "نام کانال";
 "email" = "رایانامه";
-// "New" as in "Create New Email"; shown together with "New Group" and "New Channel"
+// deprecated
 "new_email" = "رایانامه جدید";
-// the "Subject" of an email, use the term common in classic email apps
+// deprecated
 "subject" = "موضوع";
 "menu_send" = "ارسال";
 "menu_toggle_keyboard" = "تعییر صفحه کلید شکلک‌ها";
@@ -380,7 +382,7 @@
 "attachment_failed_to_load" = "ناموفق در بارگیری ضمیمه";
 // For recording Voice messages: Description for the "Lock" button allowing to lift the thumb from the record button while recording continues
 "lock_recording" = "قفل کردن ضبط کردن";
-// mailing lists
+// deprecated
 "mailing_list" = "فهرست پستی";
 // webxdc
 // "Start" button for an app
@@ -487,8 +489,9 @@
 "instant_onboarding_title" = "نمایه شما";
 // Confirmation button on the instant onboarding screen
 "instant_onboarding_create" = "قبول کردن و ایجاد نمایه";
-// Secondary, link-like button to open a page with other possible instances
+// deprecated
 "instant_onboarding_show_more_instances" = "استفاده از یک کارساز دیگر";
+// deprecated
 "instant_onboarding_other_server" = "فهرست کارسازهای Chatmail";
 // Hint about what happens when "Create Profile" button in pressed; the placeholder will be replaced by the group or channel name
 "instant_onboarding_group_info" = "ایجاد نمایه برای وارد شدن به گپ «%1$@».";
@@ -768,10 +771,10 @@
 "ephemeral_timer_weeks_by_you" = "زمان‌سنج ناپدید شدن پیام‌ها را روی %1$@ هفته تنظیم کردید.";
 // %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
 "ephemeral_timer_weeks_by_other" = "زمان‌سنج ناپدید شدن پیام‌ها توسط %2$@ روی %1$@ هفته تنظیم شد.";
+// deprecated
 "chat_unencrypted_explanation" = "پیام‌ها در این گپ از رایانامه معمولی استفاده می‌کنند و به صورت سراسری رمزنگاری نشده‌اند.";
 "chat_protection_enabled_tap_to_learn_more" = "رمزنگاری سراسری پیام‌ها از این به بعد تضمین می شود. برای اطلاعات بیشتر ضربه بزنید.";
 "chat_protection_enabled_explanation" = "رمزنگاری سراسری پیام‌های این گفتگو تضمین می‌شود. رمزنگاری سراسری باعث می‌شود پیام‌هایتان بین شما و مخاطبین شما محرمانه بماند. حتی ارائه‌دهنده‌ها و رله‌ها هم نمی‌توانند آن‌ها را بخوانند.";
-"invalid_unencrypted_tap_to_learn_more" = "⚠️ %1$@ به رمزنگاری سراسری نیاز دارد که هنوز برای این گپ پیکره‌بندی نشده است. برای یادگیری بیش‌تر این‌جا بزنید.";
 "invalid_unencrypted_explanation" = "برای برقراری رمزنگاری سراسری، می‌توانید به صورت حضوری با مخاطب‌های خود دیدار کنید و کد کیوآر آن‌ها را برای معرفی اسکن کنید.";
 "learn_more" = "بیشتر بدانید";
 "devicemsg_self_deleted" = "شما گپ «پیام‌های ذخیره شده» را پاک کردید.\n\nℹ️ برای استفادهٔ دوباره از «پیام‌های ذخیره شده» کافی است یک گپ جدید با خودتان درست کنید. ";
