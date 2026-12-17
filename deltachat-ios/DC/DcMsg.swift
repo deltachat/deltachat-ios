@@ -359,8 +359,4 @@ public class DcMsg {
         }
         return DcLot(dcLotPointer)
     }
-
-    public func showEnvelope() -> Bool {
-        return dc_msg_get_showpadlock(messagePointer) == 0 && downloadState == DC_DOWNLOAD_DONE
-    }
 }

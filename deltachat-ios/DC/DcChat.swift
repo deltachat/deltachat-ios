@@ -59,14 +59,10 @@ public class DcChat {
     public func mustLeaveBeforeDelete(_ dcContext: DcContext) -> Bool {
       if isInBroadcast {
           return getContactIds(dcContext).contains(Int(DC_CONTACT_ID_SELF))
-      } else if isMultiUser && isEncrypted && canSend && !isOutBroadcast {
+      } else if isMultiUser && canSend && !isOutBroadcast {
         return true
       }
       return false
-    }
-
-    public var isMailinglist: Bool {
-        return type == DC_CHAT_TYPE_MAILINGLIST
     }
 
     public var isOutBroadcast: Bool {
@@ -87,10 +83,6 @@ public class DcChat {
 
     public var isContactRequest: Bool {
         return Int(dc_chat_is_contact_request(chatPointer)) != 0
-    }
-
-    public var isEncrypted: Bool {
-        return Int(dc_chat_is_encrypted(chatPointer)) != 0
     }
 
     public var canSend: Bool {

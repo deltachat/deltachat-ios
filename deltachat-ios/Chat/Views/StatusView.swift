@@ -6,7 +6,6 @@ public class StatusView: UIView {
     private let contentStackView: UIStackView
     let dateLabel: UILabel
     private let editedLabel: UILabel
-    private let envelopeView: UIImageView
     private let locationView: UIImageView
     private let pinView: UIImageView
     private let viewsIconView: UIImageView
@@ -27,8 +26,6 @@ public class StatusView: UIView {
         editedLabel.translatesAutoresizingMaskIntoConstraints = false
         editedLabel.font = UIFont.preferredFont(for: .caption1, weight: .regular)
 
-        envelopeView = UIImageView()
-        envelopeView.translatesAutoresizingMaskIntoConstraints = false
         locationView = UIImageView()
         locationView.translatesAutoresizingMaskIntoConstraints = false
         pinView = UIImageView(image: UIImage(systemName: "pin.fill")?.withRenderingMode(.alwaysTemplate))
@@ -43,7 +40,7 @@ public class StatusView: UIView {
         savedView = UIImageView()
         savedView.translatesAutoresizingMaskIntoConstraints = false
 
-        contentStackView = UIStackView(arrangedSubviews: [savedView, envelopeView, editedLabel, pinView, dateLabel, locationView, viewsIconView, viewsCountLabel, stateView])
+        contentStackView = UIStackView(arrangedSubviews: [savedView, editedLabel, pinView, dateLabel, locationView, viewsIconView, viewsCountLabel, stateView])
         contentStackView.alignment = .center
         contentStackView.spacing = defaultSpacing
         contentStackView.setCustomSpacing(2, after: viewsIconView)
@@ -68,9 +65,6 @@ public class StatusView: UIView {
             trailingAnchor.constraint(equalTo: contentStackView.trailingAnchor, constant: 5),
             bottomAnchor.constraint(equalTo: contentStackView.bottomAnchor),
 
-            envelopeView.widthAnchor.constraint(equalToConstant: 14),
-            envelopeView.heightAnchor.constraint(equalToConstant: 10),
-
             locationView.widthAnchor.constraint(equalToConstant: 10),
             locationView.heightAnchor.constraint(equalToConstant: 14),
 
@@ -94,7 +88,6 @@ public class StatusView: UIView {
     public func prepareForReuse() {
         dateLabel.text = nil
         editedLabel.isHidden = true
-        envelopeView.isHidden = true
         locationView.isHidden = true
         pinView.isHidden = true
         viewsIconView.isHidden = true
@@ -109,13 +102,6 @@ public class StatusView: UIView {
         dateLabel.textColor = tintColor
         editedLabel.isHidden = !message.isEdited
         editedLabel.textColor = tintColor
-
-        if message.showEnvelope() {
-            envelopeView.image = UIImage(systemName: "envelope")?.maskWithColor(color: tintColor)
-            envelopeView.isHidden = false
-        } else {
-            envelopeView.isHidden = true
-        }
 
         if message.hasLocation {
             locationView.image = UIImage(named: "ic_location")?.maskWithColor(color: tintColor)
@@ -197,8 +183,7 @@ public class StatusView: UIView {
         } else {
             viewsCountString = ""
         }
-        let envelopeString = message.showEnvelope() ? (", " + String.localized("email")) : ""
-        return "\(message.formattedSentDate())\(stateString)\(viewsCountString)\(envelopeString)"
+        return "\(message.formattedSentDate())\(stateString)\(viewsCountString)"
     }
 
     private func updateViewsSectionSpacing(hasLocation: Bool, showViewCount: Bool) {

@@ -9,7 +9,6 @@ protocol GroupMemberSelectionDelegate: AnyObject {
 class GroupMembersViewController: UITableViewController {
     weak var groupMemberSelectionDelegate: GroupMemberSelectionDelegate?
     var enableCheckmarks = true
-    var numberOfSections = 1
     let dcContext: DcContext
 
     // MARK: - datasource
@@ -99,10 +98,6 @@ class GroupMembersViewController: UITableViewController {
     }
 
     // MARK: - UITableView datasource + delegate
-    override func numberOfSections(in _: UITableView) -> Int {
-        return numberOfSections
-    }
-
     override func tableView(_: UITableView, numberOfRowsInSection _: Int) -> Int {
         return numberOfRowsForContactList
     }

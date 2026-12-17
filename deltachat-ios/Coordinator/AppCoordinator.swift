@@ -266,17 +266,6 @@ class AppCoordinator: NSObject {
                 dcContext: dcContext
             )
 
-        case DC_QR_ADDR, DC_QR_FPR_OK:
-            let name = dcContext.getContact(id: qrParsed.id).displayName
-            let msg = String.localizedStringWithFormat(String.localized(state==DC_QR_ADDR ? "ask_start_chat_with" : "qrshow_x_verified"), name)
-            let alert = UIAlertController(title: msg, message: nil, preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: String.localized("cancel"), style: .cancel))
-            alert.addAction(UIAlertAction(title: String.localized("start_chat"), style: .default, handler: { [weak self] _ in
-                let chatId = dcContext.createChatByContactId(contactId: qrParsed.id)
-                self?.showChat(chatId: chatId)
-            }))
-            viewController.present(alert, animated: true, completion: nil)
-
         case DC_QR_TEXT:
             let msg = String.localizedStringWithFormat(String.localized("qrscan_contains_text"), qrParsed.text1 ?? "")
             let alert = UIAlertController(title: msg, message: nil, preferredStyle: .alert)

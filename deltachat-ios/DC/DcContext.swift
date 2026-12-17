@@ -293,17 +293,6 @@ public class DcContext {
         return 0
     }
 
-    public func createGroupChatUnencrypted(name: String) -> Int {
-        do {
-            if let data = try DcAccounts.shared.blockingCall(method: "create_group_chat_unencrypted", params: [id as AnyObject, name as AnyObject]) {
-                return try JSONDecoder().decode(JsonrpcIntResult.self, from: data).result
-            }
-        } catch {
-            logger.error(error.localizedDescription)
-        }
-        return 0
-    }
-
     public func addContactToChat(chatId: Int, contactId: Int) -> Bool {
         return dc_add_contact_to_chat(contextPointer, UInt32(chatId), UInt32(contactId)) == 1
     }
@@ -754,11 +743,6 @@ public class DcContext {
     public var mdnsEnabled: Bool {
         get { return getConfigBool("mdns_enabled") }
         set { setConfigBool("mdns_enabled", newValue) }
-    }
-
-    public var forceEncryption: Bool {
-        get { return getConfigBool("force_encryption") }
-        set { setConfigBool("force_encryption", newValue) }
     }
 
     public var isTeamProfile: Bool {
