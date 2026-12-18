@@ -131,10 +131,8 @@ private struct QRView: View {
     @ObservedObject var model: QRViewModel
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var temporarilyHideScanner: Bool = false
-
+    private var showReader: Bool { model.showReader && !temporarilyHideScanner }
     private let qrCodeReaderOverlap: CGFloat = if #available(iOS 16.0, *) { 30 } else { 0 }
-
-    var showReader: Bool { model.showReader && !temporarilyHideScanner }
 
     @ViewBuilder private func stack<T: View>(@ViewBuilder content: () -> T) -> some View {
         if verticalSizeClass == .compact {
