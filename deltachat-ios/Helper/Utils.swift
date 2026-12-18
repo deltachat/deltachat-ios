@@ -135,9 +135,17 @@ struct Utils {
         parentViewController.present(activityVC, animated: true, completion: nil)
     }
 
-    public static func share(text: String, parentViewController: UIViewController, sourceView: UIView) {
+    enum PopoverSource {
+        case view(UIView)
+        case barButtonItem(UIBarButtonItem)
+    }
+
+    public static func share(text: String, parentViewController: UIViewController, source: PopoverSource) {
         let activityVC = UIActivityViewController(activityItems: [text], applicationActivities: nil)
-        activityVC.popoverPresentationController?.sourceView = sourceView // iPad crashes without a source
+        switch source { // iPad crashes without a source
+        case .view(let view): activityVC.popoverPresentationController?.sourceView = view
+        case .barButtonItem(let item): activityVC.popoverPresentationController?.barButtonItem = item
+        }
         parentViewController.present(activityVC, animated: true, completion: nil)
     }
 

@@ -25,7 +25,6 @@ internal final class SettingsViewController: UITableViewController {
         case advanced
         case help
         case connectivity
-        case inviteFriends
     }
 
     private var dcContext: DcContext
@@ -79,15 +78,6 @@ internal final class SettingsViewController: UITableViewController {
         return cell
     }()
 
-    private lazy var inviteFriendsCell: UITableViewCell = {
-        let cell = UITableViewCell(style: .value1, reuseIdentifier: nil)
-        cell.tag = CellTags.inviteFriends.rawValue
-        cell.textLabel?.text = String.localized("invite_friends")
-        cell.imageView?.image = UIImage(systemName: "heart")
-        cell.accessoryType = .disclosureIndicator
-        return cell
-    }()
-
     private lazy var helpCell: UITableViewCell = {
         let cell = UITableViewCell(style: .value1, reuseIdentifier: nil)
         cell.tag = CellTags.help.rawValue
@@ -129,7 +119,7 @@ internal final class SettingsViewController: UITableViewController {
         )
         let helpSection = SectionConfigs(
             footerTitle: appNameAndVersion,
-            cells: [inviteFriendsCell, helpCell]
+            cells: [helpCell]
         )
 
         return [profileSection, preferencesSection, helpSection]
@@ -199,7 +189,6 @@ internal final class SettingsViewController: UITableViewController {
         case .help: openHelp()
         case .connectivity: showConnectivity()
         case .selectBackground: selectBackground()
-        case .inviteFriends: inviteFriends()
         }
     }
 
@@ -291,12 +280,5 @@ internal final class SettingsViewController: UITableViewController {
 
     private func selectBackground() {
         navigationController?.pushViewController(WallpaperViewController(dcContext: dcContext), animated: true)
-    }
-
-    private func inviteFriends() {
-        guard let inviteLink = Utils.getInviteLink(context: dcContext, chatId: 0) else { return }
-
-        let invitationText = String.localized("invite_friends_text", inviteLink)
-        Utils.share(text: invitationText, parentViewController: self, sourceView: inviteFriendsCell)
     }
 }
