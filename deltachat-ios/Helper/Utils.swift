@@ -135,7 +135,12 @@ struct Utils {
         parentViewController.present(activityVC, animated: true, completion: nil)
     }
 
-    public static func share(text: String, parentViewController: UIViewController, sourceView: UIView? = nil, sourceItem: UIBarButtonItem? = nil) {
+    enum PopoverSource {
+        case view(UIView)
+        case barButtonItem(UIBarButtonItem)
+    }
+    
+    public static func share(text: String, parentViewController: UIViewController, source: PopoverSource) {
         let activityVC = UIActivityViewController(activityItems: [text], applicationActivities: nil)
         if let sourceItem {
             activityVC.popoverPresentationController?.barButtonItem = sourceItem
