@@ -19,6 +19,7 @@
 - Message info for mini apps now show last updated date
 - Scroll down after sending a message on current device
 - More prominent "Send" button
+- Fixed the "..." button in the message context menu not respecting dark mode
 
 
 ## v2.69.0
