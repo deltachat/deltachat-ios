@@ -2332,7 +2332,7 @@ extension ChatViewController {
         let index = msgIds.firstIndex(of: message.id) ?? 0
 
         stopMessageAudioBeforeSoundPreview(for: Int32(message.type))
-        navigationController?.pushViewController(PreviewController(dcContext: dcContext, type: .multi(msgIds, index)), animated: true)
+        showPreview(PreviewController(dcContext: dcContext, type: .multi(msgIds, index)))
     }
 
     func didTapVcard(msg: DcMsg) {
@@ -2753,7 +2753,7 @@ extension ChatViewController {
                     previewController.delegate = self
                 }
                 stopMessageAudioBeforeSoundPreview(for: draft.viewType)
-                navigationController?.pushViewController(previewController, animated: true)
+                showPreview(previewController)
             }
         }
     }

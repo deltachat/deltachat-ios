@@ -222,7 +222,7 @@ extension FilesViewController {
             return
         }
         let previewController = PreviewController(dcContext: dcContext, type: .multi(fileMessageIds, index))
-        navigationController?.pushViewController(previewController, animated: true)
+        showPreview(previewController)
     }
 
     func redirectToMessage(of indexPath: IndexPath) {

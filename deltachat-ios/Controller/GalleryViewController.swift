@@ -201,7 +201,7 @@ extension GalleryViewController: UICollectionViewDataSource, UICollectionViewDel
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let previewController = PreviewController(dcContext: dcContext, type: .multi(mediaMessageIds, indexPath.row))
         previewController.delegate = self
-        navigationController?.pushViewController(previewController, animated: true)
+        showPreview(previewController)
 
         collectionView.deselectItem(at: indexPath, animated: true)
     }

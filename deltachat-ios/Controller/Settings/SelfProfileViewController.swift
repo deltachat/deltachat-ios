@@ -134,7 +134,7 @@ class SelfProfileViewController: UITableViewController, MediaPickerDelegate {
 
         let previewController = PreviewController(dcContext: dcContext, type: .single(url))
         previewController.customTitle = String.localized("pref_profile_photo")
-        navigationController?.pushViewController(previewController, animated: true)
+        showPreview(previewController)
     }
 
     private func galleryButtonPressed(_ action: UIAlertAction) {

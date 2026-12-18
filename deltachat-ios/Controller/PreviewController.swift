@@ -53,6 +53,19 @@ extension PreviewController: QLPreviewControllerDataSource {
     }
 }
 
+extension UIViewController {
+    // beside the chat list, media covers both columns, as Messages and Photos show it on iPad;
+    // pushed into the right column, the preview would be drawn under the floating sidebar
+    func showPreview(_ previewController: PreviewController) {
+        if let splitViewController, !splitViewController.isCollapsed {
+            previewController.modalPresentationStyle = .fullScreen
+            splitViewController.present(previewController, animated: true)
+        } else {
+            navigationController?.pushViewController(previewController, animated: true)
+        }
+    }
+}
+
 // needed to prevent showing url-path in PreviewController's title (only relevant if url.count == 1)
 class PreviewItem: NSObject, QLPreviewItem {
     var previewItemURL: URL?

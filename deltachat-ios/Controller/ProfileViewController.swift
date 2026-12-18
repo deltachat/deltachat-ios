@@ -380,13 +380,13 @@ class ProfileViewController: UITableViewController {
             if chat.isEncrypted && !chat.isSelfTalk && !chat.isDeviceTalk, let url = chat.profileImageURL {
                 let previewController = PreviewController(dcContext: dcContext, type: .single(url))
                 previewController.customTitle = chat.name
-                navigationController?.pushViewController(previewController, animated: true)
+                showPreview(previewController)
             }
         } else if let contact {
             if contact.isKeyContact, let url = contact.profileImageURL {
                 let previewController = PreviewController(dcContext: dcContext, type: .single(url))
                 previewController.customTitle = contact.displayName
-                navigationController?.pushViewController(previewController, animated: true)
+                showPreview(previewController)
             }
         }
     }
