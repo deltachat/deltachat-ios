@@ -152,7 +152,7 @@ and should be formulated accordingly.
 The english sources are in the "Android" and "Pages" repositories.
 If you want to change them,
 do a PR to [`strings.xml`](https://github.com/deltachat/deltachat-android/blob/main/src/main/res/values/strings.xml)
-or to [`help.md`](https://github.com/deltachat/deltachat-pages/blob/master/en/help.md).
+or to [`help.md`](https://github.com/deltachat/deltachat-pages/blob/main/en/help.md).
 Again, please do not mix adding things and refactorings, esp. for `help.md`,
 this would require retranslations and should be considered carefully.
 
