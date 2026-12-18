@@ -166,9 +166,9 @@ private struct QRView: View {
                     .transition(.move(edge: verticalSizeClass == .compact ? .leading : .top))
             }
             VStack {
-                Spacer()
+                Spacer(minLength: 20)
                 if let image = model.imageData {
-                    Text(model.qrCodeHint)
+                    Text(model.qrCodeHint).font(.title3)
                     Spacer(minLength: 20)
                     // Using AnimatedImage to decode the SVG data
                     AnimatedImage(data: image)
@@ -179,6 +179,7 @@ private struct QRView: View {
                     Spacer(minLength: 20)
                 }
                 if let qr = model.qr {
+                    Text(String.localized("qrshow_cant_scan_code")).padding(.bottom, 5)
                     if #available(iOS 16.0, *) {
                         ShareLink(String.localized("share_invite_link"), item: qr)
                     } else if let vc {
@@ -189,8 +190,8 @@ private struct QRView: View {
                     Spacer()
                 }
             }
-            .padding(20)
-            .frame(maxWidth: verticalSizeClass == .compact && showReader ? nil : .infinity, maxHeight: .infinity, alignment: .center)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: verticalSizeClass == .compact && showReader ? nil : .infinity, maxHeight: .infinity)
             .modifier { view in
                 // We are intentionally using model.showReader and not self.showReader to not return a
                 // different view when showing/hiding scanner because that would break the animation.
