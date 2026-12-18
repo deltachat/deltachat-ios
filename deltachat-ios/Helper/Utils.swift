@@ -139,16 +139,12 @@ struct Utils {
         case view(UIView)
         case barButtonItem(UIBarButtonItem)
     }
-    
+
     public static func share(text: String, parentViewController: UIViewController, source: PopoverSource) {
         let activityVC = UIActivityViewController(activityItems: [text], applicationActivities: nil)
-        if let sourceItem {
-            activityVC.popoverPresentationController?.barButtonItem = sourceItem
-        } else if let sourceView {
-            activityVC.popoverPresentationController?.sourceView = sourceView
-        } else {
-            logger.error("set sourceView or sourceItem to avoid iPad crashes")
-            return
+        switch source { // iPad crashes without a source
+        case .view(let view): activityVC.popoverPresentationController?.sourceView = view
+        case .barButtonItem(let item): activityVC.popoverPresentationController?.barButtonItem = item
         }
         parentViewController.present(activityVC, animated: true, completion: nil)
     }

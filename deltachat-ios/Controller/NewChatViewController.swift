@@ -97,7 +97,7 @@ class NewChatViewController: UITableViewController {
         guard let inviteLink = Utils.getInviteLink(context: dcContext, chatId: 0) else { return }
 
         let invitationText = String.localized("invite_friends_text", inviteLink)
-        Utils.share(text: invitationText, parentViewController: self, sourceView: cell)
+        Utils.share(text: invitationText, parentViewController: self, source: .view(cell))
     }
 
     @objc func cancelButtonPressed() {
