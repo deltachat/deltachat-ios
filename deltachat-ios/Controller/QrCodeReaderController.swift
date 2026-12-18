@@ -6,10 +6,19 @@ struct QrCodeReaderView: UIViewControllerRepresentable {
     let addHints: String?
     let showTroubleshooting: Bool
     weak let delegate: QrCodeReaderDelegate?
+    let additionalSafeAreaInsets: EdgeInsets
+
+    @Environment(\.layoutDirection) private var layoutDirection
 
     func makeUIViewController(context: Context) -> QrCodeReaderController {
         let vc = QrCodeReaderController(title: "", addHints: addHints, showTroubleshooting: showTroubleshooting)
         vc.delegate = delegate
+        vc.additionalSafeAreaInsets = UIEdgeInsets(
+            top: additionalSafeAreaInsets.top,
+            left: layoutDirection == .leftToRight ? additionalSafeAreaInsets.leading : additionalSafeAreaInsets.trailing,
+            bottom: additionalSafeAreaInsets.bottom,
+            right: layoutDirection == .leftToRight ? additionalSafeAreaInsets.trailing : additionalSafeAreaInsets.leading
+        )
         return vc
     }
 
