@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Kanali nimi";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-post";
 // deprecated
 "new_email" = "Uus e-kiri";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "Kellel iganes on see link, saab vaadata sinu profiili ja alustada sinuga vestlust. Jaga seda nendega, keda sa tõeliselt usaldad.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Jag vaid inimestega, keda sa tead";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Edasta Delta Chatiga";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Edasta e-postiga";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Edasta mõne muu rakendusega";
 "invite_friends" = "Kutsu sõptu";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Suhtle minuga Delta Chati abil:\n%1$@";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "Kas sa soovid selle lingi avada?";
 // contact list
 "contacts_title" = "Kontaktid";
+// deprecated
 "contacts_type_email_above" = "Palun sisesta ülale e-posti aadress";
 // chatlist and chat view
 "chat_archived_chats_title" = "Arhiveeritud vestlused";
@@ -643,6 +651,7 @@
 "add_transport" = "Lisa alusühendus";
 "remove_transport" = "Eemalda alusühendus";
 "edit_transport" = "Muuda alusühendust";
+// deprecated
 "enforce_e2ee" = "Kasuta kõikide alusühenduste (edastusserverite) puhul krüptimist";
 // Hint for the list of relays
 "transport_list_hint" = "Alusühendused (edastusserverid) on kasutusel sõnumite saatmiseks ja vastuvõtmiseks. Sinu ühendus on töökindlam, kui neid on enam, kui üks.";
@@ -916,6 +925,7 @@
 "messages_are_e2ee" = "Sõnumid on läbivalt krüptitud.";
 "chat_protection_enabled_tap_to_learn_more" = "Sõnumid on läbivalt krüptitud. Lisateabe ligemiseks klõpsi.";
 "chat_protection_enabled_explanation" = "Kõik selle vestluse sõnumid on läbivalt krüptitud.\n\nSee tagab, et sõnumid on loetavad vaid sinu ja vestluse teis(t)e osapool(t)e poolt. Ei teenusepakkujad, serverihaldajad, ega põrgatajad ei saa neid sõnumeid lugeda.";
+// deprecated
 "invalid_unencrypted_explanation" = "Läbiva krüptimise kasutuselevõtmiseks oarim viis on omavahel kohtuda ning teise osapoole QR-koodi skaneerimisega lisada ta vestlusesse.";
 "learn_more" = "Lisateave";
 "devicemsg_no_more_unencrypted" = "Tõhusama turvalisuse nimel Delta Chat enam ei toeta krüptimata sõnumite saatmist ja vastuvõtmist.\n\nKui minevikus  kasutasid krüptimata vestlusi, siis need ei kao ja on jätkuvalt loetavad. Kui tahad saata ja vastuvõtta krüptimata e-kirju, siis kasuta tavalist e-posti klienti.";

@@ -240,6 +240,7 @@
 "open_url_confirmation" = "Apakah anda ingin membuka pranala ini?";
 // contact list
 "contacts_title" = "Kontak";
+// deprecated
 "contacts_type_email_above" = "Ketik alamat email di atas";
 // chatlist and chat view
 "chat_archived_chats_title" = "Obrolan terarsip";

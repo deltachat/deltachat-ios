@@ -211,6 +211,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Kanalo pavadinimas";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "El. paštas";
 // deprecated
 "new_email" = "Naujas el. laiškas";
@@ -358,6 +359,7 @@
 "open_url_confirmation" = "Ar norite atverti šią nuorodą?";
 // contact list
 "contacts_title" = "Adresatai";
+// deprecated
 "contacts_type_email_above" = "Aukščiau įrašykite el. pašto adresą";
 // chatlist and chat view
 "chat_archived_chats_title" = "Archyvuoti pokalbiai";

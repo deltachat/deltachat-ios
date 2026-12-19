@@ -150,6 +150,7 @@
 "ask_remove_members" = "%1$@ qrupdan silmək? ";
 // contact list
 "contacts_title" = "Kontaktlar";
+// deprecated
 "contacts_type_email_above" = "E-poçt ünvanını yazın";
 // chatlist and chat view
 "chat_archived_chats_title" = "Çatlar saxlanıldı";

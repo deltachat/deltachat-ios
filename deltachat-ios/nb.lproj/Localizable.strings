@@ -219,6 +219,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Kanalnavn";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-post";
 // deprecated
 "new_email" = "Ny e-post";
@@ -376,6 +377,7 @@
 "open_url_confirmation" = "Vil du åpne denne lenken?";
 // contact list
 "contacts_title" = "Kontakter";
+// deprecated
 "contacts_type_email_above" = "Skriv e-postadresse over";
 // chatlist and chat view
 "chat_archived_chats_title" = "Arkiverte chatter";

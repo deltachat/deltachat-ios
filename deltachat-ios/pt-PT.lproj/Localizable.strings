@@ -164,6 +164,7 @@
 "new_channel" = "Novo Canal";
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Nome do Canal";
+// deprecated
 "email" = "E-mail";
 // deprecated
 "new_email" = "Novo E-mail";
@@ -251,6 +252,7 @@
 "ask_remove_from_channel" = "Remover %1$@ do canal?";
 // contact list
 "contacts_title" = "Contactos";
+// deprecated
 "contacts_type_email_above" = "Digite o endereço de e-mail acima";
 // chatlist and chat view
 "chat_archived_chats_title" = "chats arquivadas";

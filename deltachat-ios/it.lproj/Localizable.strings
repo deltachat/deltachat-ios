@@ -59,7 +59,7 @@
 "save" = "Salva";
 "chat" = "Chat";
 "media" = "Media";
-"apps_and_media" = "Media & Apps";
+"apps_and_media" = "Media & App";
 "profile" = "Profilo";
 "main_menu" = "Menu Principale";
 "start_chat" = "Inizia Chat";
@@ -195,7 +195,7 @@
 // "App" is used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space).
 "webxdc_app" = "App";
 // plural of "App"; used to present "Webxdc App" (https://webxdc.org) in a user friendly way. Please stay close to the original term and keep it short (it is used in menus with few screen space).
-"webxdc_apps" = "Apps";
+"webxdc_apps" = "App";
 "webxdc_add" = "Aggiungi App";
 "webxdc_store_url" = "URL Selettore App";
 "webxdc_store_url_explain" = "Se impostato, l\'URL verrà utilizzato come Selettore App anziché quello predefinito";
@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Nome Canale";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-Mail";
 // deprecated
 "new_email" = "Nuova E-Mail";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "Chiunque abbia questo collegamento può visualizzare il tuo profilo e iniziare una chat con te. Condividilo solo con persone di cui ti fidi.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Condividi solo con persone che conosci";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Inoltra via Delta Chat";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Invia via Email";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Condividi con Altre App";
 "invite_friends" = "Invita Amici";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Contattami su Delta Chat:\n%1$@";
@@ -302,7 +309,7 @@
 "menu_export_attachment" = "Esporta Allegato";
 "menu_export_attachments" = "Esporta Allegati";
 "menu_all_media" = "Tutti i Media";
-"all_apps_and_media" = "Tutti i Media & Apps";
+"all_apps_and_media" = "Tutti i Media & App";
 // Command to jump to the original message corresponding to a gallery image or document
 "show_in_chat" = "Mostra in Chat";
 "show_app_in_chat" = "Mostra App in Chat";
@@ -320,7 +327,7 @@
 "menu_scroll_to_top" = "Scorri in Cima";
 "menu_help" = "Aiuto";
 // use the same term for "Apps" as elsewhere
-"what_is_webxdc" = "Informazioni Apps";
+"what_is_webxdc" = "Informazioni App";
 "privacy_policy" = "Politica sulla Riservatezza";
 "menu_select_all" = "Seleziona Tutto";
 "select_chat" = "Seleziona Chat";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "Vuoi aprire questo collegamento?";
 // contact list
 "contacts_title" = "Contatti";
+// deprecated
 "contacts_type_email_above" = "Inserisci sopra l\'indirizzo e-mail";
 // chatlist and chat view
 "chat_archived_chats_title" = "Chat Archiviate";
@@ -533,10 +541,10 @@
 "tab_docs_empty_hint" = "Documenti e altri file allegati in questa chat verranno mostrate qui.";
 "tab_image_empty_hint" = "Le immagini allegate in questa chat verranno mostrate qui.";
 "tab_audio_empty_hint" = "I files audio e i messaggi vocali allegati in questa chat verranno mostrati qui.";
-"tab_webxdc_empty_hint" = "Le apps allegate in questa chat verranno mostrate qui.";
+"tab_webxdc_empty_hint" = "Le app allegate in questa chat verranno mostrate qui.";
 "tab_all_media_empty_hint" = "I media allegati in qualsiasi chat verranno mostrati qui.";
 "all_files_empty_hint" = "Qui verranno visualizzati i documenti e gli altri file allegati in qualsiasi chat.";
-"all_apps_empty_hint" = "Le apps allegate n qualsiasi chat appariranno qui.";
+"all_apps_empty_hint" = "Le app allegate n qualsiasi chat appariranno qui.";
 "media_preview" = "Anteprima Media";
 "send_message" = "Invia Messaggio";
 // Multi Device
@@ -643,6 +651,7 @@
 "add_transport" = "Aggiungi Trasporto";
 "remove_transport" = "Rimuovi Trasporto";
 "edit_transport" = "Modifica Trasporto";
+// deprecated
 "enforce_e2ee" = "Applica Crittografia a Tutti i Ripetitori";
 // Hint for the list of relays
 "transport_list_hint" = "I ripetitori vengono utilizzati per inviare e ricevere messaggi. Averne più di uno rende la connessione affidabile.";
@@ -916,6 +925,7 @@
 "messages_are_e2ee" = "I messaggi sono crittografati end-to-end.";
 "chat_protection_enabled_tap_to_learn_more" = "I messaggi sono crittografati end-to-end. Tocca per saperne di più.";
 "chat_protection_enabled_explanation" = "Tutti i messaggi in questa chat sono crittografati end-to-end. La crittografia end-to-end mantiene privati i messaggi tra te e i tuoi interlocutori. Nemmeno servers, providers o relays possono leggerli.";
+// deprecated
 "invalid_unencrypted_explanation" = "Per stabilire la crittografia end-to-end, potresti incontrare i contatti di persona e scansionare il loro Codice QR per verificarli.";
 "learn_more" = "Per Saperne di Più";
 "devicemsg_no_more_unencrypted" = "Per migliorare ulteriormente la sicurezza, Delta Chat non supporta più l\'invio e la ricezione di messaggi non crittografati.\n\nSe in passato utilizzavi chat non crittografate, queste non sono andate perse e rimangono leggibili. Per continuare a inviare e ricevere email non crittografate in futuro, utilizza una normale applicazione email.";

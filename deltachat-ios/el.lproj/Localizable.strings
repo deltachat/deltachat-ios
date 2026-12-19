@@ -237,6 +237,7 @@
 "open_url_confirmation" = "Θέλετε να ανοίξετε αυτό τον σύνδεσμό;";
 // contact list
 "contacts_title" = "Επαφές";
+// deprecated
 "contacts_type_email_above" = "Εισάγετε την διεύθυνση e-mail παραπάνω";
 // chatlist and chat view
 "chat_archived_chats_title" = "Αρχειοθετημένες Συνομιλίες";

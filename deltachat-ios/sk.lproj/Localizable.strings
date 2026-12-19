@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Názov kanálu";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-mail";
 // deprecated
 "new_email" = "Nový e-mail";
@@ -436,6 +437,7 @@
 "open_url_confirmation" = "Chcete otvoriť tento odkaz?";
 // contact list
 "contacts_title" = "Kontakty";
+// deprecated
 "contacts_type_email_above" = "Vyššie zadajte e-mailovú adresu";
 // chatlist and chat view
 "chat_archived_chats_title" = "Archivované konverzácie";
@@ -629,6 +631,7 @@
 "add_transport" = "Pridať relay";
 "remove_transport" = "Odstrániť Relay";
 "edit_transport" = "Upraviť Relay";
+// deprecated
 "enforce_e2ee" = "Vynútiť šifrovanie pre všetky relay servery";
 // Hint for the list of relays
 "transport_list_hint" = "Relay servery sa používajú na prijímanie a odosielanie správ. Vaše spojenie bude spoľahlivejšie, ak si nastavíte viac než jeden.";
@@ -901,6 +904,7 @@
 "messages_are_e2ee" = "Správy sú šifrované od zariadenia k zariadeniu.";
 "chat_protection_enabled_tap_to_learn_more" = "Správy sú šifrované. Klepnite pre viac informácií.";
 "chat_protection_enabled_explanation" = "Všetky správy v tejto konverzácii sú šifrované od zariadenia k zariadeniu.\n\nToto šifrovanie zaručuje súkromie správ medzi vami a vašimi konverzačnými partnermi. Takto šifrovanú komunikáciu nemôžu čítať ani poskytovatelia serverov.";
+// deprecated
 "invalid_unencrypted_explanation" = "Ak chcete nastaviť šifrovanie od zariadenia k zariadeniu, môžete kontakty pridať naskenovaním ich QR kódu, ktorý získate pri osobnom stretnutí alebo iným bezpečným spôsobom.";
 "learn_more" = "Zistiť viac";
 "devicemsg_self_deleted" = "Odstránili ste konverzáciu „Uložené správy“.\n\nℹ️ Aby ste mohli ďalej používať funkciu „Uložené správy“ vytvorte si novú konverzáciu so samým sebou.";

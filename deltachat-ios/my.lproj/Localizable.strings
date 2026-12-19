@@ -221,6 +221,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "ချန်နယ်အမည်";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "အီးမေးလ်";
 // deprecated
 "new_email" = "အီးမေးလ်အသစ်";
@@ -384,6 +385,7 @@
 "open_url_confirmation" = "ဤလင့်ခ်ကို ဖွင့်ချင်ပါသလား?";
 // contact list
 "contacts_title" = "အဆက်အသွယ်များ";
+// deprecated
 "contacts_type_email_above" = "အပေါ်တွင် အီးမေးလ် ရိုက်ထည့်ပါ";
 // chatlist and chat view
 "chat_archived_chats_title" = "မော်ကွန်းတင်ထားသော ချတ်များ";
@@ -563,6 +565,7 @@
 "add_transport" = "ရီလေး ထည့်ပါ";
 "remove_transport" = "ရီလေးကို ဖယ်ရှားပါ";
 "edit_transport" = "ရီလေးကို တည်းဖြတ်ပါ";
+// deprecated
 "enforce_e2ee" = "ရီလေးများအားလုံးအတွက် စာဝှက်စနစ်ကို ပြဋ္ဌာန်းပါ";
 // shown if a QR code was scanned that can be used as a relay
 "confirm_add_transport" = "ဤရီလေးကို ထည့်မည်လား?";
@@ -811,6 +814,7 @@
 "messages_are_e2ee" = "မက်ဆေ့ချ်များကို အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားသည်။";
 "chat_protection_enabled_tap_to_learn_more" = "ချတ်ကို ကာကွယ်ထားသည်။ ပိုမိုလေ့လာရန် နှိပ်ပါ။";
 "chat_protection_enabled_explanation" = "ဤချတ်၏ မက်ဆေ့ချ်များအားလုံးကို အဆုံးမှအဆုံး ကုဒ်ဝှက်ထားပါသည်။";
+// deprecated
 "invalid_unencrypted_explanation" = "ဤချတ်သည် ကုဒ်ဝှက်စနစ်ကို အပြည့်အဝ အသုံးမပြုနိုင်ပါ။";
 "learn_more" = "ပိုမိုလေ့လာရန်";
 "devicemsg_self_deleted" = "ဤမက်ဆေ့ချ်ကို မိမိကိုယ်တိုင် ဖျက်လိုက်ပြီ။";

@@ -257,6 +257,7 @@
 "open_url_confirmation" = "Bạn có muốn mở liên kết này không?";
 // contact list
 "contacts_title" = "Danh bạ";
+// deprecated
 "contacts_type_email_above" = "Nhập địa chỉ e-mail ở trên";
 // chatlist and chat view
 "chat_archived_chats_title" = "Cuộc trò chuyện đã lưu trữ";

@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Nombre del canal";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "Correo electrónico";
 // deprecated
 "new_email" = "Nuevo correo electrónico";
@@ -438,6 +439,7 @@
 "open_url_confirmation" = "¿Quieres abrir este enlace?";
 // contact list
 "contacts_title" = "Contactos";
+// deprecated
 "contacts_type_email_above" = "Escriba la dirección de correo arriba";
 // chatlist and chat view
 "chat_archived_chats_title" = "Chats archivados";
@@ -631,6 +633,7 @@
 "add_transport" = "Añadir Retransmisor";
 "remove_transport" = "Eliminar Retransmisor";
 "edit_transport" = "Editar Retransmisor";
+// deprecated
 "enforce_e2ee" = "Exigir el cifrado para todos los retransmisores";
 // Hint for the list of relays
 "transport_list_hint" = "Los retransmisores se utilizan para enviar y recibir mensajes. Disponer de más de uno garantiza la fiabilidad de la conexión.";
@@ -904,6 +907,7 @@
 "messages_are_e2ee" = "Los mensajes están cifrados de extremo a extremo.";
 "chat_protection_enabled_tap_to_learn_more" = "A partir de ahora se garantiza que los mensajes están cifrados de extremo a extremo . Toca para obtener más información.";
 "chat_protection_enabled_explanation" = "Todos los mensajes de este chat están cifrados de extremo a extremo.\n\nEl cifrado de extremo a extremo mantiene los mensajes privados entre tú y tus interlocutores. Ni siquiera los servidores, proveedores o retransmisores pueden leerlos.";
+// deprecated
 "invalid_unencrypted_explanation" = "Para establecer un cifrado de extremo a extremo, puede reunirse con los contactos en persona y escanear su código QR.";
 "learn_more" = "Aprender más";
 "devicemsg_self_deleted" = "Eliminaste los chats de los \"Mensajes guardados\". \n\nℹ️ Para volver a usar los\"Mensajes guardados\", debes crear un chat contigo mismo.";

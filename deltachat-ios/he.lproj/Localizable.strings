@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "שם הערוץ";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "דוא\"ל";
 // deprecated
 "new_email" = "דוא\"ל חדש";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "כל מי שיש לו את הקישור הזה יכול לצפות בפרופיל שלך ולפתוח איתך בצ\'אט. שתף אותו רק עם אנשים שאתה בוטח בהם.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "שתף רק עם אנשים שאתה מכיר";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "העבר באמצעות Delta Chat";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "שלח בדוא\"ל";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "שתף באפליקציות אחרות";
 "invite_friends" = "הזמן חברים";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "צרו איתי קשר ב- Delta Chat :\n%1$@";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "האם ברצונך לפתוח את הקישור הזה?";
 // contact list
 "contacts_title" = "אנשי קשר";
+// deprecated
 "contacts_type_email_above" = "הזן את כתובת הדוא\"ל למעלה";
 // chatlist and chat view
 "chat_archived_chats_title" = "צ\'אטים בארכיון";
@@ -643,6 +651,7 @@
 "add_transport" = "הוסף ממסר";
 "remove_transport" = "הסרת ממסר";
 "edit_transport" = "ערוך ממסר";
+// deprecated
 "enforce_e2ee" = "אכיפת הצפנה על כל השרתים הממסרים";
 // Hint for the list of relays
 "transport_list_hint" = "ממסרים משמשים לשליחת וקבלת מסרונים. שימוש ביותר מאחד שומר על אמינות החיבור.";
@@ -916,6 +925,7 @@
 "messages_are_e2ee" = "ההודעות מוצפנות מקצה לקצה.";
 "chat_protection_enabled_tap_to_learn_more" = "ההודעות מוצפנות מקצה לקצה. הקש כדי לקבל מידע נוסף.";
 "chat_protection_enabled_explanation" = "כל ההודעות בצ\'אט זה מוצפנות מקצה לקצה.\n\nהצפנה מקצה לקצה שומרת על פרטיות ההודעות בינך לבין שותפיך לצ\'אט. אפילו שרתים, ספקים או מתווכים אינם יכולים לקרוא אותן.";
+// deprecated
 "invalid_unencrypted_explanation" = "כדי להגדיר הצפנה מקצה לקצה, תוכל להיפגש עם אנשי הקשר באופן אישי ולסרוק את קוד ה-QR שלהם כדי להוסיף אותם.";
 "learn_more" = "למידע נוסף";
 "devicemsg_no_more_unencrypted" = "בכדי לשפר את האבטחה, Delta Chat אינה תומכת עוד בשליחת וקבלת מסרונים שאינם מוצפנים.\n\nאם השתמשת בעבר בצ\'אטים לא מוצפנים, הם עדיין זמינים וניתנים לקריאה. בכדי להמשיך ולשלוח דוא\"ל לא מוצפן, השתמש בתוכנת דוא\"ל רגילה.";

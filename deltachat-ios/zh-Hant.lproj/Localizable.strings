@@ -212,6 +212,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "頻道名稱";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "郵件";
 // deprecated
 "new_email" = "新郵件";
@@ -361,6 +362,7 @@
 "open_url_confirmation" = "你想開啟此連結嗎？";
 // contact list
 "contacts_title" = "聯絡人清單";
+// deprecated
 "contacts_type_email_above" = "在上面輸入電子郵件位址";
 // chatlist and chat view
 "chat_archived_chats_title" = "封存的對話";
@@ -795,6 +797,7 @@
 "chat_unencrypted_explanation" = "此聊天中的訊息使用傳統電子郵件，並未進行端對端加密。";
 "chat_protection_enabled_tap_to_learn_more" = "從現在開始，保證消息進行端到端加密。輕觸以瞭解更多資訊。";
 "chat_protection_enabled_explanation" = "現在可以保證此聊天中的所有消息都是端到端加密的。\n\n端到端加密使您和您的聊天夥伴之間的消息保持私密。甚至您的電子郵件供應商也無法讀取它們。";
+// deprecated
 "invalid_unencrypted_explanation" = "要建立端到端加密，您可以當面掃描聯絡人的QR碼。";
 "learn_more" = "瞭解更多";
 "devicemsg_self_deleted" = "您刪除了「已保存的訊息」聊天。\n\nℹ️要再次使用「已保存的訊息」功能，請與自己創建新聊天。";

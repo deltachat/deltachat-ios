@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Name des Kanals";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-Mail";
 // deprecated
 "new_email" = "Neue E-Mail";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "Teile den Link nur mit Personen, denen du vertraust. Alle, die diesen Link haben, können einen Chat mit dir starten.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Nur mit Leuten teilen, die du kennst";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Mit Delta Chat weiterleiten";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Als E-Mail versenden";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Über andere Apps teilen";
 "invite_friends" = "Freunde einladen";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Kontaktiere mich auf Delta Chat:\n%1$@";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "Diesen Link öffnen?";
 // contact list
 "contacts_title" = "Kontakte";
+// deprecated
 "contacts_type_email_above" = "Oben eine E-Mail-Adresse eingeben";
 // chatlist and chat view
 "chat_archived_chats_title" = "Archivierte Chats";
@@ -643,6 +651,7 @@
 "add_transport" = "Relay hinzufügen";
 "remove_transport" = "Relay entfernen";
 "edit_transport" = "Relay bearbeiten";
+// deprecated
 "enforce_e2ee" = "Verschlüsselung für alle Relays erzwingen";
 // Hint for the list of relays
 "transport_list_hint" = "Relais werden zum Senden und Empfangen von Nachrichten verwendet. Mehrere Relays erhöhen die Zuverlässigkeit.";
@@ -916,6 +925,7 @@
 "messages_are_e2ee" = "Nachrichten sind Ende-zu-Ende-verschlüsselt.";
 "chat_protection_enabled_tap_to_learn_more" = "Nachrichten sind Ende-zu-Ende-verschlüsselt. Tippen, um mehr zu erfahren.";
 "chat_protection_enabled_explanation" = "Alle Nachrichten in diesem Chat sind Ende-zu-Ende verschlüsselt.\n\nDurch die Ende-zu-Ende-Verschlüsselung bleiben die Nachrichten zwischen dir und deinen Chat-Partnern privat. Nicht einmal Server, Provider oder Relays können sie lesen.";
+// deprecated
 "invalid_unencrypted_explanation" = "Um eine Ende-zu-Ende-Verschlüsselung herzustellen, kannst du Kontakte persönlich treffen und ihren QR-Code scannen.";
 "learn_more" = "Mehr erfahren";
 "devicemsg_no_more_unencrypted" = "Um die Sicherheit weiter zu verbessern, unterstützt Delta Chat das Senden und Empfangen unverschlüsselter Nachrichten nicht mehr.\n\nFalls du in der Vergangenheit unverschlüsselte Chats genutzt hast, gehen diese nicht verloren und bleiben lesbar. Um auch in Zukunft unverschlüsselte E-Mails senden und empfangen zu können, verwende bitte eine herkömmliche E-Mail-App.";
