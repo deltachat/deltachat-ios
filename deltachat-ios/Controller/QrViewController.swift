@@ -15,6 +15,9 @@ class QrViewController: UIViewController {
     private lazy var moreButton = UIBarButtonItem(
         image: UIImage(systemName: .ellipsisNavigation()),
         menu: UIMenu { [weak self] in
+            UIAction(title: String.localized("menu_copy_to_clipboard"), image: UIImage(systemName: "document.on.document")) { [weak self] _ in
+                UIPasteboard.general.url = self?.model.qr
+            }
             if self?.model.showReader == true {
                 if UIPasteboard.general.hasStrings || UIPasteboard.general.hasURLs {
                     UIAction(title: String.localized("paste_from_clipboard"), image: UIImage(systemName: "doc.on.clipboard")) { [weak self] _ in
@@ -25,9 +28,6 @@ class QrViewController: UIViewController {
                 UIAction(title: String.localized("menu_share"), image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
                     self?.share()
                 }
-            }
-            UIAction(title: String.localized("menu_copy_to_clipboard"), image: UIImage(systemName: "document.on.document")) { [weak self] _ in
-                UIPasteboard.general.url = self?.model.qr
             }
             UIAction(title: String.localized("withdraw_qr_code"), image: UIImage(systemName: "trash"), attributes: [.destructive]) { [weak self] _ in
                 self?.withdrawQrCode()
@@ -124,8 +124,11 @@ private struct QRView: View {
     weak var vc: QrViewController?
     @ObservedObject var model: QRViewModel
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @State private var temporarilyHideScanner: Bool = false
+    private var showReader: Bool { model.showReader && !temporarilyHideScanner }
+    private let qrCodeReaderOverlap: CGFloat = if #available(iOS 16.0, *) { 30 } else { 0 }
 
-    @ViewBuilder func stack<T: View>(@ViewBuilder content: () -> T) -> some View {
+    @ViewBuilder private func stack<T: View>(@ViewBuilder content: () -> T) -> some View {
         if verticalSizeClass == .compact {
             HStack(spacing: 0, content: content)
         } else {
@@ -135,8 +138,13 @@ private struct QRView: View {
 
     var body: some View {
         stack {
-            if model.showReader {
-                QrCodeReaderView(addHints: "", showTroubleshooting: false, delegate: vc)
+            if showReader {
+                QrCodeReaderView(addHints: "", showTroubleshooting: false, delegate: vc, additionalSafeAreaInsets: .init(
+                    top: 0,
+                    leading: 0,
+                    bottom: verticalSizeClass == .compact ? 0 : qrCodeReaderOverlap,
+                    trailing: verticalSizeClass == .compact ? qrCodeReaderOverlap : 0
+                ))
                     .ignoresSafeArea()
                     .overlay {
                         if #available(iOS 16.0, *) { // fontWeight is iOS 16+ and the viewfinder is not critical
@@ -146,20 +154,28 @@ private struct QRView: View {
                                 .padding(50)
                                 .fontWeight(.ultraLight)
                                 .foregroundStyle(.white)
+                                .padding(verticalSizeClass == .compact ? .trailing : .bottom, qrCodeReaderOverlap)
                         }
                     }
+                    .transition(.move(edge: verticalSizeClass == .compact ? .leading : .top))
             }
             VStack {
+                Spacer(minLength: 20)
                 if let image = model.imageData {
+                    Text(model.qrCodeHint)
+                    Spacer(minLength: 20)
                     // Using AnimatedImage to decode the SVG data
                     AnimatedImage(data: image)
                         .resizable()
                         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                         .scaledToFit()
                         .accessibilityHint(model.qrCodeHint)
-                        .padding(30)
+                    Spacer(minLength: 12)
                 }
                 if let qr = model.qr {
+                    Text(String.localized("qrshow_cant_scan_code"))
+                        .font(.callout)
+                        .opacity(0.8)
                     if #available(iOS 16.0, *) {
                         ShareLink(String.localized("share_invite_link"), item: qr)
                     } else if let vc {
@@ -169,8 +185,11 @@ private struct QRView: View {
                     }
                 }
             }
-            .frame(maxWidth: verticalSizeClass == .compact ? nil : .infinity, maxHeight: .infinity, alignment: .center)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: verticalSizeClass == .compact && showReader ? nil : .infinity, maxHeight: .infinity)
             .modifier { view in
+                // We are intentionally using model.showReader and not self.showReader to not return a
+                // different view when showing/hiding scanner because that would break the animation.
                 if #available(iOS 16.0, *), model.showReader {
                     view.background {
                         UnevenRoundedRectangle(
@@ -182,8 +201,11 @@ private struct QRView: View {
                         .fill(Color(uiColor: .secondarySystemBackground))
                         .shadow(radius: 20)
                         .ignoresSafeArea()
-                    }.padding(verticalSizeClass == .compact ? .leading : .top, -30)
+                    }.padding(verticalSizeClass == .compact ? .leading : .top, -qrCodeReaderOverlap)
                 } else { view.background(Color(uiColor: .secondarySystemBackground)) }
+            }
+            .onTapGesture {
+                withAnimation { temporarilyHideScanner.toggle() }
             }
         }
     }
