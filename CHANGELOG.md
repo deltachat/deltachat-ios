@@ -21,6 +21,7 @@
 - More prominent "Send" button
 - Fixed the "..." button in the message context menu not respecting dark mode
 - Don't allow to send/receive unencrypted messages
+- Fixed white flash in app picker and mini apps in dark mode
 
 
 ## v2.69.0
