@@ -168,7 +168,7 @@ private struct QRView: View {
             VStack {
                 Spacer(minLength: 20)
                 if let image = model.imageData {
-                    Text(model.qrCodeHint).font(.title3)
+                    Text(model.qrCodeHint)
                     Spacer(minLength: 20)
                     // Using AnimatedImage to decode the SVG data
                     AnimatedImage(data: image)
@@ -176,10 +176,12 @@ private struct QRView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                         .scaledToFit()
                         .accessibilityHint(model.qrCodeHint)
-                    Spacer(minLength: 20)
+                    Spacer(minLength: 12)
                 }
                 if let qr = model.qr {
-                    Text(String.localized("qrshow_cant_scan_code")).padding(.bottom, 5)
+                    Text(String.localized("qrshow_cant_scan_code"))
+                        .font(.callout)
+                        .opacity(0.8)
                     if #available(iOS 16.0, *) {
                         ShareLink(String.localized("share_invite_link"), item: qr)
                     } else if let vc {
@@ -187,7 +189,6 @@ private struct QRView: View {
                             Utils.share(url: qr, parentViewController: vc, sourceView: vc.view)
                         }
                     }
-                    Spacer()
                 }
             }
             .padding(.horizontal, 20)
