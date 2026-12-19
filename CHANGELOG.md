@@ -21,7 +21,7 @@
 - Mini apps with realtime support can now be used in channels
 - Info messages of a mini app are deleted together with the mini app
 - Fix: Image edits are now applied in the draft preview
-- Fix; the "..." button in the message context menu not respecting dark mode
+- Fix: the "..." button in the message context menu not respecting dark mode
 - Fix: Process invite links if no profile was created yet
 - Fixed wallpaper selection not applying until you restarted the app
 - Fixed success alert not showing when done exporting backup
