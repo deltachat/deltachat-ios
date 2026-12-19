@@ -5,24 +5,32 @@
 - Onboarding: Easier scanning of invitations; relay lists are no longer needed
   as onboarding is decentralized by default now and relay invites are easy to scan
 - Chats and groups now include an intro card for easier starting with new contacts and groups
-- Mini Apps can now be minimized so they continue running while you chat
 - Improved QR code scanner and invite QR code screen
+- Mini Apps can now be minimized so they continue running while you chat
 - On iOS 26+, "Search" and "New Chat" are at the bottom, within thumb reach
 - "QR code" and the new "⋯" menu with "Settings" are now at the top right
 - "Invite Friends" available in the main view
-- Image edits are now applied in the draft preview
 - Chats tab now always opens after restarting the app
 - 'Media' views now start in the 'Gallery'
+- Message info for mini apps now show last updated date
+- Scroll down after sending a message on current device
+- More prominent "Send" button
+- Don't allow to send/receive unencrypted messages;
+  existing unencrypted chats stay readable but become read-only
+- Warn profiles still using experimental database encryption to export and re-import a backup
+- Mini apps with realtime support can now be used in channels
+- Info messages of a mini app are deleted together with the mini app
+- Fix: Image edits are now applied in the draft preview
+- Fix; the "..." button in the message context menu not respecting dark mode
 - Fix: Process invite links if no profile was created yet
 - Fixed wallpaper selection not applying until you restarted the app
 - Fixed success alert not showing when done exporting backup
 - Fixed voice message recorder not closing on "Cancel" when recording could not start
-- Message info for mini apps now show last updated date
-- Scroll down after sending a message on current device
-- More prominent "Send" button
-- Fixed the "..." button in the message context menu not respecting dark mode
-- Don't allow to send/receive unencrypted messages
+- Fixed forwarded flag missing on large attachments
+- Fixed chat not becoming writable immediately after an invite was accepted
 - Fixed white flash in app picker and mini apps in dark mode
+- Update translations and local help
+- Update to core 2.72.0
 
 
 ## v2.69.0
