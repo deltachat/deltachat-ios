@@ -55,8 +55,6 @@ public class DcContact {
             return nil
         } else if isBlocked {
             return String.localized("contact_blocked")
-        } else if !isKeyContact {
-            return email
         } else if isBot {
             return String.localized("bot")
         } else if freshness == DC_FRESHNESS_RECENTLY_SEEN {
@@ -99,10 +97,6 @@ public class DcContact {
         let swiftString = String(cString: cString)
         dc_str_unref(cString)
         return swiftString
-    }
-
-    public var isKeyContact: Bool {
-        return dc_contact_is_key_contact(contactPointer) == 1
     }
 
     public var isBot: Bool {

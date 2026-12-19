@@ -380,7 +380,7 @@ class ProfileViewController: UITableViewController {
                 navigationController?.pushViewController(previewController, animated: true)
             }
         } else if let contact {
-            if contact.isKeyContact, let url = contact.profileImageURL {
+            if let url = contact.profileImageURL {
                 let previewController = PreviewController(dcContext: dcContext, type: .single(url))
                 previewController.customTitle = contact.displayName
                 navigationController?.pushViewController(previewController, animated: true)
@@ -395,13 +395,8 @@ class ProfileViewController: UITableViewController {
     }
 
     private func shareContact() {
-        guard let contact else { return }
-        if contact.isKeyContact {
-            guard let vcardData = dcContext.makeVCard(contactIds: [contactId]) else { return }
-            RelayHelper.shared.setForwardVCard(vcardData: vcardData)
-        } else {
-            RelayHelper.shared.setForwardMessage(dialogTitle: String.localized("chat_share_with_title"), text: contact.email, fileData: nil, fileName: nil)
-        }
+        guard let vcardData = dcContext.makeVCard(contactIds: [contactId]) else { return }
+        RelayHelper.shared.setForwardVCard(vcardData: vcardData)
         navigationController?.popToRootViewController(animated: true)
     }
 
