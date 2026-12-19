@@ -699,6 +699,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				LiveActivities/WebxdcLiveActivityShared.swift,
+				ShortcutsWidgetProvider.swift,
 			);
 			target = 7A9FB13F1FB061E2001FEA36 /* deltachat-ios */;
 		};
@@ -731,6 +732,11 @@
 			exceptions = (
 			);
 			path = DcUITests;
+			sourceTree = "<group>";
+		};
+		64D1109F30CC483300BD2C1B /* Shortcuts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shortcuts;
 			sourceTree = "<group>";
 		};
 		D878C5002CF72AA0009AF551 /* DcWidget */ = {
@@ -1018,6 +1024,7 @@
 				7A9FB14A1FB061E2001FEA36 /* Assets.xcassets */,
 				7A9FB14C1FB061E2001FEA36 /* LaunchScreen.storyboard */,
 				7A9FB14F1FB061E2001FEA36 /* Info.plist */,
+				64D1109F30CC483300BD2C1B /* Shortcuts */,
 			);
 			path = "deltachat-ios";
 			sourceTree = "<group>";
@@ -1402,6 +1409,9 @@
 				B2D0E4982B93A4B200791949 /* PBXTargetDependency */,
 				D878C50B2CF72AA1009AF551 /* PBXTargetDependency */,
 				648BA1D12F9A320E007B1FDE /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				64D1109F30CC483300BD2C1B /* Shortcuts */,
 			);
 			name = "deltachat-ios";
 			productName = "deltachat-ios";
