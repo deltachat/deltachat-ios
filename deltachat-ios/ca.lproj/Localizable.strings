@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Nom del Canal";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "Correu electrònic";
 // deprecated
 "new_email" = "Nou correu electrònic";
@@ -438,6 +439,7 @@
 "open_url_confirmation" = "Voleu obrir aquest enllaç?";
 // contact list
 "contacts_title" = "Llista de contactes";
+// deprecated
 "contacts_type_email_above" = "Escriviu l\'adreça d\'email superior";
 // chatlist and chat view
 "chat_archived_chats_title" = "Xats arxivats";
@@ -631,6 +633,7 @@
 "add_transport" = "Afegir Retransmissor";
 "remove_transport" = "Elimina Retransmissors";
 "edit_transport" = "Edita Retransmissor";
+// deprecated
 "enforce_e2ee" = "Força el xifrat per tots els Retransmissors";
 // Hint for the list of relays
 "transport_list_hint" = "Els retransmissors s\'utilitzen per enviar i rebre missatges electrònics. Disposar de més d\'un retransmissor manté la connexió fiable.";
@@ -904,6 +907,7 @@
 "messages_are_e2ee" = "Els missatges són xifrats d\'extrem a extrem";
 "chat_protection_enabled_tap_to_learn_more" = "Us garantim que a partir d\'ara els missatges són xifrats d\'extrem a extrem. Toqueu per a obtenir més informació.";
 "chat_protection_enabled_explanation" = "Tots els missatges en aquest xat estan xifrats d\'extrem a extrem. El xifrat d\'extrem a extrem manté els missatges privats entre tu i els destinataris. Ni tan sols els servidors, els proveïdors o els retransmissors els poden llegir.";
+// deprecated
 "invalid_unencrypted_explanation" = "Per a establir xifratge d\'extrem a extrem, heu de trobar-vos amb els contactes en persona i escanejar el seu codi QR per a afegir-los.";
 "learn_more" = "Més informació";
 "devicemsg_self_deleted" = "Heu esborrat el xat «Missatges desats».\n\nℹ️ Per a usar altre cop la funcionalitat de «Missatges desats», creeu un xat nou amb vós mateix.";

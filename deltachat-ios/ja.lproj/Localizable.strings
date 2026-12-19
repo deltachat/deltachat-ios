@@ -215,6 +215,7 @@
 "open_url_confirmation" = "このリンクを開きますか？";
 // contact list
 "contacts_title" = "連絡先一覧";
+// deprecated
 "contacts_type_email_above" = "上にメールアドレスを入力してください。";
 // chatlist and chat view
 "chat_archived_chats_title" = "アーカイブしたチャット";
@@ -477,7 +478,7 @@
 "qrshow_x_has_joined_group" = "%1$@が参加しました";
 "qrshow_join_group_title" = "自分のQRｺｰﾄﾞ";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the group name, eg. "Scan to join group \"Testing group\""
-"qrshow_join_group_hint" = "スキャンして%1$@に参加します";
+"qrshow_join_group_hint" = "読み取ってグループ \"%1$@\" に参加します";
 "qrshow_join_contact_title" = "自分のQRｺｰﾄﾞ";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "スキャンして%1$@に連絡します。";

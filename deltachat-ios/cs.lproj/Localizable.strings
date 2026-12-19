@@ -218,6 +218,7 @@
 "new_channel" = "Nový kanál";
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Název kanálu";
+// deprecated
 "email" = "E-mail";
 // deprecated
 "new_email" = "Nový e-mail";
@@ -352,6 +353,7 @@
 "open_url_confirmation" = "Přejete si otevřít tento odkaz?";
 // contact list
 "contacts_title" = "Kontakty";
+// deprecated
 "contacts_type_email_above" = "Zadejte e-mail výše";
 // chatlist and chat view
 "chat_archived_chats_title" = "Archivované chaty";
@@ -771,6 +773,7 @@
 "chat_unencrypted_explanation" = "Zprávy v tomto chatu používají klasický e-mail a nejsou šifrovány end-to-end.";
 "chat_protection_enabled_tap_to_learn_more" = "Nyní je garantováno koncové šifrování vašich zpráv. Stiskněte pro více informací.";
 "chat_protection_enabled_explanation" = "Nyní je garantováno, že všechny zprávy v tomto chatu jsou koncově šifrovány.\n\nKoncové šifrování zajišťuje soukromí mezi vámi a vašimi kontakty. Nedokáže je přečíst ani váš poskytovatel e-mailu.";
+// deprecated
 "invalid_unencrypted_explanation" = "Pro navázání koncově šifrovaného spojení se můžete se svými kontakty setkat osobně a naskenovat jejich QR kódy.";
 "learn_more" = "Další informace";
 "devicemsg_self_deleted" = "Smazali jste chat „Uložené zprávy“.\n\nℹ️ Chcete-li znovu použít funkci „Uložené zprávy“, založte nový chat sami se sebou.";

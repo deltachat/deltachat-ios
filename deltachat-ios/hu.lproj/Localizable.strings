@@ -204,6 +204,7 @@
 "new_channel" = "Új csatorna";
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Csatorna neve";
+// deprecated
 "email" = "E-mail";
 // deprecated
 "new_email" = "Új e-mail";
@@ -338,6 +339,7 @@
 "open_url_confirmation" = "Biztosan megnyitja ezt a hivatkozást?";
 // contact list
 "contacts_title" = "Névjegyek";
+// deprecated
 "contacts_type_email_above" = "Írja be a fenti e-mail-címet";
 // chatlist and chat view
 "chat_archived_chats_title" = "Archivált csevegések";
@@ -741,6 +743,7 @@
 "ephemeral_timer_weeks_by_other" = "%2$@ az eltűnő üzenetek időzítőjét%1$@ hétre állította be.";
 "chat_protection_enabled_tap_to_learn_more" = "Az üzenetek mostantól garantáltan titkosítva lesznek a végpontok között. Koppintson, ha többet szeretne tudni.";
 "chat_protection_enabled_explanation" = "Mostantól garantált, hogy ebben a csevegésben az összes üzenet végpontok közötti titkosítással rendelkezik.\n\nA végpontok közötti titkosítással az üzenetek bizalmasak maradnak Ön és a partnerei között. Még az e-mail-szolgáltatója sem tudja elolvasni őket.";
+// deprecated
 "invalid_unencrypted_explanation" = "A végpontok közötti titkosítás létrehozásához személyesen is találkozhat a partnereivel, és a QR-kódjukat beolvasva bemutathatja őket.";
 "learn_more" = "Tudjon meg többet";
 "devicemsg_self_deleted" = "Ön törölte a „Mentett üzenetek” csevegést.\n\nℹ️ A „Mentett üzenetek” funkció újbóli használatához hozzon létre egy új csevegést önmagával.";

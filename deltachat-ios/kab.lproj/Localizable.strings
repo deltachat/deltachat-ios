@@ -214,6 +214,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Isen n ubadu";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "Imayl";
 // deprecated
 "new_email" = "Imayl amaynut";
@@ -362,6 +363,7 @@
 "open_url_confirmation" = "Tebɣiḍ ad teldiḍ aseɣwen-a? ";
 // contact list
 "contacts_title" = "Inermisen";
+// deprecated
 "contacts_type_email_above" = "Aru tansa imayl s ufella";
 // chatlist and chat view
 "chat_archived_chats_title" = "Idiwenniyen yettwaɣbren";
@@ -797,6 +799,7 @@
 "messages_are_e2ee" = "Iznan tteddun s wudem n uwgelhen seg yixef ɣer yixef.";
 "chat_protection_enabled_tap_to_learn_more" = "Iznan ttwawgelhen seg yixef ɣer yixef. Sit akken ad tissineḍ ugar.";
 "chat_protection_enabled_explanation" = "Iznan akk yellan deg udiwenni-a ttwawgelhen seg yixef ɣer yixef.\n\nAwgelhen n yixef ɣer yixef yettaǧǧa iznan d usligen gar-ak·am d yecriken n udiwenni. Ula d iqeddacen, isaǧǧawen neɣ imsawaḍen ur zemren ad ten-ɣren.";
+// deprecated
 "invalid_unencrypted_explanation" = "Akken ad tesbeddeḍ awgelhen n yixef ɣer yixef, tzemreḍ ad temlileḍ inermisen s timmad-nsen u ad ḍummeḍ tangalt-nsen QR akken ad ten-id-tesmendeḍ.";
 "learn_more" = "Issin ugar";
 "devicemsg_self_deleted" = "Tekkseḍ adiwenni n \" iznan yettwakelsen \".\n\nℹ️ Akken ad tesqedceḍ tamahilt \" iznan yettwakelsen \", rnu adiwenni amaynut akked yiman-ik·im. ";

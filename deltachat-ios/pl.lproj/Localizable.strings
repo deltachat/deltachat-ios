@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Nazwa kanału";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-mail";
 // deprecated
 "new_email" = "Nowy e-mail";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "Każdy, kto ma ten link, może zobaczyć twój profil i rozpocząć z tobą czat. Udostępniaj go tylko osobom, którym ufasz.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Udostępniaj tylko osobom, które znasz";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Przekaż przez Delta Chat";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Wyślij e-mailem";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Udostępnij przez inną aplikację";
 "invite_friends" = "Zaproś znajomych";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Skontaktuj się ze mną przez Delta Chat:\n%1$@";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "Czy chcesz otworzyć ten link?";
 // contact list
 "contacts_title" = "Kontakty";
+// deprecated
 "contacts_type_email_above" = "Wpisz adres e-mail powyżej";
 // chatlist and chat view
 "chat_archived_chats_title" = "Zarchiwizowane czaty";
@@ -643,6 +651,7 @@
 "add_transport" = "Dodaj serwer przekaźnikowy";
 "remove_transport" = "Usuń serwer przekaźnikowy";
 "edit_transport" = "Edytuj serwer przekaźnikowy";
+// deprecated
 "enforce_e2ee" = "Wymuś szyfrowanie dla wszystkich przekaźników";
 // Hint for the list of relays
 "transport_list_hint" = "Przekaźniki służą do wysyłania i odbierania wiadomości. Korzystanie z więcej niż jednego z nich zapewnia niezawodność połączenia.";
@@ -916,6 +925,7 @@
 "messages_are_e2ee" = "Wiadomości są szyfrowane metodą end-to-end.";
 "chat_protection_enabled_tap_to_learn_more" = "Wiadomości będą szyfrowane metodą end-to-end. Dotknij, aby przeczytać więcej.";
 "chat_protection_enabled_explanation" = "Wszystkie wiadomości w tym czacie są szyfrowane metodą end-to-end.\n\nSzyfrowanie end-to-end zapewnia prywatność wiadomości między tobą a twoimi partnerami czatów. Nawet serwery, dostawcy i pośrednicy nie są w stanie ich odczytać.";
+// deprecated
 "invalid_unencrypted_explanation" = "Aby ustanowić szyfrowanie end-to-end, możesz spotkać się z kontaktami osobiście i zeskanować ich kod QR, żeby ich zweryfikować.";
 "learn_more" = "Czytaj więcej";
 "devicemsg_no_more_unencrypted" = "Aby jeszcze bardziej zwiększyć bezpieczeństwo, Delta Chat nie obsługuje już wysyłania ani odbierania niezaszyfrowanych wiadomości.\n\nJeśli w przeszłości korzystałeś z niezaszyfrowanych czatów, nie zostały one utracone i nadal można je odczytać. Jeśli chcesz w przyszłości nadal wysyłać i odbierać niezaszyfrowane wiadomości e-mail, użyj do tego standardowej aplikacji pocztowej.";

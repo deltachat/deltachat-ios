@@ -200,6 +200,7 @@
 "new_channel" = "تورگه نۊ";
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "نوم تورگه";
+// deprecated
 "email" = "ایمیل";
 // deprecated
 "new_email" = "ایمیل نۊ";

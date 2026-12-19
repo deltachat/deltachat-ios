@@ -19,7 +19,7 @@
 			<key>many</key>
 			<string>Был(а) %d мес. назад</string>
 			<key>other</key>
-			<string>Был(а) %d мес. назад</string>
+			<string>Был %d месяцев назад</string>
 		</dict>
 	</dict>
 	<key>seen_n_years_ago</key>
@@ -39,7 +39,7 @@
 			<key>many</key>
 			<string>Был(а) %d лет назад</string>
 			<key>other</key>
-			<string>Был(а) %d лет назад</string>
+			<string>Был %d лет назад</string>
 		</dict>
 	</dict>
 	<key>call_duration_minutes</key>
@@ -420,6 +420,26 @@
 			<string>%d непрочитанных</string>
 			<key>other</key>
 			<string>%d непрочитанных</string>
+		</dict>
+	</dict>
+	<key>chat_card_shared_chats_and_more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@localized_format_key@</string>
+		<key>localized_format_key</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Вы оба являетесь участниками чатов %1$@ и %2$d </string>
+			<key>few</key>
+			<string>Вы оба являетесь участниками чатов %1$@ и %2$d </string>
+			<key>many</key>
+			<string>Вы оба являетесь участниками чатов %1$@ и %2$d </string>
+			<key>other</key>
+			<string>Вы оба являетесь участниками чатов %1$@ и %2$d других чатов</string>
 		</dict>
 	</dict>
 </dict>

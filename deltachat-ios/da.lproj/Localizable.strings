@@ -213,6 +213,7 @@
 "open_url_confirmation" = "Vil du åbne dette link?";
 // contact list
 "contacts_title" = "Kontakter";
+// deprecated
 "contacts_type_email_above" = "Indtast e-mailadresse ovenover";
 // chatlist and chat view
 "chat_archived_chats_title" = "Arkiverede samtaler";

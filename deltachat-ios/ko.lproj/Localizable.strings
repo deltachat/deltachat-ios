@@ -237,6 +237,7 @@
 "open_url_confirmation" = "이 링크를 여시겠습니까?";
 // contact list
 "contacts_title" = "연락처";
+// deprecated
 "contacts_type_email_above" = "위에 이메일 주소를 입력하세요.";
 // chatlist and chat view
 "chat_archived_chats_title" = "보관된 채팅";

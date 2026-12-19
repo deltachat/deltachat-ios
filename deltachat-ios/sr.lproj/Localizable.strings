@@ -275,6 +275,7 @@
 "open_url_confirmation" = "Да ли желите да отворите ову везу?";
 // contact list
 "contacts_title" = "Контакти";
+// deprecated
 "contacts_type_email_above" = "Унесите е-адресу изнад";
 // chatlist and chat view
 "chat_archived_chats_title" = "Архивирана ћаскања";

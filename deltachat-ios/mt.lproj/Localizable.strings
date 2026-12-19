@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Isem l-istazzjon";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "Email";
 // deprecated
 "new_email" = "Email ġdida";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "Kull min ikollu din il-ħolqa jista\' jiftaħ il-profil tiegħek u jibda taħdita miegħek. Taqsamhiex ma\' dawk li ma tafdahomx.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Taqsamhiex ma\' min ma tafux";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Għaddi b\'Delta Chat";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Ibgħat b\'email";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Aqsam b\'app oħra";
 "invite_friends" = "Stieden lil sħabek";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Ejja nitkellmu fuq Delta Chat:\n%1$@";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "Tixtieq tiftaħ dil-ħolqa?";
 // contact list
 "contacts_title" = "Kuntatti";
+// deprecated
 "contacts_type_email_above" = "Ikteb l-indirizz tal-email hawn fuq";
 // chatlist and chat view
 "chat_archived_chats_title" = "Taħditiet fl-arkivju";
@@ -473,6 +481,8 @@
 // For the "cards" shown atop of chats
 "chat_card_group_explain" = "Kull membru jista\' jżid jew ineħħi l-membri l-oħra.";
 "chat_card_channel_explain" = "Ibgħat stedina biex iżżid membri ġodda.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
 // For one-to-one chats, showing information about groups in common
 "chat_card_no_shared_chats" = "L-ebda taħdita komuni";
 // The placeholder will be replaced by a group name
@@ -641,6 +651,7 @@
 "add_transport" = "Żid messaġġier";
 "remove_transport" = "Neħħi l-messaġġier";
 "edit_transport" = "Ibdel il-messaġġier";
+// deprecated
 "enforce_e2ee" = "Ġiegħel il-kodifika għall-messaġġiera kollha";
 // Hint for the list of relays
 "transport_list_hint" = "Nużaw il-messaġġiera biex tkun tista\' tibgħat u tikseb il-messaġġi. Il-konnessjoni tiegħek tkun iktar stabbli jekk tuża iktar minn messaġġier wieħed.";
@@ -748,6 +759,121 @@
 "pref_backup" = "Kopji maħżuna";
 "pref_backup_explain" = "Aħżen kopja tat-taħdidiet fuq ħażna barranija";
 "pref_backup_export_explain" = "Kopja maħżuna tgħinek tinstalla l-app mill-ġdid fuq dat-tagħmir jew fuq tagħmir ieħor.\n\nIl-kopja maħżuna se jkun fiha l-messaġġi, il-kuntatti u t-taħditiet kollha u l-għażliet tal-Autocrypt minn tarf għall-ieħor tiegħek. Qiegħed il-fajl tal-kopja maħżuna f\'post sigur jew ħassru mill-iktar fis.";
+"pref_backup_export_this" = "Oħroġ kopja ta\' dal-profil";
+// the placeholder will be replaced by the number of profiles to export; the number is always larger than 1
+"pref_backup_export_all" = "Oħroġ kopja ta\' dal-għadd ta\' profili: %1$d";
+// deprecated, use pref_backup_export_this instead
+"pref_backup_export_start_button" = "Ibda aħżen il-kopja";
+"pref_backup_written_to_x" = "Il-kopja maħżuna ntrefgħet hawn: %1$@.";
+// No need to translate "Wallpaper" literally. Chose what is common in your language for a "Wallpaper" or a "Background". Avoid adding the term "image" here, as the "Wallpaper" may also be just a single color.
+"pref_background" = "Wallpaper";
+"pref_background_btn_default" = "Uża l-istampa standard";
+"pref_background_btn_gallery" = "Agħżel mill-gallerija";
+// No need to be literal here, you can also use "Use Multiple Devices", "Support Multiple Devices" or other fitting terms. However, it should fit to the wording or your language at https://delta.chat/help
+"pref_multidevice" = "Modalità \"Għadd ta\' tagħmir\"";
+"pref_multidevice_explain" = "Issinkronizza l-messaġġi mat-tagħmir tiegħek l-ieħor. Tinxtegħel waħidha malli żżid it-tieni tagħmir";
+"pref_multidevice_change_warn" = "Għandek tixgħel il-Modalità \"Għadd ta\' tagħmir\" meta tuża l-istess profil fuq iktar minn tagħmir wieħed. Titfix dil-għażla jekk ma neħħejtx dal-profil mit-tagħmir l-ieħor kollu.\n\nSe titlef il-messaġġi u se tħabbat wiċċek ma\' problemi oħra jekk titfi l-Modalità \"Għadd ta\' tagħmir\" int u tuża l-profil fuq iktar minn tagħmir wieħed.";
+// deprecated, use "All"
+"pref_show_emails_all" = "Kollha";
+"pref_experimental_features" = "Esperimenti";
+"pref_experimental_features_explain" = "Dal-faċilitajiet jafu ma jaħdmux kif suppost u nistgħu nibdluhom u nneħħuhom";
+"pref_on_demand_location_streaming" = "Xandir tal-post fejn jinsab it-tagħmir";
+"pref_background_default" = "Stampa standard";
+"pref_background_default_color" = "Lewn standard";
+"pref_background_custom_image" = "Stampa personalizzata";
+"pref_background_custom_color" = "Lewn personalizzat";
+"export_aborted" = "Il-ħruġ tal-kopja ntemm bikri.";
+"auto_download_messages" = "Niżżel il-messaġġi awtomatikament";
+// "All" as an option for "Auto-Download Messages", meaning that "all messages will be downloaded"
+"all" = "Kollha";
+// %1$s will be replaced by a human-readable number of bytes, eg. 32 KiB, 1 MiB
+"up_to_x" = "Mhux iktar minn %1$@";
+"up_to_x_most_worse_quality_images" = "Mhux iktar minn %1$@, l-agħar kwalità tal-istampi";
+"up_to_x_most_balanced_quality_images" = "Mhux iktar minn %1$@, kwalità tal-istampi iktar bilanċjata";
+"download_failed" = "Il-fajl ma niżilx";
+"profile_image_select" = "Agħżel ritratt tal-profil";
+"select_your_new_profile_image" = "Agħżel ritratt tal-profil ġdid";
+"profile_image_delete" = "Ħassar ir-ritratt tal-profil";
+"pref_show_tray_icon" = "Uri l-ikona tal-qiegħ";
+"pref_edit_profile" = "Ibdel il-profil";
+"send_stats_to_devs" = "Ibgħat it-tagħrif lill-iżviluppaturi ta\' Delta Chat";
+"stats_device_message" = "Tixtieq, darba fil-ġimgħa, taqsam in-numri anonimi ta\' kif tuża l-app biex tgħin ittejjeb Delta Chat u tgħina nitgħallmu iktar?\n\n👉 Agħfas hawn… 👈";
+"stats_confirmation_dialog" = "Tixtieq, darba fil-ġimgħa, taqsam in-numri anonimi ta\' kif tuża l-app biex tgħin ittejjeb Delta Chat u tgħina nitgħallmu iktar?";
+"stats_thanks" = "Niżżuk ħajr! Jekk tixtieq tista\' titfi l-bgħit minn \"Għażliet -> Iktar għażliet\".\n\nBilħaqq, għandek ħames minuti biex tieħu sehem fi studju xjentifiku dwar is-sigurtà ta\' Delta Chat?";
+"stats_disable_dialog" = "Diġà qed tibgħat it-tagħrif ta\' kif tuża l-app.\n\nTixtieq titfi l-bgħit?";
+"disable" = "Itfi";
+"stats_keep_sending" = "Kompli ibgħat";
+"stats_msg_body" = "Dil-hemża fiha t-tagħrif anonimu ta\' kif tuża l-app u dat-tagħrif jgħinna ntejbu Delta Chat. Għal iktar tagħrif żur https://delta.chat/help#statssending. Grazzi!";
+// Emoji picker and categories
+"emoji_search_results" = "Ir-riżultati tat-tiftix";
+"emoji_not_found" = "Ma sibna l-ebda wiċċinu";
+"emoji_recent" = "Użajthom dal-aħħar";
+"emoji_people" = "Nies u l-bqija tal-ġisem";
+"emoji_nature" = "Bhejjem u natura";
+"emoji_foods" = "Ikel u xorb";
+"emoji_activity" = "Eżerċizzju";
+"emoji_places" = "Vjaġġi u postijiet";
+"emoji_objects" = "Ħwejjeġ";
+"emoji_symbols" = "Simboli";
+"emoji_flags" = "Bnadar";
+// Reactions
+"reactions" = "Reazzjonijiet";
+// Verb, the action of adding a "Reaction" to a message. Used eg. in context menus, similar to "Reply" or "Forward"
+"react" = "Żid reazzjoni";
+// %1$s will be replaced by an emoji. %2$s will be replaced by message summary (the summary is often long and whole string gets truncated; words after %2$s will often not being visible). Eg. 'You reacted 👍 to "Found my suitcase"'. Use less than 20 characters, otherwise the string will be truncated too soon and too few information are shown. Do not try to translate "reacted to" too strict. Depending on the language, "added 👍 to" or "gave 👍 to" or just "👍 to" may be shorter and/or clearer and work as well.
+"reaction_by_you" = "Żid ir-reazzjoni %1$@ ma\' \"%2$@\"";
+// %1$s will be replaced a name. %2$s will be replaced by an emoji. %3$s will be replaced by message summary (the summary is often long and whole string gets truncated; words after %3$s will often not being visible). Eg. 'Alice reacted 👍 to "Nice photos"'. Use less than 20 characters, otherwise the string will be truncated too soon and too few information are shown. Do not try to translate "reacted to" too strict. Depending on the language, "added 👍 to" or "gave 👍 to" or just "👍 to" may be shorter and/or clearer work as well.
+"reaction_by_other" = "%1$@ żied/et ir-reazzjoni %2$@ ma\' \"%3$@\" ";
+// automatically delete message
+"delete_old_messages" = "Ħassar il-messaġġi l-qodma";
+"autodel_device_title" = "Ħassar il-messaġġi mit-tagħmir";
+// %1$d will be replaced by the number of messages, you can assume plural/lots here. %2$s will be replaced by a timespan option.
+"autodel_device_ask" = "Tixtieq tħassar dal-għadd ta\' messaġġi issa: %1$d u l-messaġġi l-ġodda li tikseb fi żmien \"%2$@\" fil-ġejjieni?\n\n• Fosthom hemm il-fajls tal-midja kollha\n\n• Il-messaġġi se jitħassru anki jekk ma tkunx qrajthom\n\n•  Il-\"Messaġġi merfugħa\" se jinqabżu u mhux se jitħassru";
+"autodel_confirm" = "Fhimt, ħassar dal-messaġġi kollha";
+// "At once" in the meaning of "Immediately", without any intervening time.
+"autodel_at_once" = "Minnufih wara li jinżel il-fajl";
+"after_5_minutes" = "Wara ħames minuti";
+"autodel_after_1_hour" = "Wara siegħa";
+"autodel_after_1_day" = "Wara jum";
+"autodel_after_1_week" = "Wara ġimgħa";
+"after_5_weeks" = "Wara ħames ġimgħat";
+"autodel_after_1_year" = "Wara sena";
+// system messages
+"systemmsg_subject_for_new_contact" = "Messaġġ mingħand %1$@";
+"systemmsg_failed_sending_to" = "Ma stajniex nibagħtu l-messaġġ lil %1$@.";
+// %1$s will be replaced by the old group name, %2$s will be replaced by the new group name
+"group_name_changed_by_you" = "Bdilt isem il-grupp minn \"%1$@\" għal \"%2$@\".";
+// %1$s will be replaced by the old group name, %2$s will be replaced by the new group name, %3$s will be replaced by name and address of the contact who did the action.
+"group_name_changed_by_other" = "Isem il-grupp inbidel minn %3$@ minn \"%1$@\" għal \"%2$@\".";
+// %1$s will be replaced by the old channel name, %2$s will be replaced by the new channel name
+"channel_name_changed" = "Isem l-istazzjon inbidel minn \"%1$@\" għal \"%2$@\".";
+"group_image_changed_by_you" = "Bdilt l-istampa tal-grupp.";
+// %1$s will be replaced by name of the contact who did the action
+"group_image_changed_by_other" = "L-istampa tal-grupp inbidel minn %1$@.";
+"channel_image_changed" = "Inbidlet l-istampa tal-istazzjon";
+"chat_description_changed_by_you" = "Bdilt id-deskrizzjoni tat-taħdita.";
+// %1$s will be replaced by name of the contact who did the action
+"chat_description_changed_by_other" = "Id-deskrizzjoni tat-taħdita nbidlet minn %1$@.";
+// %1$s will be replaced by name of the contact added to the group
+"member_x_added" = "Il-membru \"%1$@\" inkiteb mal-grupp.";
+"member_you_added" = "Xi ħadd kitbek.";
+// %1$s will be replaced by name of the contact added to the group
+"add_member_by_you" = "Ktibt lill-membru %1$@.";
+// %1$s will be replaced by name of the contact added to the group, %2$s will be replaced by name of the contact who did the action
+"add_member_by_other" = "Il-membru \"%1$@\" nkiteb mal-grupp minn %2$@.";
+// %1$s will be replaced by name of the contact who did the action
+"add_you_by_other" = "Il-membru \"%1$@\" kitbek mal-grupp.";
+// %1$s will be replaced by name of the contact removed from the group
+"remove_member_by_you" = "Neħħejt lill-membru \"%1$@\".";
+// %1$s will be replaced by name of the contact removed from the group, %2$s will be replaced by name of the contact who did the action
+"remove_member_by_other" = "Il-membru \"%1$@\" tneħħa minn %2$@.";
+// %1$s will be replaced by name of the contact who did the action
+"remove_you_by_other" = "Tneħħejt minn \"%1$@\".";
+// %1$s will be replaced by name of the contact removed from the group; this string is used when it's unclear who did the action
+"member_x_removed" = "Il-membru %1$@ tneħħa.";
+"member_you_removed" = "Neħħewk.";
+// "left" in the meaning of "exited".
+"group_left_by_you" = "Ħallejt il-grupp.";
 // "left" in the meaning of "exited".
 "channel_left_by_you" = "Ħallejt l-istazzjon.";
 "you_joined_the_channel" = "Inktibt mal-istazzjon.";
@@ -762,12 +888,47 @@
 "ephemeral_timer_disabled_by_you" = "Tfejt l-arloġġ tal-messaġġi li jixparixxu.";
 // %1$s will be replaced by name of the contact
 "ephemeral_timer_disabled_by_other" = "L-utent \"%1$@\" tefa l-arloġġ tal-messaġġi li jisparixxu.";
+// %1$s will be replaced by the number of seconds (always >1) the timer is set to
+"ephemeral_timer_seconds_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal għal-għadd ta\' sekondi: %1$@";
+// %1$s will be replaced by the number of seconds (always >1) the timer is set to, %2$s will be replaced by name of the contact
+"ephemeral_timer_seconds_by_other" = "%2$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal għal-għadd ta\' sekondi: %1$@.";
+"ephemeral_timer_1_hour_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal siegħa.";
+// %1$s will be replaced by name of the contact
+"ephemeral_timer_1_hour_by_other" = "%1$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal siegħa.";
+"ephemeral_timer_1_day_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal jum.";
+// %1$s will be replaced by name of the contact
+"ephemeral_timer_1_day_by_other" = "%1$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal jum.";
+"ephemeral_timer_1_week_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal ġimgħa.";
+// %1$s will be replaced by name of the contact
+"ephemeral_timer_1_week_by_other" = "%1$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal ġimgħa.";
+"ephemeral_timer_1_year_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal sena.";
+// %1$s will be replaced by name of the contact
+"ephemeral_timer_1_year_by_other" = "%1$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal sena.";
+// %1$s will be replaced by the number of minutes (always >1) the timer is set to
+"ephemeral_timer_minutes_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' minuti: %1$@.";
+// %1$s will be replaced by the number of minutes (always >1) the timer is set to, %2$s will be replaced by name of the contact
+"ephemeral_timer_minutes_by_other" = "%2$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' minuti: %1$@.";
+// %1$s will be replaced by the number of hours (always >1) the timer is set to
+"ephemeral_timer_hours_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' sigħat: %1$@.";
+// %1$s will be replaced by the number of hours (always >1) the timer is set to, %2$s will be replaced by name of the contact
+"ephemeral_timer_hours_by_other" = "%2$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' sigħat: %1$@.";
+// %1$s will be replaced by the number of days (always >1) the timer is set to
+"ephemeral_timer_days_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' jiem: %1$@.";
+// %1$s will be replaced by the number of days (always >1) the timer is set to, %2$s will be replaced by name of the contact
+"ephemeral_timer_days_by_other" = "%2$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' jiem: %1$@.";
+// %1$s will be replaced by the number of weeks (always >1) the timer is set to
+"ephemeral_timer_weeks_by_you" = "Qgħedt l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' ġimgħat: %1$@.";
+// %1$s will be replaced by the number of weeks (always >1) the timer is set to, %2$s will be replaced by name of the contact
+"ephemeral_timer_weeks_by_other" = "%2$@ qegħed/qegħdet l-arloġġ tal-messaġġi li jisparixxu għal dal-għadd ta\' ġimgħat: %1$@.";
 // deprecated
 "chat_unencrypted_explanation" = "Il-messaġġi f\'dit-taħdita juża l-emails klassiċi u mhux kodifikati minn tarf għall-ieħor.";
 "messages_are_e2ee" = "Il-messaġġi kodifikati minn tarf għall-ieħor.";
 "chat_protection_enabled_tap_to_learn_more" = "Il-messaġġi kodifikati minn tarf għall-ieħor. Agħfas biex issir taf iktar.";
 "chat_protection_enabled_explanation" = "Kull messaġġ f\'dit-taħdita kodifikat minn tarf għall-ieħor.\n\nIl-kodifikazzjoni minn tarf għall-ieħor tiżgura li l-messaġġi bejnek u bejn sħabek jinżammu privati. Is-servers, l-operaturi u l-messaġġiera ma jistgħux jaqrawhom.";
+// deprecated
+"invalid_unencrypted_explanation" = "Biex toħloq il-kodifikazzjoni minn tarf għall-ieħor, tista\' tiltaqa\' mal-kuntatti wiċċ imb wiċċ u taqra l-kodiċi QR tagħhom biex tintroduċihom lil Delta Chat.";
 "learn_more" = "Sir af iktar";
+"devicemsg_no_more_unencrypted" = "Delta Chat m\'għadhiex tħallik tibgħat u tikseb il-messaġġi mhux kodifikati biex tkompli żżid is-sigurtà.\n\nJekk fl-imgħoddi kont qed tuża t-taħditiet mhux kodifikati, mhux se titlifhom u se tkompli tkun tista\' taqrahom. Fil-ġejjieni uża app tal-email komuni biex tkun tista\' tkompli tibgħat u tikseb l-emails mhux kodifikati.";
 "devicemsg_self_deleted" = "Ħassar it-taħdita \"Messaġġi merfugħa\".\n\nℹ️ Oħloq taħdita miegħek innifsek biex terġa\' tuża l-faċilità \"Messaġġi merfugħa\".";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Milli jidher id-data jew il-ħin tat-tagħmir tiegħek mhux tajbin (%1$@).\n\nSewwi l-arloġġ ⏰🔧 biex tiżgura li l-messaġġi jaslulek kif suppost.";
@@ -786,11 +947,15 @@
 "qrscan_contains_text" = "Il-kitba li slitna mill-kodiċi QR:\n\n%1$@";
 "qrscan_contains_url" = "L-indirizz li slitna mill-kodiċi QR:\n\n%1$@";
 "withdraw_verifycontact_explain" = "Ħaddieħor jista\' jaqra dal-kodiċi QR biex jiktiblek.\n\nTista\' tibdlu biex il-kodiċi QR jew il-ħolqa tal-istedina li qed jintużaw għalik bħalissa ma jibqgħux jaħdmu.";
+"withdraw_verifygroup_explain" = "Ħaddieħor jista\' jaqra l-kodiċi QR biex jinkiteb mal-grupp \"%1$@\".\n\nTista\' tibdlu biex il-kodiċi QR jew il-ħolqa tal-istedina li qed tuża bħalissa ma tkomplix taħdem.";
+"withdraw_joinbroadcast_explain" = "Ħaddieħor jista\' jaqra l-kodiċi QR biex jinkiteb mal-istazzjon \"%1$@\".\n\nTista\' tibdlu biex il-kodiċi QR jew il-ħolqa tal-istedina li qed tuża bħalissa ma tkomplix taħdem.";
 "withdraw_qr_code" = "Ibdel il-kodiċi QR";
 "revive_verifycontact_explain" = "Dal-kodiċi QR m\'għadux jaħdem għax inbidel.";
 "revive_qr_code" = "Ixgħel il-kodiċi QR";
 "qrshow_title" = "Il-kodiċi QR tal-istedina";
 "qrshow_x_joining" = "Ingħaqad l-utent %1$@.";
+"qrshow_x_verified" = "Inġieb f\'Delta Chat minn %1$@.";
+"qrshow_x_has_joined_group" = "Il-membru \"%1$@\" inkiteb mal-grupp.";
 "qrshow_join_group_title" = "Il-kodiċi QR tal-istedina";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the group name, eg. "Scan to join group \"Testing group\""
 "qrshow_join_group_hint" = "Aqrah biex tingħaqad mal-grupp \"%1$@\"";
@@ -798,6 +963,8 @@
 "qrshow_join_contact_title" = "Il-kodiċi QR tal-istedina";
 // This text is shown inside the "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to chat with Alice"
 "qrshow_join_contact_hint" = "Aqrah biex titħaddet ma\' %1$@";
+// Shown below the QR code, followed by the button "Share Invite Link". Stay short. Not being able to scan a QR code is not an error, so make sure this does not sound like a failed attempt; it may also mean the other person has no camera or is not nearby. No need to translate word by word - "Can't scan?" would also be sufficient. By the title and the QR code there is a lot of context to the user already
+"qrshow_cant_scan_code" = "Ma tistax taqra l-kodiċi?";
 "set_name_and_avatar_explain" = "Qiegħed isem li l-kuntatti tiegħek se jagħrfuh. Tista\' tqiegħed ritratt tal-profil ukoll.";
 "please_enter_name" = "Jekk jogħġbok ikteb isem.";
 "qraccount_qr_code_cannot_be_used" = "Ma tistax tuża l-kodiċi QR li qrajt biex toħloq profil ġdid.";
@@ -810,6 +977,7 @@
 // placeholder will be replaced by the name of the inviter.
 "secure_join_replies" = "Għandek tweġiba mingħand %1$@, qed tistenna biex tiżdied mal-grupp…";
 "secure_join_wait" = "Qed jaqbad, jekk jogħġbok stenna…";
+"contact_verified" = "Inġieb f\'Delta Chat minn %1$@.";
 "contact_blocked" = "Imblukkajt lill-kuntatt";
 "mailto_dialog_header_select_chat" = "Agħżel it-taħdita fejn tixtieq tibgħat il-messaġġ";
 // first placeholder is the name of the chat

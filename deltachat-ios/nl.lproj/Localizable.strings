@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Kanaalnaam";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-mail";
 // deprecated
 "new_email" = "Nieuwe e-mail";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "Iedereen die deze link ontvangt kan je profiel bekijken en een gesprek met je starten. Deel hem daarom alleen met mensen die je vertrouwt.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Alleen delen met personen die je kent";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Doorsturen via Delta Chat";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Versturen via e-mail";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Delen met andere apps";
 "invite_friends" = "Vrienden uitnodigen";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Neem contact met me op via Delta Chat:\n%1$@";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "Weet je zeker dat je deze link wilt openen?";
 // contact list
 "contacts_title" = "Contactpersonen";
+// deprecated
 "contacts_type_email_above" = "Typ hierboven het e-mailadres";
 // chatlist and chat view
 "chat_archived_chats_title" = "Gearchiveerde gesprekken";
@@ -643,6 +651,7 @@
 "add_transport" = "Server toevoegen";
 "remove_transport" = "Server verwijderen";
 "edit_transport" = "Server bewerken";
+// deprecated
 "enforce_e2ee" = "Versleuteling afdwingen op alle relays";
 // Hint for the list of relays
 "transport_list_hint" = "Relays worden gebruikt voor het versturen en ontvangen van berichten. Door meer dan een relay toe te voegen, zorg je voor een stabielere verbinding.";
@@ -916,6 +925,7 @@
 "messages_are_e2ee" = "Berichten zijn van eind-tot-eindversleuteling voorzien.";
 "chat_protection_enabled_tap_to_learn_more" = "Berichten zijn gegarandeerd van eind-tot-eindversleuteling voorzien. Druk hier voor meer informatie.";
 "chat_protection_enabled_explanation" = "Alle berichten in dit gesprek zijn gegarandeerd van eind-tot-eindversleuteling voorzien.\n\nMet behulp van deze versleuteling blijven berichten tussen jou en je gesprekspartners geheim - zelfs je e-mailprovider kan ze niet uitlezen.";
+// deprecated
 "invalid_unencrypted_explanation" = "Spreek met elkaar af en scan elkaars QR-code om eind-tot-eindversleuteling op te zetten.";
 "learn_more" = "Meer informatie";
 "devicemsg_no_more_unencrypted" = "De beveiliging is verder opgeschroefd: vanaf nu ondersteunt Delta Chat geen onversleutelde berichten meer.\n\nAls je in het verleden onversleutelde gesprekken hebt gevoerd, blijven die bewaard, maar alleen om terug te lezen. Maak gebruik van een zelfstandige e-mailapp om onversleutelde berichten te blijven ontvangen en versturen.";

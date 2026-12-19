@@ -211,6 +211,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Kanalnamn";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "E-post";
 // deprecated
 "new_email" = "Ny e-post";
@@ -354,6 +355,7 @@
 "open_url_confirmation" = "Vill du öppna denna länk?";
 // contact list
 "contacts_title" = "Kontakter";
+// deprecated
 "contacts_type_email_above" = "Skriv in e-postadressen ovan";
 // chatlist and chat view
 "chat_archived_chats_title" = "Arkiverade chattar";
@@ -788,6 +790,7 @@
 "chat_unencrypted_explanation" = "Meddelanden i denna chatt använder klassisk e-post och är inte totalsträckskrypterade.";
 "chat_protection_enabled_tap_to_learn_more" = "Meddelanden är garanterat totalsträckskrypterade från och med nu. Tryck för att få veta mer.";
 "chat_protection_enabled_explanation" = "Det är nu garanterat att alla meddelanden i den här chatten är totalsträckskrypterade.\n\nTotalsträckskryptering håller meddelanden privata mellan dig och dina chattpartners. Inte ens din e-postleverantör kan läsa dem.";
+// deprecated
 "invalid_unencrypted_explanation" = "För att skapa totalsträckskryptering kan du träffa kontakter personligen och skanna deras QR-kod för att introducera dem.";
 "learn_more" = "Lär dig mer";
 "devicemsg_self_deleted" = "Du har tagit bort chatten \"Sparade meddelanden\".\n\nℹ️ Om du vill använda funktionen \"Sparade meddelanden\" igen skapar du en ny chatt med dig själv.";

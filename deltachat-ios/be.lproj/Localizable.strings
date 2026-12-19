@@ -59,7 +59,7 @@
 "save" = "Захаваць";
 "chat" = "Чат";
 "media" = "Медыяфайлы";
-"apps_and_media" = "Праграмы і медыяфайлы";
+"apps_and_media" = "Медыяфайлы і праграмы";
 "profile" = "Профіль";
 "main_menu" = "Галоўнае меню";
 "start_chat" = "Напісаць";
@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Назва канала";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "Электронная пошта";
 // deprecated
 "new_email" = "Новы ліст";
@@ -285,6 +286,12 @@
 "share_invite_link_explain" = "Кожны, хто мае гэтую спасылку, зможа паглядзець ваш профіль і напісаць вам. Абагульвайце яе толькі з тымі, каму давяраеце.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Абагульвайце яе толькі з тымі, каго ведаеце";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Пераслаць праз Delta Chat";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Даслаць па эл. пошце";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Абагуліць праз іншыя праграмы";
 "invite_friends" = "Запрасіць сяброў";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Напішыце мне ў Delta Chat:\n%1$@";
@@ -302,7 +309,7 @@
 "menu_export_attachment" = "Экспартаваць далучаны файл";
 "menu_export_attachments" = "Экспартаваць далучаныя файлы";
 "menu_all_media" = "Усе медыяфайлы";
-"all_apps_and_media" = "Усе праграмы і медыяфайлы";
+"all_apps_and_media" = "Усе медыяфайлы і праграмы";
 // Command to jump to the original message corresponding to a gallery image or document
 "show_in_chat" = "Паказаць у чаце";
 "show_app_in_chat" = "Паказаць праграму ў чаце";
@@ -438,6 +445,7 @@
 "open_url_confirmation" = "Адкрыць гэтую спасылку?";
 // contact list
 "contacts_title" = "Кантакты";
+// deprecated
 "contacts_type_email_above" = "Увядзіце адрас электроннай пошты вышэй";
 // chatlist and chat view
 "chat_archived_chats_title" = "Чаты ў архіве";
@@ -473,6 +481,8 @@
 // For the "cards" shown atop of chats
 "chat_card_group_explain" = "Усе ўдзельнікі могуць дадаваць і выдаляць іншых.";
 "chat_card_channel_explain" = "Дадавайце ўдзельнікаў, дасылаючы ім запрашальную спасылку.";
+// %1$s is "Group" or "Channel", %2$s is the number of members/subscribers, for example "3 members"
+"chat_card_subtitle" = "%1$@ · %2$@";
 // For one-to-one chats, showing information about groups in common
 "chat_card_no_shared_chats" = "Няма агульных чатаў";
 // The placeholder will be replaced by a group name
@@ -641,6 +651,7 @@
 "add_transport" = "Дадаць прамежкавы сервер";
 "remove_transport" = "Выдаліць прамежкавы сервер";
 "edit_transport" = "Рэдагаваць прамежкавы сервер";
+// deprecated
 "enforce_e2ee" = "Прымусова ўключыць шыфраванне для ўсіх прамежкавых сервераў";
 // Hint for the list of relays
 "transport_list_hint" = "Прамежкавыя серверы выкарыстоўваюцца для адпраўкі і атрымання паведамленняў. Калі вы будзеце мець больш за адзін сервер, то злучэнне будзе больш надзейным.";
@@ -914,8 +925,10 @@
 "messages_are_e2ee" = "Паведамленні зашыфраваныя.";
 "chat_protection_enabled_tap_to_learn_more" = "Паведамленні зашыфраваныя. Націсніце, каб даведацца больш.";
 "chat_protection_enabled_explanation" = "Усе паведамленні ў гэтым чаце зашыфраваныя.\n\nСкразное шыфраванне захоўвае паведамленні паміж вамі і вашымі суразмоўцамі прыватнымі. Нават серверы або пастаўшчыкі не могуць прачытаць іх.";
+// deprecated
 "invalid_unencrypted_explanation" = "Каб устанавіць скразное шыфраванне, вы можаце сустрэцца з кантактамі асабіста і адсканаваць іхны QR-код, каб спраўдзіць іхныя асобы.";
 "learn_more" = "Даведацца больш";
+"devicemsg_no_more_unencrypted" = "Каб палепшыць бяспеку ў далейшым, Delta Chat больш не падтрымлівае адпраўку і атрыманне незашыфраваных паведамленняў.\n\nКалі вы карысталіся незашыфраванымі чатамі раней, яны не знікнуць і іх можна будзе чытаць. Каб адпраўляць і атрымліваць незашыфраваныя электронныя лісты ў будучыні, выкарыстоўвайце звычайную праграму для працы з электроннай поштай.";
 "devicemsg_self_deleted" = "Вы выдалілі чат «Захаваныя паведамленні».\n\nℹ️ Каб выкарыстоўваць функцыю «Захаваныя паведамленні» зноў, стварыце новы чат з сабою.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Дата ці час на вашай прыладзе, здаецца, памылковыя (%1$@).\n\nНаладзьце ваш гадзіннік ⏰🔧, каб забяспечыць правільнае атрыманне паведамленняў.";

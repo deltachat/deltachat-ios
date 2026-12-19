@@ -259,6 +259,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Kanalaren izena";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "Posta elektronikoa";
 // deprecated
 "new_email" = "Posta elektroniko berria";
@@ -436,6 +437,7 @@
 "open_url_confirmation" = "Esteka hau ireki nahi duzu?";
 // contact list
 "contacts_title" = "Kontaktuak";
+// deprecated
 "contacts_type_email_above" = "Idatzi e-mail helbidea goian";
 // chatlist and chat view
 "chat_archived_chats_title" = "Artxibatutako txatak";
@@ -629,6 +631,7 @@
 "add_transport" = "Gehitu errelea";
 "remove_transport" = "Ezabatu errelea";
 "edit_transport" = "Editatu errelea";
+// deprecated
 "enforce_e2ee" = "Behartu zifraketa errele guztietarako";
 // Hint for the list of relays
 "transport_list_hint" = "Erreleak mezuak bidaltzeko eta jasotzeko erabiltzen dira. Bat baino gehiago izateak zure konexioa fidagarria izatea bermatzen du.";
@@ -901,6 +904,7 @@
 "messages_are_e2ee" = "Mezuak muturretik muturrera zifratuta daude.";
 "chat_protection_enabled_tap_to_learn_more" = "Mezuak muturretik muturrera zifratuta daude. Sakatu gehiago jakiteko.";
 "chat_protection_enabled_explanation" = "Txat honetako mezu guztiak muturretik muturrera zifratuta daude.\n\nMuturretik muturrera zifratzeak mezuak pribatu mantentzen ditu zure eta zure txat kideen artean. Zerbitzariek, hornitzaileek edo erreleek ere ezin dituzte irakurri.";
+// deprecated
 "invalid_unencrypted_explanation" = "Muturretik muturrera zifratzeko, kontaktuekin aurrez aurre elkartu zaitezke eta haien QR kodea eskaneatu dezakezu elkar egiaztatzeko.";
 "learn_more" = "Ikasi gehiago";
 "devicemsg_self_deleted" = "\"Gordetako mezuak\" txata ezabatu duzu.\n\nℹ️ \"Gordetako mezuak\" funtzioa berriro erabiltzeko, sortu txat berri bat zure buruarekin.";

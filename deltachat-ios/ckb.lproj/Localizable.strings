@@ -193,6 +193,7 @@
 "open_url_confirmation" = "دەتەوێت ئەم بەستەرە بکەیتەوە؟";
 // contact list
 "contacts_title" = "بەردەنگەکان";
+// deprecated
 "contacts_type_email_above" = "ئیمەیلەکە لە سەرەوە بنووسە";
 // chatlist and chat view
 "chat_archived_chats_title" = "وتووێژە ئەرشیڤکراوەکان";

@@ -256,6 +256,7 @@
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "channel_name" = "Emër Kanali";
 // The number of times a message is shown in channels. Use what other messengers are using here, smth. as "N-times seen" or "1 Aufruf" (german) work as well, where "1 impression" or "1 hit" may sound too formal and may be more marketing slang.
+// deprecated
 "email" = "Email";
 // deprecated
 "new_email" = "Email i Ri";
@@ -282,6 +283,12 @@
 "share_invite_link_explain" = "Cilido me këtë lidhje mund të shohë profilin tuaj dhe të nisë një fjalosje me ju. Jepuani vetëm personave që u zini besë.";
 // Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam
 "share_invite_link_hint" = "Jepuani vetëm atyre që njihni";
+// Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to
+"forward_via_deltachat" = "Përcille përmes Delta Chat-i";
+// Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text
+"send_via_email" = "Dërgoje me Email";
+// Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS
+"share_via_other_apps" = "Ndajeni përmes Aplikacionesh të Tjerë";
 "invite_friends" = "Ftoni Shokë";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
 "invite_friends_text" = "Lidhuni me mua në Delta Chat:\n%1$@";
@@ -435,6 +442,7 @@
 "open_url_confirmation" = "Doni të hapet kjo lidhje?";
 // contact list
 "contacts_title" = "Kontakte";
+// deprecated
 "contacts_type_email_above" = "Shtypni më sipër adresën email";
 // chatlist and chat view
 "chat_archived_chats_title" = "Fjalosje të Arkivuara";
@@ -640,6 +648,7 @@
 "add_transport" = "Shtoni Rele";
 "remove_transport" = "Hiqni Rele";
 "edit_transport" = "Përpunoni Rele";
+// deprecated
 "enforce_e2ee" = "Detyro Fshehtëzim për Krejt Reletë";
 // Hint for the list of relays
 "transport_list_hint" = "Reletë përdoren për të dërguar dhe marrë mesazhe. Pasja e më shumë se një të tille e mban lidhjen tuaj të qëndrueshme.";
@@ -913,6 +922,7 @@
 "messages_are_e2ee" = "Mesazhet janë të fshehtëzuara skaj-më-skaj";
 "chat_protection_enabled_tap_to_learn_more" = "Mesazhet fshehtëzohen skaj-më-skaj. Prekeni, që të mësoni më tepër.";
 "chat_protection_enabled_explanation" = "Krejt mesazhet në këtë fjalosje janë të fshehtëzuar skaj-më-skaj.\n\nFshehtëzimi skaj-më-skaj i mban private mesazhet mes jush dhe partnerëve tuaj të fjalosjes. Ato s’mund t’i lexojnë as shërbyesit, shërbime apo reletë.";
+// deprecated
 "invalid_unencrypted_explanation" = "Për të vendosur fshehtëzim skaj-më-skaj, mund të takoheni personalisht me kontaktet dhe të skanoni kodin e tyre QR, për t’i pranuar.";
 "learn_more" = "Mësoni Më Tepër";
 "devicemsg_no_more_unencrypted" = "Që të përmirësohet më tej siguria, Delta Chat-i s’mbulon më dërgim dhe marrje mesazhesh të pafshehtëzuar.\n\nNëse përdornit fjalosje të pafshehtëzuara në të kaluarën, ato s’kanë humbur dhe mbesin të lexueshme. Që të vazhdoni të dërgoni dhe merrni email të pafshehtëzuar në të ardhmen, përdorni një aplikacion të zakonshëm email-i.";
