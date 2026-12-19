@@ -1,6 +1,6 @@
 # Delta Chat iOS Changelog
 
-## Unreleased
+## v2.72.0 Testflight
 
 - Onboarding: Easier scanning of invitations; relay lists are no longer needed
   as onboarding is decentralized by default now and relay invites are easy to scan
