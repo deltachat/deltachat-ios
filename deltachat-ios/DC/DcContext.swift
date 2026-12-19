@@ -348,7 +348,7 @@ public class DcContext {
     }
 
     public func createQRSVG(for payload: String) -> String? {
-        guard let cString = dc_create_qr_svg(payload) else { return nil }
+        guard let cString = dc_create_qr_svg(contextPointer, payload) else { return nil }
         defer { dc_str_unref(cString) }
         return String(cString: cString)
     }

@@ -1223,7 +1223,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
                 let recentlySeen = DcUtils.showRecentlySeen(context: dcContext, chat: dcChat)
                 titleView.initialsBadge.setRecentlySeen(recentlySeen)
 
-                if !dcChat.isMultiUser && dcChat.canSend, let dcContact, dcContact.isKeyContact {
+                if !dcChat.isMultiUser && dcChat.canSend {
                     rightBarButtonItems.append(callButton)
                 }
             }
