@@ -7,6 +7,7 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
     public lazy var webView: WKWebView = {
         let view = WKWebView(frame: .zero, configuration: configuration)
         view.navigationDelegate = self
+        view.isOpaque = false
         return view
     }()
 
@@ -78,6 +79,10 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
         decisionHandler(.allow)
     }
 
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        webView.isOpaque = true
+    }
+
     // MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -89,10 +94,6 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
         }
         keyboardManager?.on(event: .didHide, do: recalculateContentInset)
         keyboardManager?.on(event: .didShow, do: recalculateContentInset)
-    }
-
-    override func viewDidDisappear(_ animated: Bool) {
-        keyboardManager = nil
     }
 
     // MARK: - setup + configuration
