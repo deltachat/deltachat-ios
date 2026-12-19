@@ -96,10 +96,6 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
         keyboardManager?.on(event: .didShow, do: recalculateContentInset)
     }
 
-    override func viewDidDisappear(_ animated: Bool) {
-        keyboardManager = nil
-    }
-
     // MARK: - setup + configuration
     private func setupSubviews() {
         view.addSubview(webView)
