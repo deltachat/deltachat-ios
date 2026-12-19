@@ -15,6 +15,7 @@ class WebxdcStoreViewController: UIViewController {
     init() {
         webView = WKWebView(frame: .zero)
         webView.translatesAutoresizingMaskIntoConstraints = false
+        webView.isOpaque = false
 
         appPickerUrl = URL(string: UserDefaults.getAppPickerUrlString())
         if let appPickerUrl {
@@ -75,5 +76,9 @@ extension WebxdcStoreViewController: WKNavigationDelegate {
         } else {
             decisionHandler(.cancel)
         }
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        webView.isOpaque = true
     }
 }

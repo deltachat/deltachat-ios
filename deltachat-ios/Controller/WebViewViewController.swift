@@ -7,6 +7,7 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
     public lazy var webView: WKWebView = {
         let view = WKWebView(frame: .zero, configuration: configuration)
         view.navigationDelegate = self
+        view.isOpaque = false
         return view
     }()
 
@@ -76,6 +77,10 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
             return
         }
         decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        webView.isOpaque = true
     }
 
     // MARK: - lifecycle

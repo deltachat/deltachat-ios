@@ -55,7 +55,8 @@ class HelpViewController: WebViewViewController {
         }
     }
 
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+    override func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        super.webView(webView, didFinish: navigation)
         if let fragment = self.fragment {
             let scrollToFragmentScript = "window.location.hash = '\(fragment)';"
             webView.evaluateJavaScript(scrollToFragmentScript, completionHandler: nil)
