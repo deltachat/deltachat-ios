@@ -6,6 +6,11 @@ class BackgroundContainer: UIImageView {
 
     var rectCorners: UIRectCorner?
     var color: UIColor?
+    var maskPath: UIBezierPath {
+        UIBezierPath(roundedRect: bounds,
+                     byRoundingCorners: rectCorners ?? UIRectCorner(),
+                     cornerRadii: CGSize(width: 16, height: 16))
+    }
 
     func update(rectCorners: UIRectCorner, color: UIColor) {
         self.rectCorners = rectCorners
@@ -21,12 +26,8 @@ class BackgroundContainer: UIImageView {
     }
 
     func applyPath() {
-        let radius: CGFloat = 16
-        let path = UIBezierPath(roundedRect: bounds,
-                                byRoundingCorners: rectCorners ?? UIRectCorner(),
-                                cornerRadii: CGSize(width: radius, height: radius))
         let mask = CAShapeLayer()
-        mask.path = path.cgPath
+        mask.path = maskPath.cgPath
         layer.mask = mask
     }
 
