@@ -385,6 +385,8 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         return view
     }()
 
+    private var chatCardHost: UIHostingController<ChatCardView>?
+
     private var _bag: [Any/*Cancellable*/] = []
     private var bag: [AnyCancellable] {
         get { _bag.compactMap { $0 as? AnyCancellable } }
@@ -614,7 +616,12 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        toolbarHeight = toolbarContainerView.frame.height - view.keyboardLayoutGuide.layoutFrame.height
+        // after returning from a controller that showed the keyboard, keyboardLayoutGuide may still report the keyboard
+        // while the toolbar has already shrunk; the difference would be negative then and must not be used
+        let toolbarHeight = toolbarContainerView.frame.height - view.keyboardLayoutGuide.layoutFrame.height
+        if toolbarHeight > 0 {
+            self.toolbarHeight = toolbarHeight
+        }
 
         if tableView.bounds.size != lastTableViewBoundsSize {
             // - on the first layout, start at the bottom, with the newest message
@@ -622,6 +629,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             //   if at the bottom, stay at the bottom, otherwise, the scroll position is kept.
             let wasScrolledToBottom = lastTableViewBoundsSize == .zero || isScrolledToBottom(tableViewBoundsHeight: lastTableViewBoundsSize.height)
             lastTableViewBoundsSize = tableView.bounds.size
+            updateChatCard()
             if wasScrolledToBottom {
                 scrollToBottom(animated: false)
             }
@@ -717,6 +725,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
             dcChat = self.dcContext.getChat(chatId: chatId)
             updateTitle()
+            updateChatCard()
             checkInputBarVisibility()
         }
     }
@@ -728,6 +737,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             dcChat = self.dcContext.getChat(chatId: chatId)
             refreshMessages()
             updateTitle()
+            updateChatCard()
             checkInputBarVisibility()
         }
     }
@@ -1396,8 +1406,54 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         }
     }
 
+    private var showsChatCard: Bool {
+        dcChat.isEncrypted && !dcChat.isSelfTalk && !dcChat.isDeviceTalk
+    }
+
+    private func updateChatCard() {
+        guard showsChatCard, tableView.bounds.width > 0 else { return }
+        let wasScrolledToBottom = isScrolledToBottom()
+        let chatId = chatId
+        let card = ChatCardView(
+            dcContext: dcContext,
+            chat: dcChat,
+            addMembers: { [weak self] in
+                guard let self else { return }
+                navigationController?.pushViewController(AddGroupMembersViewController(dcContext: dcContext, chatId: chatId), animated: true)
+            },
+            qrInvite: { [weak self] in
+                guard let self else { return }
+                navigationController?.pushViewController(QrViewController(dcContext: dcContext, chatId: chatId), animated: true)
+            },
+            editDescription: { [weak self] in
+                guard let self else { return }
+                navigationController?.pushViewController(EditGroupViewController(dcContext: dcContext, chat: dcChat, focusDescription: true), animated: true)
+            },
+            showProfile: { [weak self] in
+                self?.showChatDetail(chatId: chatId)
+            }
+        )
+        let host: UIHostingController<ChatCardView>
+        if let chatCardHost {
+            host = chatCardHost
+            host.rootView = card
+        } else {
+            host = UIHostingController(rootView: card)
+            host.view.backgroundColor = .clear
+            addChild(host)
+            chatCardHost = host
+        }
+        let width = tableView.bounds.width
+        host.view.frame.size = CGSize(width: width, height: host.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude)).height)
+        tableView.tableHeaderView = host.view // reset to use new height
+        host.didMove(toParent: self)
+        if wasScrolledToBottom {
+            scrollToBottom(animated: false)
+        }
+    }
+
     private func showEmptyStateView(_ show: Bool) {
-        if show {
+        if show && !showsChatCard {
             if dcChat.isMultiUser {
                 if dcChat.isOutBroadcast {
                     emptyStateView.text = String.localized("chat_new_channel_hint")

@@ -4,6 +4,7 @@
 
 - Onboarding: Easier scanning of invitations; relay lists are no longer needed
   as onboarding is decentralized by default now and relay invites are easy to scan
+- Chats and groups now include an intro card for easier starting with new contacts and groups
 - Mini Apps can now be minimized so they continue running while you chat
 - Improved QR code scanner and invite QR code screen
 - On iOS 26+, "Search" and "New Chat" are at the bottom, within thumb reach
