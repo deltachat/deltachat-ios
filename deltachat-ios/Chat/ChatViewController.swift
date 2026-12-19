@@ -1407,7 +1407,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     }
 
     private var showsChatCard: Bool {
-        dcChat.isEncrypted && !dcChat.isSelfTalk && !dcChat.isDeviceTalk
+        !dcChat.isSelfTalk && !dcChat.isDeviceTalk
     }
 
     private func updateChatCard() {
