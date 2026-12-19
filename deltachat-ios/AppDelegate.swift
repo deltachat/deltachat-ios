@@ -692,6 +692,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         dcContext.setStockTranslation(id: DC_STR_MESSAGE_PINNED_BY_OTHER, localizationKey: "message_pinned_by_other")
         dcContext.setStockTranslation(id: DC_STR_MESSAGE_UNPINNED_BY_YOU, localizationKey: "message_unpinned_by_you")
         dcContext.setStockTranslation(id: DC_STR_MESSAGE_UNPINNED_BY_OTHER, localizationKey: "message_unpinned_by_other")
+        dcContext.setStockTranslation(id: DC_STR_NO_MORE_UNENCRYPTED, localizationKey: "devicemsg_no_more_unencrypted")
     }
 
     func appIsInForeground() -> Bool {
