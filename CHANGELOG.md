@@ -1,6 +1,7 @@
 # Delta Chat iOS Changelog
 
-## v2.72.0 Testflight
+## v2.73.0 Testflight
+2026-12
 
 - Onboarding: Easier scanning of invitations; relay lists are no longer needed
   as onboarding is decentralized by default now and relay invites are easy to scan
@@ -18,8 +19,10 @@
 - Don't allow to send/receive unencrypted messages;
   existing unencrypted chats stay readable but become read-only
 - Warn profiles still using experimental database encryption to export and re-import a backup
-- Mini apps with realtime support can now be used in channels
+- Adapted mini apps can now be used in channels
 - Info messages of a mini app are deleted together with the mini app
+- Send attachments with binary encoding, to save space
+- mailto: links open default mail app
 - Fix: Image edits are now applied in the draft preview
 - Fix: the "..." button in the message context menu not respecting dark mode
 - Fix: Process invite links if no profile was created yet
@@ -30,7 +33,7 @@
 - Fixed chat not becoming writable immediately after an invite was accepted
 - Fixed white flash in app picker and mini apps in dark mode
 - Update translations and local help
-- Update to core 2.72.0
+- Update to core 2.73.0
 
 
 ## v2.69.0
