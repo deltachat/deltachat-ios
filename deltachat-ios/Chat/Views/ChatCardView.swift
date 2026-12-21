@@ -12,7 +12,7 @@ struct ChatCardView: View {
 
     var body: some View {
         let isGroup = chat.type == DC_CHAT_TYPE_GROUP
-        let contact = chat.isMultiUser ? nil : chat.getContactIds(dcContext).first.map { dcContext.getContact(id: $0) }
+        let contact = chat.isMultiUser ? nil : chat.getContactIds().first.map { dcContext.getContact(id: $0) }
         let description = (contact?.status ?? dcContext.getChatDescription(chatId: chat.id)).trimmingCharacters(in: .whitespacesAndNewlines)
 
         VStack(spacing: 12) {
@@ -27,9 +27,9 @@ struct ChatCardView: View {
                             }
                             Text(sharedChats(contactId: contact.id))
                         } else if isGroup {
-                            Text(String.localized("tab_group") + " · " + String.localized("n_members", chat.getContactIds(dcContext).count))
+                            Text(String.localized("tab_group") + " · " + String.localized("n_members", chat.getContactIds().count))
                         } else if chat.isOutBroadcast {
-                            Text(String.localized("channel") + " · " + String.localized("n_recipients", chat.getContactIds(dcContext).count))
+                            Text(String.localized("channel") + " · " + String.localized("n_recipients", chat.getContactIds().count))
                         } else {
                             Text(String.localized("channel"))
                         }
