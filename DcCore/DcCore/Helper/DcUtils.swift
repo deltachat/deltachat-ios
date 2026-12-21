@@ -102,7 +102,7 @@ extension INSendMessageIntent {
 
     /// There is a compiler bug that causes this to crash at runtime when the keypath is defined inside the convenience init block.
     /// Using it from a function like this works. See similar https://developer.apple.com/forums/thread/115786
-    func setGroupImage(_ imageData: Data) {
+    private func setGroupImage(_ imageData: Data) {
         setImage(INImage(imageData: imageData), forParameterNamed: \.speakableGroupName)
     }
 
