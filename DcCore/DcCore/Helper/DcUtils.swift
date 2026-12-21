@@ -105,6 +105,13 @@ extension INSendMessageIntent {
     func setGroupImage(_ imageData: Data) {
         setImage(INImage(imageData: imageData), forParameterNamed: \.speakableGroupName)
     }
+
+    /// Derived from the conversationIdentifier
+    public var conversation: (dcContextId: Int, dcChatId: Int)? {
+        let components = conversationIdentifier?.components(separatedBy: ".").prefix(3).compactMap(Int32.init).map(Int.init) ?? []
+        guard components.count == 2 else { return nil }
+        return (components[0], components[1])
+    }
 }
 
 extension INPerson {

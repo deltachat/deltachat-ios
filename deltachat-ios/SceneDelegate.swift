@@ -62,6 +62,15 @@ class SceneDelegate: UIResponder, UISceneDelegate, UNUserNotificationCenterDeleg
            let incomingURL = userActivity.webpageURL {
             logger.info("➡️ continue NSUserActivityTypeBrowsingWeb")
             handle(url: incomingURL)
+        } else if let sendMessageIntent = userActivity.interaction?.intent as? INSendMessageIntent {
+            if let conversation = sendMessageIntent.conversation, let url = URL("chat.delta.deeplink://chat") {
+                var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+                components?.queryItems?.append(contentsOf: [
+                    .init(name: "accountId", value: String(conversation.dcContextId)),
+                    .init(name: "chatId", value: String(conversation.dcChatId)),
+                ])
+                handle(url: components?.url ?? url)
+            }
         } else if userActivity.interaction?.intent is INStartAudioCallIntent {
             logger.info("➡️ continue INStartAudioCallIntent")
         } else {
