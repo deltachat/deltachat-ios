@@ -345,10 +345,6 @@ public class DcContext {
         return String(cString: cString)
     }
 
-    public static func mayBeValidAddr(email: String) -> Bool {
-        return dc_may_be_valid_addr(email) != 0
-    }
-
     public func createQRSVG(for payload: String) -> String? {
         guard let cString = dc_create_qr_svg(contextPointer, payload) else { return nil }
         defer { dc_str_unref(cString) }
