@@ -45,7 +45,7 @@ public class DcMsg {
         get {
             dc_msg_is_pinned(messagePointer) != 0
         } set {
-            DcAccounts.shared.blockingCall(method: "set_pinned_message_state", dcContext.id, id, newValue)
+            dcContext.dcAccounts.blockingCall(method: "set_pinned_message_state", dcContext.id, id, newValue)
         }
     }
 
