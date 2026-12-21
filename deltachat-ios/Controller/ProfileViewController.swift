@@ -631,22 +631,7 @@ extension ProfileViewController: MultilineLabelCellDelegate {
     }
 
     func urlTapped(url: URL) {
-        if Utils.isEmail(url: url) {
-            let email = Utils.getEmailFrom(url)
-            let alert = UIAlertController(title: String.localizedStringWithFormat(String.localized("ask_start_chat_with"), email), message: nil, preferredStyle: .safeActionSheet)
-            alert.addAction(UIAlertAction(title: String.localized("start_chat"), style: .default, handler: { [weak self] _ in
-                guard let self, let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
-
-                var contactId = dcContext.lookupContactIdByAddress(email)
-                if contactId == 0 {
-                    contactId = dcContext.createContact(name: "", email: email)
-                }
-
-                appDelegate.appCoordinator.showChat(chatId: dcContext.createChatByContactId(contactId: contactId), clearViewControllerStack: true)
-            }))
-            alert.addAction(UIAlertAction(title: String.localized("cancel"), style: .cancel, handler: nil))
-            present(alert, animated: true, completion: nil)
-        } else if Utils.isProxy(url: url, dcContext: dcContext), let appDelegate = UIApplication.shared.delegate as? AppDelegate, let appCoordinator = appDelegate.appCoordinator {
+        if Utils.isProxy(url: url, dcContext: dcContext), let appDelegate = UIApplication.shared.delegate as? AppDelegate, let appCoordinator = appDelegate.appCoordinator {
             appCoordinator.handleProxySelection(on: self, dcContext: dcContext, proxyURL: url.absoluteString)
         } else if url.isDeltaChatInvitation, let appDelegate = UIApplication.shared.delegate as? AppDelegate, let appCoordinator = appDelegate.appCoordinator {
             appCoordinator.handleDeltaChatInvitation(url: url, from: self)

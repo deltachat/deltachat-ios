@@ -1568,27 +1568,6 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         })
     }
 
-
-    private func askToChatWith(email: String) {
-        var contactId = self.dcContext.lookupContactIdByAddress(email)
-        if contactId == 0 {
-            contactId = dcContext.createContact(name: "", email: email)
-        }
-
-        if dcContext.getChatIdByContactId(contactId) != 0 {
-            self.dismiss(animated: true, completion: nil)
-            let chatId = self.dcContext.createChatByContactId(contactId: contactId)
-            self.showChat(chatId: chatId)
-        } else {
-            confirmationAlert(title: String.localizedStringWithFormat(String.localized("ask_start_chat_with"), email),
-                              actionTitle: String.localized("start_chat"),
-                              actionHandler: { _ in
-                self.dismiss(animated: true, completion: nil)
-                let chatId = self.dcContext.createChatByContactId(contactId: contactId)
-                self.showChat(chatId: chatId)})
-        }
-    }
-
     private func askToDeleteMessages(ids: [Int], confirmButton: String? = nil) {
         func deleteInUi(ids: [Int]) {
             AudioController.stopPlaybackForDeletedMessages(messageIds: ids, contextId: self.dcContext.id)
@@ -2535,10 +2514,7 @@ extension ChatViewController: BaseMessageCellDelegate {
     @objc func urlTapped(url: URL, indexPath: IndexPath) {
         if handleSelection(indexPath: indexPath) { return }
 
-        if Utils.isEmail(url: url) {
-            let email = Utils.getEmailFrom(url)
-            self.askToChatWith(email: email)
-        } else if Utils.isProxy(url: url, dcContext: dcContext),
+        if Utils.isProxy(url: url, dcContext: dcContext),
                   let appDelegate = UIApplication.shared.delegate as? AppDelegate,
                   let appCoordinator = appDelegate.appCoordinator {
             appCoordinator.handleProxySelection(on: self, dcContext: dcContext, proxyURL: url.absoluteString)

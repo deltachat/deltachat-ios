@@ -461,14 +461,11 @@ class WebxdcViewController: WebViewViewController {
         case INTERNALSCHEMA,
             "about" where url.absoluteString == "about:srcdoc":
             decisionHandler(.allow)
-        case "mailto":
-            openChatFor(url: url)
-            decisionHandler(.cancel)
         case "https" where url.host == Utils.inviteDomain,
              "openpgp4fpr":
             _ = UIApplication.shared.delegate?.application?(UIApplication.shared, open: url)
             decisionHandler(.cancel)
-        case "geo":
+        case "geo", "mailto":
             UIApplication.shared.open(url)
             decisionHandler(.cancel)
         case "https", "http":

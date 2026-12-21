@@ -15,26 +15,10 @@ extension URL {
 struct Utils {
     public static let inviteDomain = "i.delta.chat"
 
-    // MARK: - Proxy
-
     static func isProxy(url proxyURL: URL, dcContext: DcContext) -> Bool {
         let parsedProxy = dcContext.checkQR(qrCode: proxyURL.absoluteString)
 
         return parsedProxy.state == DC_QR_PROXY
-    }
-
-    // MARK: - Email
-    static func isEmail(url: URL) -> Bool {
-        let mailScheme = "mailto"
-        if let scheme = url.scheme {
-            return mailScheme == scheme && DcContext.mayBeValidAddr(email: url.absoluteString.substring(mailScheme.count + 1, url.absoluteString.count))
-        }
-        return false
-    }
-
-    static func getEmailFrom(_ url: URL) -> String {
-        let mailScheme = "mailto"
-        return url.absoluteString.substring(mailScheme.count + 1, url.absoluteString.count)
     }
 
     public static func getBackgroundImageURL(name: String) -> URL? {
