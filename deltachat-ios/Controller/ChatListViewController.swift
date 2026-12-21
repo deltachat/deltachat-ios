@@ -850,19 +850,6 @@ class ChatListViewController: UITableViewController {
         timer = nil
     }
 
-    public func handleMailto(askToChat: Bool = true) {
-        if case .mailto(address: let mailtoAddress, _) = RelayHelper.shared.data {
-            let contactId = dcContext.lookupContactIdByAddress(mailtoAddress)
-            if contactId != 0 && dcContext.getChatIdByContactId(contactId) != 0 {
-                showChat(chatId: dcContext.getChatIdByContactId(contactId), animated: false)
-            } else if askToChat {
-                askToChatWith(address: mailtoAddress)
-            } else {
-                createAndShowNewChat(contactId: 0, email: mailtoAddress)
-            }
-        }
-    }
-
     // MARK: - alerts
     private func showDeleteSingleChatConfirmationAlert(chatId: Int, didDelete: (() -> Void)? = nil) {
         let dcChat = dcContext.getChat(chatId: chatId)
@@ -913,33 +900,15 @@ class ChatListViewController: UITableViewController {
         self.present(alert, animated: true, completion: nil)
     }
 
-    private func askToChatWith(address: String, contactId: Int = 0) {
-        let alert = UIAlertController(title: String.localizedStringWithFormat(String.localized("ask_start_chat_with"), address),
+    private func askToChatWith(contactId: Int) {
+        let alert = UIAlertController(title: String.localizedStringWithFormat(String.localized("ask_start_chat_with"), dcContext.getContact(id: contactId).displayName),
                                       message: nil,
                                       preferredStyle: .safeActionSheet)
         alert.addAction(UIAlertAction(title: String.localized("start_chat"), style: .default, handler: { [weak self] _ in
-            guard let self else { return }
-            self.createAndShowNewChat(contactId: contactId, email: address)
+            self?.showNewChat(contactId: contactId)
         }))
-        alert.addAction(UIAlertAction(title: String.localized("cancel"), style: .cancel, handler: { _ in
-            if RelayHelper.shared.isMailtoHandling() {
-                RelayHelper.shared.finishRelaying()
-            }
-        }))
+        alert.addAction(UIAlertAction(title: String.localized("cancel"), style: .cancel, handler: nil))
         present(alert, animated: true, completion: nil)
-    }
-
-    private func createAndShowNewChat(contactId: Int, email: String) {
-        var contactId = contactId
-        if contactId == 0 {
-            contactId = self.dcContext.createContact(name: nil, email: email)
-        }
-        self.showNewChat(contactId: contactId)
-    }
-
-    private func askToChatWith(contactId: Int) {
-        let dcContact = dcContext.getContact(id: contactId)
-        askToChatWith(address: dcContact.displayName, contactId: contactId)
     }
 
     // MARK: - coordinator

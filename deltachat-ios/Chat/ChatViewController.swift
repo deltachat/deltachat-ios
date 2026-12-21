@@ -1651,9 +1651,6 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
                 stageDocument(url: NSURL(fileURLWithPath: file))
             }
             RelayHelper.shared.finishRelaying()
-        case .mailto(_, draft: let draftText):
-            draft.text = draftText ?? draft.text
-            RelayHelper.shared.finishRelaying()
         case .share(let items):
             let description = Dictionary(items.map { ($0.viewType, 1) }, uniquingKeysWith: +)
                 .compactMap { viewType, count in

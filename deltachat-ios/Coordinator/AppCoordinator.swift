@@ -175,18 +175,6 @@ class AppCoordinator: NSObject {
         return true
     }
 
-    func handleMailtoURL(_ url: URL, askToChat: Bool = true) {
-        if RelayHelper.shared.parseMailtoUrl(url) {
-            navigationController.popToRootViewController(animated: false)
-            if let controller = navigationController.viewControllers.first as? ChatListViewController {
-                controller.handleMailto(askToChat: askToChat)
-            }
-        } else {
-            logger.warning("Could not parse mailto: URL")
-        }
-        RelayHelper.shared.finishRelaying()
-    }
-
     func handleDeltaChatInvitation(url: URL, from viewController: UIViewController) {
         coordinate(qrCode: url.absoluteString, from: viewController)
     }

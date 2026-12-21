@@ -160,10 +160,6 @@ public class DcContext {
         return Array(zip(ids, timestamps))
     }
 
-    public func createContact(name: String?, email: String) -> Int {
-        return Int(dc_create_contact(contextPointer, name, email))
-    }
-
     public func changeContactName(contactId: Int, name: String) {
         do {
             try dcAccounts.blockingCall(method: "change_contact_name", params: [id as AnyObject, contactId as AnyObject, name as AnyObject])
@@ -200,10 +196,6 @@ public class DcContext {
     public func getBlockedContacts() -> [Int] {
         let cBlockedContacts = dc_get_blocked_contacts(contextPointer)
         return DcUtils.copyAndFreeArray(inputArray: cBlockedContacts)
-    }
-
-    public func lookupContactIdByAddress(_ address: String) -> Int {
-        return Int(dc_lookup_contact_id_by_addr(contextPointer, address))
     }
 
     public func acceptChat(chatId: Int) {

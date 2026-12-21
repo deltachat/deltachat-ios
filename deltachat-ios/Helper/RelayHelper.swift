@@ -5,7 +5,6 @@ enum RelayData {
     case forwardMessages(srcContextId: Int, ids: [Int])
     case forwardMessage(text: String?, fileData: Data?, fileName: String?)
     case forwardVCard(Data)
-    case mailto(address: String, draft: String?)
     case share([CodableNSItemProvider])
 }
 
@@ -116,51 +115,5 @@ class RelayHelper {
     func finishRelaying() {
         dialogTitle = ""
         data = nil
-    }
-
-    // mailto: handling
-
-    func isMailtoHandling() -> Bool {
-        if case .mailto = data { true } else { false }
-    }
-
-    func splitString(_ value: String) -> [String] {
-        return value.split(separator: ",").map(String.init)
-    }
-
-    func parseMailtoUrl(_ url: URL) -> Bool {
-        if let urlComponents = URLComponents(url: url, resolvingAgainstBaseURL: false) {
-            var subject: String = ""
-            var body: String = ""
-            let queryItems = urlComponents.queryItems ?? []
-            for queryItem in queryItems {
-                guard let value = queryItem.value else {
-                    continue
-                }
-                switch queryItem.name {
-                case "body":
-                    body = value
-                case "subject":
-                    subject = value
-                default:
-                    break
-                }
-            }
-            var draft: String?
-            if !subject.isEmpty {
-                draft = subject
-                if !body.isEmpty {
-                    draft?.append("\n\n\(body)")
-                }
-            } else if !body.isEmpty {
-                draft = body
-            }
-            // we currently only allow 1 recipient
-            if !urlComponents.path.isEmpty, let address = splitString(urlComponents.path).first {
-                data = .mailto(address: address, draft: draft)
-                return true
-            }
-        }
-        return false
     }
 }

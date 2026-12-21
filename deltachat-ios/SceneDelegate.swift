@@ -86,8 +86,6 @@ class SceneDelegate: UIResponder, UISceneDelegate, UNUserNotificationCenterDeleg
                 .replacingOccurrences(of: "openpgp4fpr", with: "OPENPGP4FPR", options: .literal, range: nil)
                 .replacingOccurrences(of: "%23", with: "#", options: .literal, range: nil)
             appDelegate?.appCoordinator.handleQRCode(urlString)
-        case "mailto":
-            appDelegate?.appCoordinator.handleMailtoURL(url)
         case "chat.delta.deeplink":
             appDelegate?.appCoordinator.handleDeepLinkURL(url)
         default:
