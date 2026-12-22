@@ -704,6 +704,14 @@
 			);
 			target = 7A9FB13F1FB061E2001FEA36 /* deltachat-ios */;
 		};
+		64F59F9F30D98C4D003868F5 /* Exceptions for "DcTests" folder in "DcUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				chess.xdc,
+				TestHelpers.swift,
+			);
+			target = 645A48E230A1C87D0085E827 /* DcUITests */;
+		};
 		D81A6A002D16EDB10023749C /* Exceptions for "DcWidget" folder in "DcWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -723,6 +731,9 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		643B44782E0C2BD900AEE026 /* DcTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				64F59F9F30D98C4D003868F5 /* Exceptions for "DcTests" folder in "DcUITests" target */,
+			);
 			path = DcTests;
 			sourceTree = "<group>";
 		};

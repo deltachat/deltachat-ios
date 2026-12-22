@@ -1,5 +1,6 @@
 import XCTest
 @testable import DcCore
+import Foundation
 
 // Disable line length because it triggers when using "record steps"
 // swiftlint:disable superfluous_disable_command line_length
@@ -19,6 +20,7 @@ final class DcUITests: XCTestCase {
     override func tearDownWithError() throws {
         DcAccounts.host.removeTestProfiles()
         DcAccounts.simulator.opened { $0.removeTestProfiles() }
+        XCTAssert(!recordSnapshots)
     }
 
     @MainActor func testOnBoarding() throws {
@@ -132,6 +134,83 @@ final class DcUITests: XCTestCase {
         dc.backButton.tap()
         dc.backButton.tap()
     }
+
+    @MainActor func testNotifications() async throws {
+        let qr = DcAccounts.simulator.opened {
+            $0.selectConfiguredProfile(online: true).getSecurejoinQr(chatId: 0)
+        }
+        guard let qr else { return XCTFail("Failed to get secure join qr") }
+        let hostDisplayname = "Alice"
+        let hostContext = DcAccounts.host.selectConfiguredProfile(online: true, name: hostDisplayname)
+        let hostChatId = hostContext.joinSecurejoin(qrCode: qr)
+        XCTAssert(hostChatId != 0)
+        dc.launch()
+
+        // 1:1
+        try await testNotifications(in: hostChatId)
+
+        // Group
+        let hostGroupChatId = hostContext.createGroupChat(name: "Group 1")
+        let avatar = Bundle.module.url(forResource: "selfavatar", withExtension: "jpeg")!.path
+        hostContext.setChatProfileImage(chatId: hostGroupChatId, path: avatar)
+        let simulatorContactId = hostContext.getContacts(flags: 0).first ?? 0
+        XCTAssert(hostContext.addContactToChat(chatId: hostGroupChatId, contactId: simulatorContactId))
+        try await testNotifications(in: hostGroupChatId, groupName: "Group 1")
+
+        func testNotifications(in chatId: Int, groupName: String? = nil) async throws {
+            func notification(for message: String, from: String = hostDisplayname, in group: String?,
+                              file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+                let notification = springboard.buttons[["now", from, group, message].compactMap(\.self).joined(separator: ", ")]
+                XCTAssert(notification.waitForExistence(timeout: 5), "No notification found", file: file, line: line)
+                assertSnapshot(named: "Notification \(group ?? "1:1") \(message)", file: file, line: line)
+                return notification
+            }
+
+            // Message
+            let textMessage = hostContext.newMessage(viewType: DC_MSG_TEXT)
+            textMessage.text = "Hallo"
+            hostContext.sendMessage(chatId: chatId, message: textMessage)
+            notification(for: "Hallo", in: groupName).swipeUp()
+
+            // Reaction
+            // first send a message from simulator to host so we can reply to it
+            // probably fastest way is to just directly do this instead of using the UI
+            DcAccounts.simulator.opened {
+                let simContext = $0.getSelected()
+                let simChatId = simContext.getChatlist(flags: 0, queryString: nil, queryId: 0).getChatId(index: 0)
+                let textMessage = simContext.newMessage(viewType: DC_MSG_TEXT)
+                textMessage.text = "Hello"
+                simContext.sendMessage(chatId: simChatId, message: textMessage)
+            }
+            dc.launch()
+            await fulfillment(of: [expectation(for: .init { _, _ in
+                hostContext.getUnreadMessages(chatId: chatId) == 1
+            }, evaluatedWith: nil)], timeout: 5)
+            let receivedMsgId = hostContext.getChatMsgs(chatId: chatId, flags: 0).last ?? 0
+            hostContext.sendReaction(messageId: receivedMsgId, reaction: "❤️")
+            notification(for: .localized("reaction_by_other", hostDisplayname, "❤️", "Hello"), in: groupName).swipeUp()
+
+            // Webxdc
+            let chess = Bundle.module.url(forResource: "chess", withExtension: "xdc")!
+            let xdcMessage = hostContext.newMessage(viewType: DC_MSG_WEBXDC)
+            xdcMessage.setFile(filepath: chess.path)
+            hostContext.sendMessage(chatId: chatId, message: xdcMessage)
+            notification(for: xdcMessage.summary(chars: 1000) ?? "Err", in: groupName).swipeUp()
+
+            // Webxdc status message notification only
+            XCTAssert(hostContext.getChatMsgs(chatId: chatId, flags: 0).last == xdcMessage.id)
+            XCTAssert(hostContext.sendWebxdcStatusUpdate(msgId: xdcMessage.id, payload: """
+                {"notify":{"*":"webxdc status update"},"payload":""}
+            """))
+            notification(for: "webxdc status update", from: "Chess Board", in: groupName).swipeUp()
+
+            // Webxdc status message with info message
+            XCTAssert(hostContext.sendWebxdcStatusUpdate(msgId: xdcMessage.id, payload: """
+                {"notify":{"*":"webxdc info message"},"payload":"","info":"info message"}
+            """))
+            notification(for: "webxdc info message", from: "Chess Board", in: groupName).swipeUp()
+        }
+    }
 }
 
 // swiftlint:enable superfluous_disable_command line_length
@@ -145,6 +224,7 @@ extension DcAccounts {
         let accounts = DcAccounts()
         accounts.sharedDbLocation = URL(string: ProcessInfo.processInfo.environment["TMPDIR"]!)!
         accounts.openDatabase(writeable: true)
+        accounts.startIo()
         return accounts
     }()
 
@@ -189,9 +269,8 @@ extension DcAccounts {
     }
 
     @discardableResult
-    func selectConfiguredProfile(online: Bool, caller: String = #function, line: Int = #line) -> DcContext {
+    func selectConfiguredProfile(online: Bool, name: String = #function + ":\(#line)") -> DcContext {
         let newProfile = selectUnconfiguredProfile()
-        let name = caller + ":\(line)"
         if online {
             XCTAssert(true == (try? newProfile.initTransports(qrCode: nil)))
             blockingCall(method: "wait_for_all_work_done", newProfile.id)
@@ -200,6 +279,7 @@ extension DcAccounts {
             newProfile.setConfig("configured_addr", "ci-ios.test.\(name)@delta.chat")
             newProfile.setConfigBool("bcc_self", false)
         }
+        newProfile.selfavatar = Bundle.module.url(forResource: "selfavatar", withExtension: "jpeg")!.path
         newProfile.setConfig("displayname", "\(name)")
         return newProfile
     }
@@ -212,12 +292,6 @@ extension DcAccounts {
     }
 }
 
-extension DcContext {
-    public func addPseudoTransport(addr: String) {
-        dc_add_pseudo_transport(contextPointer, addr)
-    }
-}
-
 extension XCUIElementTypeQueryProvider {
     var backButton: XCUIElement {
         buttons["BackButton"]
@@ -227,5 +301,38 @@ extension XCUIElementTypeQueryProvider {
 extension XCUIElementQuery {
     subscript(containing text: String) -> XCUIElement {
         matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+}
+
+func waitForAnimationToFinish(timeout: TimeInterval = 5, file: StaticString = #filePath, line: UInt = #line) {
+    let deadline = Date().addingTimeInterval(timeout)
+    var previousScreenshot: Data?
+    while Date() < deadline {
+        let currentScreenshot = XCUIScreen.main.screenshot().pngRepresentation
+        guard currentScreenshot != previousScreenshot else { return }
+        previousScreenshot = currentScreenshot
+        Thread.sleep(forTimeInterval: 0.1)
+    }
+    XCTFail("Animation did not finish within \(timeout)s", file: file, line: line)
+}
+
+var recordSnapshots = false
+func assertSnapshot(named name: String, file: StaticString = #filePath, line: UInt = #line) {
+    let snapFile = file.description
+        .components(separatedBy: "/")
+        .dropLast(1)
+        .appending("snapshots")
+        .appending(name + ".png")
+        .joined(separator: "/")
+
+    XCTAssert(ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,2",
+              "Snapshots are made on iPhone 18 Pro")
+
+    waitForAnimationToFinish(file: file, line: line)
+    let snapshot = XCUIScreen.main.screenshot().pngRepresentation
+    if UIImage(contentsOfFile: snapFile).similarity(to: UIImage(data: snapshot)) < 99.999 {
+        XCTAssert(recordSnapshots, "Snapshot \(name) was not equal. If this was expected, set recordSnapshots = true to update the reference snapshot.", file: file, line: line)
+        guard recordSnapshots else { return }
+        try! snapshot.write(to: URL(filePath: snapFile)) // swiftlint:disable:this force_try
     }
 }

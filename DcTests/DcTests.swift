@@ -130,30 +130,9 @@ extension UIView {
     }
 }
 
-extension Array {
-    func appending(_ newElement: Element) -> [Element] {
-        var result = self
-        result.append(newElement)
-        return result
-    }
-}
-
 extension Task where Failure == Never, Success == Never {
     static func sleep(seconds: Double) async throws {
         let nanoseconds = (seconds * 1_000_000_000).rounded(.down)
         try await sleep(nanoseconds: UInt64(exactly: nanoseconds) ?? 0)
-    }
-}
-
-extension Bundle {
-    @objc private class _This: NSObject {}
-    internal static var module: Bundle {
-        Bundle(for: _This.self)
-    }
-}
-
-extension DcContext {
-    public func addPseudoTransport(addr: String) {
-        dc_add_pseudo_transport(contextPointer, addr)
     }
 }
