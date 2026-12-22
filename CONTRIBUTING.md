@@ -110,7 +110,7 @@ Do as many things as possible in an "iOS way" with APIs the system provides
 and avoid using external libraries;
 even if this means being a bit more conservative.
 Fewer dependencies are usually a win in the longer term,
-when it comes to maintainance, stability and consistency.
+when it comes to maintenance, stability and consistency.
 
 The "Delta Chat Core" is a high-level interface to what the UI actually needs,
 data should be served in a form that the UI do not need much additional work.
