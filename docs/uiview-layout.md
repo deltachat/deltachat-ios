@@ -116,7 +116,7 @@ the correct type of references to the UIViewControllers.
   child-class and a makeCoordinator() called by SwiftUI:
   https://developer.apple.com/tutorials/swiftui/interfacing-with-uikit
 
-- rules of thumb to minimze impact of **logging:**
+- rules of thumb to minimize impact of **logging:**
   - only log vars that are anyway there, do not calculate or get vars only for logging
   - do only log relevant information
   - logging is there to help on issues.
