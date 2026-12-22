@@ -147,7 +147,7 @@ final class DcUITests: XCTestCase {
         dc.launch()
 
         // 1:1
-        try await testNotifications(in: hostChatId)
+        await testNotifications(in: hostChatId)
 
         // Group
         let hostGroupChatId = hostContext.createGroupChat(name: "Group 1")
@@ -155,9 +155,9 @@ final class DcUITests: XCTestCase {
         hostContext.setChatProfileImage(chatId: hostGroupChatId, path: avatar)
         let simulatorContactId = hostContext.getContacts(flags: 0).first ?? 0
         XCTAssert(hostContext.addContactToChat(chatId: hostGroupChatId, contactId: simulatorContactId))
-        try await testNotifications(in: hostGroupChatId, groupName: "Group 1")
+        await testNotifications(in: hostGroupChatId, groupName: "Group 1")
 
-        func testNotifications(in chatId: Int, groupName: String? = nil) async throws {
+        func testNotifications(in chatId: Int, groupName: String? = nil) async {
             func notification(for message: String, from: String = hostDisplayname, in group: String?,
                               file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
                 let notification = springboard.buttons[["now", from, group, message].compactMap(\.self).joined(separator: ", ")]
