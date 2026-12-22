@@ -237,8 +237,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
     // MARK: - fade out app smoothly
 
-    // let the app run in background for a little while
-    // eg. to complete sending messages out and to react to responses.
+    /// let the app run in background for a little while eg. to complete sending messages out and to react to responses.
     func registerBackgroundTask() {
         logger.info("⬅️ registering background task")
         bgIoTimestamp = Double(Date().timeIntervalSince1970)
@@ -248,7 +247,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             logger.info("⬅️ background expirationHandler called")
             self?.unregisterBackgroundTask()
         }
-        maybeStop()
+        maybeStop(backgroundTask)
     }
 
     private func unregisterBackgroundTask() {
@@ -258,8 +257,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         }
     }
 
-    private func maybeStop() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+    private func maybeStop(_ identifier: UIBackgroundTaskIdentifier) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             let app = UIApplication.shared
             if app.applicationState != .background {
                 logger.info("⬅️ no longer in background")
@@ -275,15 +274,26 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
                     logger.info("⬅️ few background time, \(app.backgroundTimeRemaining), done")
                     self.unregisterBackgroundTask()
                 }
-            } else {
+            } else if self.backgroundTask == identifier, self.backgroundTask != .invalid {
                 logger.info("⬅️ remaining background time: \(app.backgroundTimeRemaining)")
-                self.maybeStop()
+                self.maybeStop(identifier)
             }
         }
     }
 
 
     // MARK: - background fetch and notifications
+
+    /// When the app is started from sources that don't call sceneWillEnterForeground (eg VoIP or intents that run in the background)
+    /// this method can be called to start mainIO and register the background task that will automatically shut down io.
+    func ensureMainIoIsRunning() {
+        if !UserDefaults.mainIoRunning {
+            UserDefaults.setMainIoRunning()
+            DcAccounts.shared.startIo()
+            DcAccounts.shared.maybeNetwork()
+            registerBackgroundTask()
+        }
+    }
 
     // asks the user if they want to get notifications shown.
     // nb: the alert dialog could be avoided by using `.provisional`,

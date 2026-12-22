@@ -6,12 +6,13 @@ class SceneDelegate: UIResponder, UISceneDelegate, UNUserNotificationCenterDeleg
     weak var appDelegate: AppDelegate?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        logger.info("➡️ scene(_:willConnectTo:options:)")
         appDelegate = UIApplication.shared.delegate as? AppDelegate
         if let windowScene = scene as? UIWindowScene, let appDelegate = appDelegate {
             let window = UIWindow(windowScene: windowScene)
             window.backgroundColor = UIColor.systemBackground
             appDelegate.window = window
-            appDelegate.appCoordinator?.moveToWindow(window)
+            window.appCoordinator?.moveToWindow(window)
         }
         if let url = connectionOptions.urlContexts.first?.url {
             handle(url: url)
