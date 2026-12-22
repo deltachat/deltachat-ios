@@ -26,9 +26,9 @@ These are the steps needed for renewal:
 
 ## 3. convert to `.p12` [^1]
 
-- create `certificates/YEAR-push-renew-NUMBER/password.txt` containing nothing but a suffciently secure password
+- create `certificates/YEAR-push-renew-NUMBER/password.txt` containing nothing but a sufficiently secure password
 - in "Keychain Access", select "login" keychain, "Certificates" tab, then "File / Import Items" and select `aps.cer` (double click may work as well)
-- expand the new item (the new one is usally the one expiration date most far in the future)
+- expand the new item (the new one is usually the one expiration date most far in the future)
 - select "delta-apns"
 - right click, "Export delta-apns"
 - save locally as `certificates/YEAR-push-renew-NUMBER/Certificates.p12`,
