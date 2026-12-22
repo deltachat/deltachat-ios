@@ -82,7 +82,7 @@ extension INSendMessageIntent {
         let dcContext = dcChat.dcContext
         let sender = sender ?? (msg?.fromContactId).map(dcContext.getContact)
         let overrideSenderName = webxdc?.name ?? sender.flatMap { msg?.getSenderName($0, markOverride: true) }
-        let overrideSenderImage = webxdc.flatMap { msg?.parent?.getWebxdcBlob(filename: $0.icon) }?.nilIfEmpty
+        let overrideSenderImage = webxdc.flatMap { msg?.getWebxdcBlob(filename: $0.icon) }?.nilIfEmpty
         self.init(
             recipients: dcChat.isMultiUser ? dcChat.getContacts().map {
                 INPerson(forContact: $0, dcContext: dcContext)

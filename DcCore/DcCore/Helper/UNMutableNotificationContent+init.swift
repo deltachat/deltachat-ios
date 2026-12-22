@@ -50,6 +50,7 @@ public extension UNNotificationContent {
     }
 
     /// Initialiser that returns a notification for an incoming webxdc notification. Returns nil if no notification should be sent (eg if chat is muted)
+    /// Note: msg can be either the info message or the webxdc instance message
     static func forWebxdcNotification(_ notification: String, msg: DcMsg, chat: DcChat, context: DcContext) -> UNNotificationContent? {
         guard !context.isMuted() else { return nil }
         guard !chat.isMuted || (chat.isMultiUser && context.isMentionsEnabled) else { return nil }
@@ -64,7 +65,7 @@ public extension UNNotificationContent {
         content.sound = .default
         content.setRelevanceScore(for: msg, in: chat, context: context)
         let contact = context.getContact(id: msg.fromContactId)
-        let info = msg.parent?.getWebxdcInfo()
+        let info = msg.getWebxdcInfo()
         return content.updating(fromMessageIntentForChat: chat, msg: msg, sender: contact, webxdc: info)
     }
 
