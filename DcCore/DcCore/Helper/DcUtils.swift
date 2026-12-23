@@ -121,7 +121,7 @@ extension INPerson {
             nameComponents: nil,
             displayName: name ?? dcContact.displayName,
             image: (image ?? dcContact.profileImage?.pngData()).flatMap(INImage.init(imageData:)),
-            contactIdentifier: nil,
+            contactIdentifier: UserDefaults.cnContacts["\(dcContext.id)-\(dcContact.id)"]?.identifier,
             customIdentifier: nil,
             isMe: dcContact.id == DC_CONTACT_ID_SELF
         )

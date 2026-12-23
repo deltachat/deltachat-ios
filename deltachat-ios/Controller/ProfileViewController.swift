@@ -1,4 +1,6 @@
 import UIKit
+import Contacts
+import ContactsUI
 import DcCore
 import QuickLook
 import Intents
@@ -276,6 +278,41 @@ class ProfileViewController: UITableViewController {
 
             UIMenu(options: [.displayInline]) { [unowned self] in
                 if let contact, !isSavedMessages && !isDeviceChat {
+                    let id = "\(dcContext.id)-\(contact.id)"
+                    if let cn = UserDefaults.cnContacts[id] {
+                        UIMenu(
+                            title: "Linked to Contact",
+                            subtitle: cn.fullName,
+                            image: UIImage(systemName: "person.crop.circle"),
+                        ) {
+                            UIAction(
+                                title: "Remove link to Contact",
+                                image: UIImage(systemName: "person.fill.badge.minus"),
+                                handler: { _ in
+                                    UserDefaults.cnContacts[id] = nil
+                                }
+                            )
+                        }
+                    } else {
+                        UIMenu(title: "Link to Contact", image: UIImage(systemName: "person.crop.circle")) {
+                            UIAction(
+                                title: "Link to Existing Contact",
+                                image: UIImage(systemName: "person.line.dotted.person"),
+                                handler: { [weak self] _ in
+                                    let vc = CNContactPickerViewController()
+                                    vc.delegate = self
+                                    self?.present(vc, animated: true)
+                                }
+                            )
+                            UIAction(
+                                title: "Create New Contact",
+                                image: UIImage(systemName: "person.badge.plus"),
+                                handler: { [weak self] _ in
+                                    self?.show(CNContactViewController(forNewContact: contact, delegate: self), sender: nil)
+                                }
+                            )
+                        }
+                    }
                     UIAction(
                         title: String.localized("encryption_info_title_desktop"),
                         image: UIImage(systemName: "info.circle"),
@@ -638,5 +675,34 @@ extension ProfileViewController: MultilineLabelCellDelegate {
         } else {
             UIApplication.shared.open(url)
         }
+    }
+}
+
+extension ProfileViewController: CNContactViewControllerDelegate, CNContactPickerDelegate {
+    public func contactViewController(_ vc: CNContactViewController, didCompleteWith contact: CNContact?) {
+        dismiss(vc, andLink: contact)
+    }
+
+    func contactPicker(_ picker: CNContactPickerViewController, didSelect contact: CNContact) {
+        dismiss(picker, andLink: contact)
+    }
+
+    private func dismiss(_ vc: UIViewController, andLink cnContact: CNContact?) {
+        vc.dismiss(animated: true)
+        guard let contact else { return }
+        let id = "\(dcContext.id)-\(contact.id)"
+        UserDefaults.cnContacts[id] = cnContact.map { .init(
+            fullName: CNContactFormatter.string(from: $0, style: .fullName) ?? $0.givenName,
+            identifier: $0.identifier
+        )}
+    }
+}
+
+extension CNContactViewController {
+    convenience init(forNewContact contact: DcContact, delegate: CNContactViewControllerDelegate?) {
+        let cnContact = CNMutableContact()
+        cnContact.givenName = contact.displayName
+        self.init(forNewContact: cnContact)
+        self.delegate = delegate
     }
 }
