@@ -14,6 +14,13 @@ final class DcUITests: XCTestCase {
 
     override func setUpWithError() throws {
         localizationBundle = Bundle(for: type(of: self))
+        addUIInterruptionMonitor(withDescription: "Allow notifications") { element in
+            if element.buttons["Allow"].exists {
+                element.buttons["Allow"].tap()
+                return true
+            }
+            return false
+        }
         continueAfterFailure = false
     }
 
@@ -145,10 +152,10 @@ final class DcUITests: XCTestCase {
         let hostChatId = hostContext.joinSecurejoin(qrCode: qr)
         XCTAssert(hostChatId != 0)
         dc.launch()
-
+        // Trigger UIInterruptionMonitor
+        dc.swipeUp()
         // 1:1
         await testNotifications(in: hostChatId)
-
         // Group
         let hostGroupChatId = hostContext.createGroupChat(name: "Group 1")
         let avatar = Bundle.module.url(forResource: "selfavatar", withExtension: "jpeg")!.path
