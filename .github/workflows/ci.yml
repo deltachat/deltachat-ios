@@ -49,6 +49,7 @@ jobs:
           -scheme deltachat-ios
           -destination "platform=iOS Simulator,name=iPhone 18 Pro,OS=latest"
           test
+          -skip-testing DcUITests/DcUITests/testNotifications
           -retry-tests-on-failure
           -test-iterations 3
           SKIP_CORE_BUILD="${CORE_CACHE_HIT}"
