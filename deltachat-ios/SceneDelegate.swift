@@ -4,6 +4,7 @@ import UIKit
 
 class SceneDelegate: UIResponder, UISceneDelegate, UNUserNotificationCenterDelegate {
     weak var appDelegate: AppDelegate?
+    var appCoordinator: AppCoordinator?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         appDelegate = UIApplication.shared.delegate as? AppDelegate
@@ -11,7 +12,8 @@ class SceneDelegate: UIResponder, UISceneDelegate, UNUserNotificationCenterDeleg
             let window = UIWindow(windowScene: windowScene)
             window.backgroundColor = UIColor.systemBackground
             appDelegate.window = window
-            appDelegate.appCoordinator?.moveToWindow(window)
+            appCoordinator = window.appCoordinator
+            appCoordinator?.moveToWindow(window)
         }
         if let url = connectionOptions.urlContexts.first?.url {
             handle(url: url)
@@ -62,6 +64,15 @@ class SceneDelegate: UIResponder, UISceneDelegate, UNUserNotificationCenterDeleg
            let incomingURL = userActivity.webpageURL {
             logger.info("➡️ continue NSUserActivityTypeBrowsingWeb")
             handle(url: incomingURL)
+        } else if let sendMessageIntent = userActivity.interaction?.intent as? INSendMessageIntent {
+            if let conversation = sendMessageIntent.conversation, let url = URL("chat.delta.deeplink://chat") {
+                var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+                components?.queryItems?.append(contentsOf: [
+                    .init(name: "accountId", value: String(conversation.dcContextId)),
+                    .init(name: "chatId", value: String(conversation.dcChatId)),
+                ])
+                handle(url: components?.url ?? url)
+            }
         } else if userActivity.interaction?.intent is INStartAudioCallIntent {
             logger.info("➡️ continue INStartAudioCallIntent")
         } else {
@@ -79,15 +90,15 @@ class SceneDelegate: UIResponder, UISceneDelegate, UNUserNotificationCenterDeleg
         switch url.scheme?.lowercased() {
         case "dcaccount", "dclogin",
              "https" where url.host == Utils.inviteDomain:
-            appDelegate?.appCoordinator.handleQRCode(url.absoluteString)
+            appCoordinator?.handleQRCode(url.absoluteString)
         case "openpgp4fpr":
             // Hack to format url properly
             let urlString = url.absoluteString
                 .replacingOccurrences(of: "openpgp4fpr", with: "OPENPGP4FPR", options: .literal, range: nil)
                 .replacingOccurrences(of: "%23", with: "#", options: .literal, range: nil)
-            appDelegate?.appCoordinator.handleQRCode(urlString)
+            appCoordinator?.handleQRCode(urlString)
         case "chat.delta.deeplink":
-            appDelegate?.appCoordinator.handleDeepLinkURL(url)
+            appCoordinator?.handleDeepLinkURL(url)
         default:
             break
         }

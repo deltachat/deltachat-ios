@@ -93,7 +93,7 @@ public class DcMsg {
     }
 
     public func getSenderName(_ dcContact: DcContact, markOverride: Bool = false) -> String {
-        if let overrideName = overrideSenderName {
+        if fromContactId == dcContact.id, let overrideName = overrideSenderName {
             return (markOverride ? "~" : "") + overrideName
         } else {
             return dcContact.displayName
@@ -188,6 +188,9 @@ public class DcMsg {
     }()
 
     public func getWebxdcBlob(filename: String) -> Data {
+        if infoType == DC_INFO_WEBXDC_INFO_MESSAGE {
+            return parent?.getWebxdcBlob(filename: filename) ?? Data()
+        }
         let ptrSize = UnsafeMutablePointer<Int>.allocate(capacity: 1)
         defer {
             ptrSize.deallocate()
@@ -207,6 +210,7 @@ public class DcMsg {
     }
 
     public func getWebxdcInfoJson() -> String {
+        if infoType == DC_INFO_WEBXDC_INFO_MESSAGE { return parent?.getWebxdcInfoJson() ?? "" }
         guard type == DC_MSG_WEBXDC, let cString = dc_msg_get_webxdc_info(messagePointer) else { return "" }
         let swiftString = String(cString: cString)
         dc_str_unref(cString)
@@ -231,7 +235,7 @@ public class DcMsg {
 
     // returns webxdc app name for an webxdc-info-messages or webxdc-instances
     public func getWebxdcAppName() -> String {
-        let msg = if self.isInfo, let parent = self.parent {
+        let msg = if self.isInfo, let parent {
             parent
         } else {
             self

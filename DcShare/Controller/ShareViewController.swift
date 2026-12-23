@@ -32,12 +32,11 @@ class ShareViewController: UIViewController {
                     
                     // Add direct share parameters to deeplink
                     if let intent = extensionContext?.intent as? INSendMessageIntent,
-                       let identifiers = intent.conversationIdentifier?.split(separator: "."),
-                       identifiers.count == 2 {
+                       let conversation = intent.conversation {
                         var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
                         components?.queryItems?.append(contentsOf: [
-                            .init(name: "accountId", value: String(identifiers[0])),
-                            .init(name: "chatId", value: String(identifiers[1])),
+                            .init(name: "accountId", value: String(conversation.dcContextId)),
+                            .init(name: "chatId", value: String(conversation.dcChatId)),
                         ])
                         url = components?.url ?? url
                     }
