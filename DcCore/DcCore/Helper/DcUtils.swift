@@ -16,9 +16,13 @@ public struct DcUtils {
 
     public static func donateSendMessageIntent(context: DcContext, chatId: Int) {
         let chat = context.getChat(chatId: chatId)
-        let intent = INSendMessageIntent(forChat: chat, msg: nil, sender: nil)
-        let interaction = INInteraction(intent: intent, response: nil)
+        let me = context.getContact(id: Int(DC_CONTACT_ID_SELF))
+        let intent = INSendMessageIntent(forChat: chat, msg: nil, sender: me)
+        let userActivity = NSUserActivity(activityType: NSStringFromClass(INSendMessageIntent.self))
+        let response = INSendMessageIntentResponse(code: .success, userActivity: userActivity)
+        let interaction = INInteraction(intent: intent, response: response)
         interaction.groupIdentifier = "\(context.id)"
+        interaction.direction = .outgoing
         interaction.donate(completion: { error in
             if error != nil {
                 logger.error(error.debugDescription)
@@ -84,14 +88,14 @@ extension INSendMessageIntent {
         let overrideSenderName = webxdc?.name ?? sender.flatMap { msg?.getSenderName($0, markOverride: true) }
         let overrideSenderImage = webxdc.flatMap { msg?.getWebxdcBlob(filename: $0.icon) }?.nilIfEmpty
         self.init(
-            recipients: dcChat.isMultiUser ? dcChat.getContacts().map {
+            recipients: dcChat.isMultiUser || sender?.id == Int(DC_CONTACT_ID_SELF) ? dcChat.getContacts().map {
                 INPerson(forContact: $0, dcContext: dcContext)
             }.compactMap(\.self) : nil,
             outgoingMessageType: .outgoingMessageText,
             content: nil,
             speakableGroupName: dcChat.isMultiUser ? INSpeakableString(spokenPhrase: dcChat.name) : nil,
             conversationIdentifier: "\(dcContext.id).\(dcChat.id)",
-            serviceName: nil,
+            serviceName: "Delta Chat",
             sender: sender.map {
                 INPerson(forContact: $0, name: overrideSenderName, image: overrideSenderImage, dcContext: dcContext)
             },
@@ -122,8 +126,20 @@ extension INPerson {
             displayName: name ?? dcContact.displayName,
             image: (image ?? dcContact.profileImage?.pngData()).flatMap(INImage.init(imageData:)),
             contactIdentifier: UserDefaults.cnContacts["\(dcContext.id)-\(dcContact.id)"]?.identifier,
-            customIdentifier: nil,
+            customIdentifier: "\(dcContext.id)-\(dcContact.id)",
             isMe: dcContact.id == DC_CONTACT_ID_SELF
         )
+    }
+
+    public var dcContactIdentifier: String? {
+        customIdentifier ?? contactIdentifier.flatMap { id in
+            UserDefaults.cnContacts.first { id == $1.identifier }?.key
+        }
+    }
+    
+    public var contact: (dcContextId: Int, dcContactId: Int)? {
+        let components = dcContactIdentifier?.components(separatedBy: ".").prefix(3).compactMap(Int32.init).map(Int.init) ?? []
+        guard components.count == 2 else { return nil }
+        return (components[0], components[1])
     }
 }

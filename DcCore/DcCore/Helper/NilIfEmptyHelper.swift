@@ -8,5 +8,6 @@ public extension NilIfEmptyHelper {
     }
 }
 
+extension Array: NilIfEmptyHelper {}
 extension Data: NilIfEmptyHelper {}
 extension String: NilIfEmptyHelper {}

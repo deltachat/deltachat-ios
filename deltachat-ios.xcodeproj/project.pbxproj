@@ -130,6 +130,10 @@
 		64D049A02EC890840093A0A8 /* PiPVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D0499F2EC890840093A0A8 /* PiPVideoView.swift */; };
 		64D049A22EC8913A0093A0A8 /* PiPFrameProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D049A12EC8913A0093A0A8 /* PiPFrameProcessor.swift */; };
 		64DD4BEA3059A0B300C603F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64DD4BE93059A0AC00C603F2 /* SceneDelegate.swift */; };
+		64F5A18B30DD1071003868F5 /* Intents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 64F5A18A30DD1071003868F5 /* Intents.framework */; };
+		64F5A1A330DD1071003868F5 /* DcIntents.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 64F5A18930DD1071003868F5 /* DcIntents.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		64F5A1F330DD2348003868F5 /* DcCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 304219D1243F588500516852 /* DcCore.framework */; };
+		64F5A1F430DD2348003868F5 /* DcCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 304219D1243F588500516852 /* DcCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		64F9EBA02E117CD8007EE3D9 /* UIView+Animations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F9EB9F2E117CCF007EE3D9 /* UIView+Animations.swift */; };
 		7070FB9B2101ECBB000DC258 /* NewGroupController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7070FB9A2101ECBB000DC258 /* NewGroupController.swift */; };
 		70B8882E2091B8550074812E /* ContactCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70B8882D2091B8550074812E /* ContactCell.swift */; };
@@ -270,6 +274,13 @@
 			remoteGlobalIDString = DCA000012CF72AA0009AF551;
 			remoteInfo = DcAppClip;
 		};
+		64F5A1A130DD1071003868F5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7A9FB1381FB061E2001FEA36 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 64F5A18830DD1071003868F5;
+			remoteInfo = DcIntents;
+		};
 		B2D0E4972B93A4B200791949 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 7A9FB1381FB061E2001FEA36 /* Project object */;
@@ -306,6 +317,7 @@
 			files = (
 				B2D0E4992B93A4B200791949 /* DcNotificationService.appex in Embed Foundation Extensions */,
 				D878C50C2CF72AA1009AF551 /* DcWidget.appex in Embed Foundation Extensions */,
+				64F5A1A330DD1071003868F5 /* DcIntents.appex in Embed Foundation Extensions */,
 				30E8F21A2447285600CE2C90 /* Delta Chat.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
@@ -320,6 +332,17 @@
 				648BA1CF2F9A320E007B1FDE /* DcAppClip.app in Embed App Clips */,
 			);
 			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64F5A1F530DD2348003868F5 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				64F5A1F430DD2348003868F5 /* DcCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DCA0000C2CF72AA1009AF551 /* Embed App Clips */ = {
@@ -497,6 +520,9 @@
 		64D0499F2EC890840093A0A8 /* PiPVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiPVideoView.swift; sourceTree = "<group>"; };
 		64D049A12EC8913A0093A0A8 /* PiPFrameProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiPFrameProcessor.swift; sourceTree = "<group>"; };
 		64DD4BE93059A0AC00C603F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		64F5A18930DD1071003868F5 /* DcIntents.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DcIntents.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		64F5A18A30DD1071003868F5 /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
+		64F5A19530DD1071003868F5 /* IntentsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IntentsUI.framework; path = System/Library/Frameworks/IntentsUI.framework; sourceTree = SDKROOT; };
 		64F9EB9F2E117CCF007EE3D9 /* UIView+Animations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Animations.swift"; sourceTree = "<group>"; };
 		7070FB9A2101ECBB000DC258 /* NewGroupController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewGroupController.swift; sourceTree = "<group>"; };
 		70B8882D2091B8550074812E /* ContactCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactCell.swift; sourceTree = "<group>"; };
@@ -712,6 +738,13 @@
 			);
 			target = 645A48E230A1C87D0085E827 /* DcUITests */;
 		};
+		64F5A1AB30DD1071003868F5 /* Exceptions for "DcIntents" folder in "DcIntents" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 64F5A18830DD1071003868F5 /* DcIntents */;
+		};
 		D81A6A002D16EDB10023749C /* Exceptions for "DcWidget" folder in "DcWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -740,6 +773,14 @@
 		645A48E430A1C87D0085E827 /* DcUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = DcUITests;
+			sourceTree = "<group>";
+		};
+		64F5A18C30DD1071003868F5 /* DcIntents */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				64F5A1AB30DD1071003868F5 /* Exceptions for "DcIntents" folder in "DcIntents" target */,
+			);
+			path = DcIntents;
 			sourceTree = "<group>";
 		};
 		D878C5002CF72AA0009AF551 /* DcWidget */ = {
@@ -782,6 +823,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64F5A18630DD1071003868F5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64F5A1F330DD2348003868F5 /* DcCore.framework in Frameworks */,
+				64F5A18B30DD1071003868F5 /* Intents.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -979,6 +1029,7 @@
 				D878C5002CF72AA0009AF551 /* DcWidget */,
 				643B44782E0C2BD900AEE026 /* DcTests */,
 				645A48E430A1C87D0085E827 /* DcUITests */,
+				64F5A18C30DD1071003868F5 /* DcIntents */,
 				7A9FB1411FB061E2001FEA36 /* Products */,
 				7A9FB4F81FB084E6001FEA36 /* Frameworks */,
 				AFE4D4B4B038293E63BC1537 /* Pods */,
@@ -1000,6 +1051,7 @@
 				D878C4FB2CF72AA0009AF551 /* DcWidget.appex */,
 				643B44772E0C2BD800AEE026 /* DcTests.xctest */,
 				645A48E330A1C87D0085E827 /* DcUITests.xctest */,
+				64F5A18930DD1071003868F5 /* DcIntents.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1049,6 +1101,8 @@
 				D878C4FE2CF72AA0009AF551 /* SwiftUI.framework */,
 				BF8DFC4D179F4CF1E83D78C9 /* Pods_DcShare.framework */,
 				FCEAC85C8C41D57193C24E9A /* Pods_deltachat_ios.framework */,
+				64F5A18A30DD1071003868F5 /* Intents.framework */,
+				64F5A19530DD1071003868F5 /* IntentsUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1389,6 +1443,29 @@
 			productReference = 645A48E330A1C87D0085E827 /* DcUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		64F5A18830DD1071003868F5 /* DcIntents */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 64F5A1A830DD1071003868F5 /* Build configuration list for PBXNativeTarget "DcIntents" */;
+			buildPhases = (
+				64F5A18530DD1071003868F5 /* Sources */,
+				64F5A18630DD1071003868F5 /* Frameworks */,
+				64F5A18730DD1071003868F5 /* Resources */,
+				64F5A1F530DD2348003868F5 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				64F5A18C30DD1071003868F5 /* DcIntents */,
+			);
+			name = DcIntents;
+			packageProductDependencies = (
+			);
+			productName = DcIntents;
+			productReference = 64F5A18930DD1071003868F5 /* DcIntents.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		7A9FB13F1FB061E2001FEA36 /* deltachat-ios */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7A9FB1521FB061E2001FEA36 /* Build configuration list for PBXNativeTarget "deltachat-ios" */;
@@ -1412,6 +1489,7 @@
 				B2D0E4982B93A4B200791949 /* PBXTargetDependency */,
 				D878C50B2CF72AA1009AF551 /* PBXTargetDependency */,
 				648BA1D12F9A320E007B1FDE /* PBXTargetDependency */,
+				64F5A1A230DD1071003868F5 /* PBXTargetDependency */,
 			);
 			name = "deltachat-ios";
 			productName = "deltachat-ios";
@@ -1498,6 +1576,9 @@
 					645A48E230A1C87D0085E827 = {
 						CreatedOnToolsVersion = 27.0;
 						TestTargetID = 7A9FB13F1FB061E2001FEA36;
+					};
+					64F5A18830DD1071003868F5 = {
+						CreatedOnToolsVersion = 27.0;
 					};
 					7A9FB13F1FB061E2001FEA36 = {
 						CreatedOnToolsVersion = 9.1;
@@ -1598,6 +1679,7 @@
 				DCA000012CF72AA0009AF551 /* DcAppClip */,
 				643B44762E0C2BD800AEE026 /* DcTests */,
 				645A48E230A1C87D0085E827 /* DcUITests */,
+				64F5A18830DD1071003868F5 /* DcIntents */,
 			);
 		};
 /* End PBXProject section */
@@ -1627,6 +1709,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				645A48EC30A1E1D90085E827 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64F5A18730DD1071003868F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1813,6 +1902,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		645A48DF30A1C87D0085E827 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64F5A18530DD1071003868F5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -2050,6 +2146,11 @@
 			isa = PBXTargetDependency;
 			target = DCA000012CF72AA0009AF551 /* DcAppClip */;
 			targetProxy = 648BA1D02F9A320E007B1FDE /* PBXContainerItemProxy */;
+		};
+		64F5A1A230DD1071003868F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 64F5A18830DD1071003868F5 /* DcIntents */;
+			targetProxy = 64F5A1A130DD1071003868F5 /* PBXContainerItemProxy */;
 		};
 		B2D0E4982B93A4B200791949 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2451,6 +2552,80 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = "deltachat-ios";
+			};
+			name = Release;
+		};
+		64F5A1A930DD1071003868F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DcIntents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DcIntents;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 merlinux GmbH. All rights reserved.";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = chat.delta.DcIntents;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		64F5A1AA30DD1071003868F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DcIntents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DcIntents;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 merlinux GmbH. All rights reserved.";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = chat.delta.DcIntents;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -2945,6 +3120,15 @@
 			buildConfigurations = (
 				645A48EA30A1C87D0085E827 /* Debug */,
 				645A48EB30A1C87D0085E827 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		64F5A1A830DD1071003868F5 /* Build configuration list for PBXNativeTarget "DcIntents" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64F5A1A930DD1071003868F5 /* Debug */,
+				64F5A1AA30DD1071003868F5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
