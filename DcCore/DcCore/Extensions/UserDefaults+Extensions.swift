@@ -9,6 +9,7 @@ public extension UserDefaults {
     static var incomingCallPayloadKey = "incomingCallPayload"
     static var appPickerUrl = "appPickerUrl"
     static var defaultAppPickerUrlString = "https://webxdc.org/apps/"
+    static var cnContactsKey = "cnContacts"
 
     static var shared: UserDefaults? {
         return UserDefaults(suiteName: "group.chat.delta.ios")
@@ -67,5 +68,26 @@ public extension UserDefaults {
         } else {
             UserDefaults.standard.removeObject(forKey: appPickerUrl)
         }
+    }
+
+    /// "DcContext.id-DcContact.id": StoredCNContact
+    static var cnContacts: [String: StoredCNContact] {
+        get {
+            shared?.data(forKey: cnContactsKey).flatMap {
+                try? JSONDecoder().decode([String: StoredCNContact].self, from: $0)
+            } ?? [:]
+        } set {
+            shared?.setValue(try? JSONEncoder().encode(newValue), forKey: cnContactsKey)
+        }
+    }
+}
+
+public struct StoredCNContact: Codable {
+    public let fullName: String
+    public let identifier: String
+
+    public init(fullName: String, identifier: String) {
+        self.fullName = fullName
+        self.identifier = identifier
     }
 }

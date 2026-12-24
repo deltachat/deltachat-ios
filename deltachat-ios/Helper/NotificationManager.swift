@@ -121,7 +121,7 @@ public class NotificationManager {
         let eventContext = dcAccounts.get(id: accountId)
         let msg = eventContext.getMessage(id: msgId)
         let chat = eventContext.getChat(chatId: chatId ?? msg.chatId)
-        if let content = await UNNotificationContent.forMessage(msg, chat: chat, context: eventContext) {
+        if let content = UNNotificationContent.forMessage(msg, chat: chat, context: eventContext) {
             try? await Self.unc.add(UNNotificationRequest(identifier: content.idOrRandomUUID(), content: content, trigger: inOneSecond))
         }
     }
