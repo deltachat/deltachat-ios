@@ -92,7 +92,9 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
             guard let self else { return }
             webView.scrollView.contentInset.bottom = notification.endFrame.height
         }
-        keyboardManager?.on(event: .didHide, do: recalculateContentInset)
+        keyboardManager?.on(event: .didHide) { [weak self] _ in
+            self?.webView.scrollView.contentInset.bottom = 0
+        }
         keyboardManager?.on(event: .didShow, do: recalculateContentInset)
     }
 
