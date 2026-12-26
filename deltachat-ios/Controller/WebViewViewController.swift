@@ -8,6 +8,11 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
         let view = WKWebView(frame: .zero, configuration: configuration)
         view.navigationDelegate = self
         view.isOpaque = false
+        #if DEBUG
+        if #available(iOS 16.4, *) {
+            view.isInspectable = true
+        }
+        #endif
         return view
     }()
 

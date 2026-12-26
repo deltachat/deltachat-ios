@@ -1,5 +1,10 @@
 # Delta Chat iOS Changelog
 
+## Unreleased
+
+- When tapping on the experimental "location streaming enabled" info message it now focuses the contact inside the map view
+
+
 ## v2.73.0 Testflight
 2026-12
 
