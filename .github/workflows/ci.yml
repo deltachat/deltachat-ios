@@ -6,7 +6,8 @@ permissions: {}
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +26,8 @@ jobs:
             Pods
           key: pods-${{ hashFiles('Podfile.lock') }}
       - name: Cache cargo
+        # merl1's ~/.cargo names a crates mirror that hosted runners cannot reach
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v4
         with:
           path: ~/.cargo
