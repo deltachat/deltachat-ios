@@ -7,7 +7,7 @@ class MapViewController: WebxdcViewController {
 
     init(dcContext: DcContext, chatId: Int, focusOn contactId: Int? = nil) {
         isGlobalMap = chatId == 0
-        let mapsVersion = 2
+        let mapsVersion = 3
         let hasNewMap = dcContext.getConfigInt("ui.maps_version") != mapsVersion
         var webxdcInstanceId = hasNewMap ? 0 : dcContext.initWebxdcIntegration(for: chatId)
         if webxdcInstanceId == 0 {
