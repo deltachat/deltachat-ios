@@ -32,6 +32,7 @@
 - Fixed forwarded flag missing on large attachments
 - Fixed chat not becoming writable immediately after an invite was accepted
 - Fixed white flash in app picker and mini apps in dark mode
+- Fixed blank space below mini apps after closing the keyboard
 - Update translations and local help
 - Update to core 2.73.0
 
