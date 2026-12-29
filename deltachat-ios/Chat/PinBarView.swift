@@ -57,10 +57,19 @@ struct PinBarView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 3, style: .continuous))
                         .frame(width: imageSize, height: imageSize)
                 }
-                Text(msg.summary(addForwarded: false, addTypeEmoji: image == nil, chars: 100) ?? "...")
-                    .lineLimit(1)
-                    .opacity(0.9)
-                    .padding(.vertical, 10)
+                VStack(alignment: .leading, spacing: 0) {
+                    if let webxdcInfo = msg.getWebxdcInfo() {
+                        Text(webxdcInfo.document?.nilIfEmpty ?? webxdcInfo.name)
+                        if let subtitle = webxdcInfo.summary?.nilIfEmpty ?? msg.text?.nilIfEmpty {
+                            Text(subtitle).font(.caption)
+                        }
+                    } else {
+                        Text(msg.summary(addForwarded: false, addTypeEmoji: image == nil, chars: 100) ?? "...")
+                    }
+                }
+                .lineLimit(1)
+                .opacity(0.9)
+                .padding(.vertical, 3)
             }
             .transition(.asymmetric(
                 insertion: .move(edge: .top).combined(with: .opacity),
@@ -85,6 +94,7 @@ struct PinBarView: View {
         }
         .clipped()
         .contentShape(.containerRelative)
+        .frame(minHeight: 40) // This makes the pinbar the same height whether it has two lines or not if the user has default text size
         .modifier { view in
             if #available(iOS 26.0, *) {
                 view.glassEffect(.regular.interactive())
