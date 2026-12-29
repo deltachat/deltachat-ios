@@ -24,8 +24,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         fatalError("Missing window scene")
     }())
     var notifyToken: String?
-    private var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-    private var appFullyInitialized = false
 
     // purpose of `bgIoTimestamp` is to block rapidly subsequent calls to remote- or local-wakeups:
     //
@@ -75,46 +73,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         dcAccounts.openDatabase(writeable: true)
         migrateToDcAccounts()
 
-        self.launchOptions = launchOptions
-        continueDidFinishLaunchingWithOptions()
-        return true
-    }
-
-    // finishes the app initialization which depends on the successful access to the keychain
-    func continueDidFinishLaunchingWithOptions() {
-        if let sharedUserDefaults = UserDefaults.shared, !sharedUserDefaults.bool(forKey: UserDefaults.hasSavedKeyToKeychain) {
-            // we can assume a fresh install (UserDefaults are deleted on app removal)
-            // -> reset the keychain (which survives removals of the app) in case the app was removed and reinstalled.
-            if !KeychainManager.deleteDBSecrets() {
-                logger.warning("Failed to delete DB secrets")
-            }
-        }
-
-        do {
-            self.reachability = try Reachability()
-        } catch {
-            // TODO: Handle
-        }
+        self.reachability = try? Reachability()
 
         let accountIds = dcAccounts.getAll()
         for accountId in accountIds {
             let dcContext = dcAccounts.get(id: accountId)
-            if !dcContext.isOpen() {
-                do {
-                    let secret = try KeychainManager.getAccountSecret(accountID: accountId)
-                    if !dcContext.open(passphrase: secret) {
-                        logger.error("Failed to open database for account \(accountId)")
-                    }
-                } catch KeychainError.accessError(let message, let status) {
-                    logger.error("Keychain error. \(message). Error status: \(status)")
-                    return
-                } catch KeychainError.unhandledError(let message, let status) {
-                    logger.error("Keychain error. \(message). Error status: \(status)")
-                } catch {
-                    logger.error("\(error)")
-                }
-            }
-
             // migration 2025-12-18: the option was removed, reverting to default
             dcContext.setConfigInt("webxdc_realtime_enabled", 1)
             // /migration 2025-12-18
@@ -179,8 +142,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             handleAppClipInviteLink()
         }
 
-        launchOptions = nil
-        appFullyInitialized = true
+        return true
     }
 
     /// Forward an invite link stored by DcAppClip before the app was installed to the QR handler.
@@ -193,17 +155,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     }
 
     // MARK: - app lifecycle
-
-    func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication) {
-        logger.info("➡️ applicationProtectedDataDidBecomeAvailable")
-        if !appFullyInitialized {
-            continueDidFinishLaunchingWithOptions()
-        }
-    }
-
-    func applicationProtectedDataWillBecomeUnavailable(_ application: UIApplication) {
-        logger.info("⬅️ applicationProtectedDataWillBecomeUnavailable")
-    }
 
     static func emitMsgsChangedIfShareExtensionWasUsed() {
         if let userDefaults = UserDefaults.shared, userDefaults.bool(forKey: UserDefaults.hasExtensionAttemptedToSend) {

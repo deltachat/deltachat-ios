@@ -143,12 +143,11 @@ class WelcomeViewController: UIViewController {
     @objc private func cancelAccountCreation() {
         guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
         // take a bit care on account removal:
-        // remove only openend and unconfigured and make sure, there is another account
+        // remove only unconfigured and make sure, there is another account
         // (normally, both checks are not needed, however, some resilience wrt future program-flow-changes seems to be reasonable here)
         let selectedAccount = dcAccounts.getSelected()
-        if selectedAccount.isOpen() && !selectedAccount.isConfigured() {
+        if !selectedAccount.isConfigured() {
             _ = dcAccounts.remove(id: selectedAccount.id)
-            KeychainManager.deleteAccountSecret(id: selectedAccount.id)
             if self.dcAccounts.getAll().isEmpty {
                 _ = self.dcAccounts.add()
             }
@@ -197,7 +196,6 @@ class WelcomeViewController: UIViewController {
             if dcContext.isConfigured() {
                 let accountId = dcContext.id
                 _ = dcAccounts.remove(id: accountId)
-                KeychainManager.deleteAccountSecret(id: accountId)
                 _ = dcAccounts.add()
                 dcContext = dcAccounts.getSelected()
                 navigationItem.title = String.localized(canCancel ? "add_account" : "welcome_desktop")

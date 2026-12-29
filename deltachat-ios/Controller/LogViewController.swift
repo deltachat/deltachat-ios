@@ -79,8 +79,6 @@ public class LogViewController: UIViewController {
         let systemVersion = UIDevice.current.systemVersion
         info += "iosVersion=\(systemVersion)\n"
 
-        info += "any-database-encrypted=\(dcContext.isAnyDatabaseEncrypted())\n"
-
         if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
             let notifyTokenBegin = if let notifiyToken = appDelegate.notifyToken {
                 // half of the notifiy token is unusally enough for debugging
