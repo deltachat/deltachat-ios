@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Removed long deprecated encrypted database feature
 - Small UI fixes for webviews
 
 
