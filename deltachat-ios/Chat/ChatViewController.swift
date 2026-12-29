@@ -255,13 +255,16 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         let panGestureRecognizer = UIPanGestureRecognizer()
         panGestureRecognizer.publisher(for: \.state, options: .new)
             .filter { $0 == .ended }
-            .sink { [weak self] _ in
+            .sink { [weak self, weak panGestureRecognizer] _ in
+                guard let self, let panGestureRecognizer else { return }
+                let projectedEndPoint = panGestureRecognizer.projectedEndPoint(in: view, inSeconds: 0.2)
                 // Wait one runloop for the configurationState.isSwiped to be updated
                 DispatchQueue.main.async { [weak self] in
                     guard let self else { return }
                     if let swipedCell = tableView.visibleCells.first(where: \.configurationState.isSwiped),
                        let indexPath = tableView.indexPath(for: swipedCell) {
                         tableView.setEditing(false, animated: true)
+                        guard projectedEndPoint.x > 200 else { return }
                         let messageId = messages[indexPath.row].id
                         let message = dcContext.getMessage(id: messageId)
                         guard canReply(to: message) else { return }
