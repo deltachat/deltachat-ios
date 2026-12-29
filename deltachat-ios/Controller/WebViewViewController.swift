@@ -31,12 +31,6 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
         return view
     }()
 
-    private lazy var keyboardManager: KeyboardManager? = {
-        let manager = KeyboardManager()
-        return manager
-    }()
-
-
     private var debounceTimer: Timer?
     private var initializedSearch = false
     open var allowSearch = false
@@ -86,14 +80,8 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
     // MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = .systemBackground
         setupSubviews()
-        keyboardManager?.bind(to: webView.scrollView)
-        let recalculateContentInset: (KeyboardNotification) -> Void = { [weak self] notification in
-            guard let self else { return }
-            webView.scrollView.contentInset.bottom = notification.endFrame.height
-        }
-        keyboardManager?.on(event: .didHide, do: recalculateContentInset)
-        keyboardManager?.on(event: .didShow, do: recalculateContentInset)
     }
 
     // MARK: - setup + configuration

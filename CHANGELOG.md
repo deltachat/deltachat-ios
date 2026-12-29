@@ -1,5 +1,10 @@
 # Delta Chat iOS Changelog
 
+## Unreleased
+
+- Small UI fixes for webviews
+
+
 ## v2.73.0 Testflight
 2026-12
 
