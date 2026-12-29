@@ -86,6 +86,7 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
     // MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = .systemBackground
         setupSubviews()
     }
 
