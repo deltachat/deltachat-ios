@@ -201,7 +201,6 @@ class ProfileSwitchViewController: UITableViewController {
                 appDelegate.locationManager.disableLocationStreamingInAllChats()
                 AudioController.stopBackgroundPlayback(forContextId: accountId)
                 _ = dcAccounts.remove(id: accountId)
-                KeychainManager.deleteAccountSecret(id: accountId)
                 INInteraction.delete(with: "\(accountId)", completion: nil)
                 if dcAccounts.getAll().isEmpty {
                     _ = dcAccounts.add()
@@ -333,7 +332,6 @@ class AccountCell: UITableViewCell {
         self.selectedAccount = selectedAccount
         accountTitle = dcContext.displayname ?? String.localized("unnamed")
 
-        let encrypted = dcContext.isDatabaseEncrypted() ? "⚠️ " : ""
         let contact = dcContext.getContact(id: Int(DC_CONTACT_ID_SELF))
         accountAvatar.setColor(contact.color)
         accountAvatar.setName(accountTitle)
@@ -360,7 +358,7 @@ class AccountCell: UITableViewCell {
             tagLabel.isHidden = true
         }
 
-        accountName.text = encrypted + accountTitle
+        accountName.text = accountTitle
         accessoryType = selectedAccount == accountId ? .checkmark : .none
     }
 

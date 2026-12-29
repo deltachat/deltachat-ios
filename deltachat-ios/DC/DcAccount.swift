@@ -27,7 +27,6 @@ public class DcAccounts {
     var rpcPointer: OpaquePointer?
     public var fetchSemaphore: DispatchSemaphore?
 
-    private var encryptedDatabases: [Int: Bool] = [:]
     private var freshlyAddedAccountIds: [Int] = []
 
     public init() {}
@@ -151,7 +150,6 @@ public class DcAccounts {
     }
 
     public func remove(id: Int) -> Bool {
-        encryptedDatabases[id] = nil
         return dc_accounts_remove_account(accountsPointer, UInt32(id)) == 1
     }
 

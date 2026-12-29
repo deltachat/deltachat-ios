@@ -182,17 +182,6 @@ class ChatListViewController: UITableViewController {
             }
         }
         UserDefaults.standard.set(deviceMsgLabel, forKey: Constants.Keys.lastDeviceMessageLabel)
-
-        if dcContext.isAnyDatabaseEncrypted() {
-            let msg = dcContext.newMessage(viewType: DC_MSG_TEXT)
-            msg.text = "⚠️ \"Encrypted Profiles\" are unsupported!\n\n"
-            +   "👉 To exit the experiment and avoid problems in future versions:\n\n"
-            +   "- Open encrypted profile in the profile switcher (marked by \"⚠️\")\n\n"
-            +   "- Do \"Settings / Chats and Media / Export Backup\"\n\n"
-            +   "- In the profile switcher, do \"Add Profile / I Already Have a Profile / Restore from Backup\"\n\n"
-            +   "- If successful, you'll have the profile duplicated. Only then, delete the encrypted one marked by \"⚠️\""
-            dcContext.addDeviceMessage(label: "ios-encrypted-accounts-unsupported7", msg: msg)
-        }
     }
 
     override func viewWillAppear(_ animated: Bool) {

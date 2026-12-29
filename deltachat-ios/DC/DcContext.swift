@@ -4,9 +4,6 @@ import UIKit
 ///
 /// See [dc_context_t Class Reference](https://c.delta.chat/classdc__context__t.html)
 public class DcContext {
-
-    private var encryptedDatabases: [Int: Bool] = [:]
-
     var dcAccounts: DcAccounts
     var contextPointer: OpaquePointer?
 
@@ -30,23 +27,6 @@ public class DcContext {
         let swiftString = String(cString: cString)
         dc_str_unref(cString)
         return swiftString
-    }
-
-    public func open(passphrase: String) -> Bool {
-        encryptedDatabases[id] = true
-        return dc_context_open(contextPointer, passphrase) == 1
-    }
-
-    public func isOpen() -> Bool {
-        return dc_context_is_open(contextPointer) == 1
-    }
-
-    public func isDatabaseEncrypted() -> Bool {
-        return encryptedDatabases[id] ?? false
-    }
-
-    public func isAnyDatabaseEncrypted() -> Bool {
-        return !encryptedDatabases.isEmpty
     }
 
     // viewType: one of DC_MSG_*

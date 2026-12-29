@@ -193,11 +193,6 @@ internal final class NotificationsViewController: UITableViewController {
 
             // do the remaining things in background thread
             DispatchQueue.global(qos: .userInitiated).async {
-                if dcContext.isAnyDatabaseEncrypted() {
-                    completionHandler("Unreliable due to \"Encrypted Accounts\" experiment, see \"Device Messages\" for fixing")
-                    return
-                }
-
                 if dcContext.isMuted() {
                     completionHandler(nil)
                     return
