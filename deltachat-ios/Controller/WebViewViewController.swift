@@ -87,13 +87,6 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupSubviews()
-        keyboardManager?.bind(to: webView.scrollView)
-        let recalculateContentInset: (KeyboardNotification) -> Void = { [weak self] notification in
-            guard let self else { return }
-            webView.scrollView.contentInset.bottom = notification.endFrame.height
-        }
-        keyboardManager?.on(event: .didHide, do: recalculateContentInset)
-        keyboardManager?.on(event: .didShow, do: recalculateContentInset)
     }
 
     // MARK: - setup + configuration
