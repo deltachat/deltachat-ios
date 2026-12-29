@@ -1,5 +1,10 @@
 # Delta Chat iOS Changelog
 
+## Unreleased
+
+- Improve display of mini-apps in pinned messages banner
+
+
 ## v2.73.0 Testflight
 2026-12
 
