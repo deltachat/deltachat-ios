@@ -31,12 +31,6 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
         return view
     }()
 
-    private lazy var keyboardManager: KeyboardManager? = {
-        let manager = KeyboardManager()
-        return manager
-    }()
-
-
     private var debounceTimer: Timer?
     private var initializedSearch = false
     open var allowSearch = false
