@@ -11,10 +11,12 @@ import CallKit
 
 class ChatViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, UITableViewDropDelegate {
     public let chatId: Int
+    private let isPeeking: Bool
 
     private var dcContext: DcContext
     private var messages: [(id: Int, timestamp: TimeInterval)] = []
     private var isVisibleToUser: Bool {
+        guard !isPeeking else { return false }
         let delegate = UIApplication.shared.delegate as? AppDelegate
         guard delegate?.appIsInForeground() == true else { return false }
         guard delegate?.callWindow.isHidden == true else { return false }
@@ -393,10 +395,11 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         set { _bag = newValue }
     }
 
-    init(dcContext: DcContext, chatId: Int, highlightedMsg: Int? = nil) {
+    init(dcContext: DcContext, chatId: Int, highlightedMsg: Int? = nil, isPeeking: Bool = false) {
         self.dcContext = dcContext
         self.chatId = chatId
         self.highlightedMsg = highlightedMsg
+        self.isPeeking = isPeeking
         super.init(nibName: nil, bundle: nil)
 
         NotificationCenter.default.addObserver(self, selector: #selector(ChatViewController.handleIncomingMessage(_:)), name: Event.incomingMessage, object: nil)
@@ -488,21 +491,23 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         }
         configureEmptyStateView()
 
-        view.addSubview(pinbarContainerView)
-        pinbarContainerView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            pinbarContainerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            pinbarContainerView.widthAnchor.constraint(equalTo: view.widthAnchor),
-        ])
+        if !isPeeking {
+            view.addSubview(pinbarContainerView)
+            pinbarContainerView.translatesAutoresizingMaskIntoConstraints = false
+            NSLayoutConstraint.activate([
+                pinbarContainerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+                pinbarContainerView.widthAnchor.constraint(equalTo: view.widthAnchor),
+            ])
 
-        view.addSubview(toolbarContainerView)
-        toolbarContainerView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            toolbarContainerView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            toolbarContainerView.widthAnchor.constraint(equalTo: view.widthAnchor),
-        ])
+            view.addSubview(toolbarContainerView)
+            toolbarContainerView.translatesAutoresizingMaskIntoConstraints = false
+            NSLayoutConstraint.activate([
+                toolbarContainerView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+                toolbarContainerView.widthAnchor.constraint(equalTo: view.widthAnchor),
+            ])
 
-        configureScrollDownButton()
+            configureScrollDownButton()
+        }
 
         if #available(iOS 26.0, *) {
             // apply the system's blur effect not only to the title bar,
@@ -592,9 +597,10 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         handleRelayHelperData()
         // things that do not affect the chatview
         // and are delayed after the view is displayed
-        DispatchQueue.global().async { [weak self] in
-            guard let self else { return }
-            self.dcContext.marknoticedChat(chatId: self.chatId)
+        if isVisibleToUser {
+            DispatchQueue.global().async {
+                self.dcContext.marknoticedChat(chatId: self.chatId)
+            }
         }
 
         if #available(iOS 26.0, *) {

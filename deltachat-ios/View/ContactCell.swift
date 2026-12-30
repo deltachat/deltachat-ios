@@ -1,10 +1,6 @@
 import UIKit
 import DcCore
 
-protocol ContactCellDelegate: AnyObject {
-    func onLongTap(at indexPath: IndexPath)
-}
-
 class ContactCell: UITableViewCell {
 
     static let reuseIdentifier = "contact_cell_reuse_identifier"
@@ -20,7 +16,6 @@ class ContactCell: UITableViewCell {
         return UIFont.preferredFont(forTextStyle: .body).pointSize > 36
     }
 
-    weak var delegate: ContactCellDelegate?
     private let badgeSize: CGFloat = 54
     private let imgSize: CGFloat = 20
 
@@ -242,17 +237,6 @@ class ContactCell: UITableViewCell {
             mutedIndicator.heightAnchor.constraint(equalToConstant: titleLabel.font.pointSize * 1.2),
             locationStreamingIndicator.heightAnchor.constraint(equalToConstant: titleLabel.font.pointSize * 1.2),
         ])
-
-        let gestureRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(onLongTap))
-        contentView.addGestureRecognizer(gestureRecognizer)
-    }
-
-    @objc private func onLongTap(sender: UILongPressGestureRecognizer) {
-        if sender.state == UIGestureRecognizer.State.began,
-           let tableView = self.superview as? UITableView,
-           let indexPath = tableView.indexPath(for: self) {
-            delegate?.onLongTap(at: indexPath)
-        }
     }
 
     func setImage(_ img: UIImage) {

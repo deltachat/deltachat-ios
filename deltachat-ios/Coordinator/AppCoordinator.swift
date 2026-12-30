@@ -41,7 +41,7 @@ class AppCoordinator: NSObject {
     func showChat(chatId: Int, msgId: Int? = nil, openHighlightedMsg: Bool = false, animated: Bool = true, clearViewControllerStack: Bool = false) {
         let rootController = navigationController
         if let chatListViewController = rootController.viewControllers.first as? ChatListViewController {
-            chatListViewController.setLongTapEditing(false)
+            chatListViewController.setMultiselect(false)
             if let msgId, openHighlightedMsg {
                 let dcContext = dcAccounts.getSelected()
                 let chatViewController = ChatViewController(dcContext: dcContext, chatId: chatId, highlightedMsg: msgId)
