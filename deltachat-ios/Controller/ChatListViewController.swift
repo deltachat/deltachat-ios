@@ -32,28 +32,29 @@ class ChatListViewController: UITableViewController {
     }()
 
     private lazy var moreButton: UIBarButtonItem = {
-        let inviteFriends = UIAction(title: String.localized("invite_friends"), image: UIImage(systemName: "heart")) { [weak self] _ in
-            guard let self, let inviteLink = Utils.getInviteLink(context: dcContext, chatId: 0) else { return }
-            Utils.share(text: String.localized("invite_friends_text", inviteLink), parentViewController: self, source: .barButtonItem(moreButton))
-        }
-
-        let newChat = UIAction(title: String.localized("menu_new_chat"), image: UIImage(systemName: "plus.circle.fill")) { [weak self] _ in
-            guard let self else { return }
-            didPressNewChat()
-        }
-
-        let allMedia = UIAction(title: String.localized("menu_all_media"), image: UIImage(systemName: "photo.on.rectangle")) { [weak self] _ in
-            guard let self else { return }
-            navigationController?.pushViewController(AllMediaViewController(dcContext: dcContext), animated: true)
-        }
-
-        let settings = UIAction(title: String.localized("menu_settings"), image: UIImage(systemName: "gear")) { [weak self] _ in
-            guard let self else { return }
-            navigationController?.pushViewController(SettingsViewController(dcAccounts: dcAccounts), animated: true)
-        }
-        let settingsMenu = UIMenu(options: .displayInline, children: [settings])
-
-        let button = UIBarButtonItem(image: UIImage(systemName: .ellipsisNavigation()), menu: UIMenu(children: [inviteFriends, newChat, allMedia, settingsMenu]))
+        let button = UIBarButtonItem(image: UIImage(systemName: .ellipsisNavigation()), menu: UIMenu { [unowned self] in
+            if let inviteLink = Utils.getInviteLink(context: dcContext, chatId: 0) {
+                UIAction(title: String.localized("invite_friends"), image: UIImage(systemName: "heart")) { [unowned self] _ in
+                    Utils.share(text: String.localized("invite_friends_text", inviteLink), parentViewController: self, source: .barButtonItem(moreButton))
+                }
+            }
+            UIAction(title: String.localized("menu_new_chat"), image: UIImage(systemName: "plus.circle.fill")) { [unowned self] _ in
+                didPressNewChat()
+            }
+            if canMultiSelect() {
+                UIAction(title: String.localized("select"), image: UIImage(systemName: "checkmark.circle")) { [unowned self] _ in
+                    setMultiselect(true)
+                }
+            }
+            UIAction(title: String.localized("menu_all_media"), image: UIImage(systemName: "photo.on.rectangle")) { [unowned self] _ in
+                navigationController?.pushViewController(AllMediaViewController(dcContext: dcContext), animated: true)
+            }
+            UIMenu(options: .displayInline) { [unowned self] in
+                UIAction(title: String.localized("menu_settings"), image: UIImage(systemName: "gear")) { [unowned self] _ in
+                    navigationController?.pushViewController(SettingsViewController(dcAccounts: dcAccounts), animated: true)
+                }
+            }
+        })
         button.accessibilityLabel = String.localized("menu_more_options")
         return button
     }()
@@ -362,7 +363,7 @@ class ChatListViewController: UITableViewController {
 
     @objc func cancelButtonPressed() {
         if tableView.isEditing {
-            self.setLongTapEditing(false)
+            self.setMultiselect(false)
         } else {
             let data = RelayHelper.shared.data
             RelayHelper.shared.finishRelaying()
@@ -380,7 +381,7 @@ class ChatListViewController: UITableViewController {
     @objc func markReadPressed() {
         if isEditing {
             viewModel?.markReadSelectedChats(in: tableView.indexPathsForSelectedRows)
-            setLongTapEditing(false)
+            setMultiselect(false)
         } else if isArchive {
             dcContext.marknoticedChat(chatId: Int(DC_CHAT_ID_ARCHIVED_LINK))
         }
@@ -427,11 +428,9 @@ class ChatListViewController: UITableViewController {
             if chatId == DC_CHAT_ID_ARCHIVED_LINK {
                 let chatCell = archiveCell
                 chatCell.updateCell(cellViewModel: cellData)
-                chatCell.delegate = self
                 return chatCell
             } else if let chatCell = tableView.dequeueReusableCell(withIdentifier: ContactCell.reuseIdentifier, for: indexPath) as? ContactCell {
                 chatCell.updateCell(cellViewModel: cellData)
-                chatCell.delegate = self
                 return chatCell
             }
         case .contact:
@@ -472,7 +471,7 @@ class ChatListViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
         if tableView.isEditing {
             if tableView.indexPathsForSelectedRows == nil && !isDuringMultipleSelectionInteraction {
-                setLongTapEditing(false)
+                setMultiselect(false)
             } else {
                 updateTitleAndEditingBar()
             }
@@ -606,6 +605,61 @@ class ChatListViewController: UITableViewController {
         }
     }
 
+    override func tableView(_ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+        guard let viewModel,
+              let chatId = viewModel.chatIdFor(section: indexPath.section, row: indexPath.row),
+              chatId != DC_CHAT_ID_ARCHIVED_LINK
+        else { return nil }
+        let dcContext = dcContext
+        let dcChat = dcContext.getChat(chatId: chatId)
+        return UIContextMenuConfiguration(
+            identifier: chatId as NSNumber,
+            previewProvider: {
+                let chatVC = ChatViewController(dcContext: dcContext, chatId: chatId, isPeeking: true)
+                chatVC.additionalSafeAreaInsets = .init(top: 0, left: 0, bottom: 5, right: 0)
+                return chatVC
+            },
+            actionProvider: { [unowned self] _ in
+                UIMenu { [unowned self] in
+                    let isPinned = dcChat.visibility == DC_CHAT_VISIBILITY_PINNED
+                    UIAction(
+                        title: String.localized(isPinned ? "unpin" : "pin"),
+                        image: UIImage(systemName: isPinned ? "pin.slash" : "pin"),
+                        handler: { _ in
+                            viewModel.pinChatToggle(chatId: chatId)
+                        }
+                    )
+                    MuteDialog.menu(isMuted: dcChat.isMuted, didSelectMute: { [unowned self] duration in
+                        dcContext.setChatMuteDuration(chatId: chatId, duration: duration)
+                        handleChatListUpdate()
+                    })
+                    UIAction(
+                        title: String.localized(isArchive ? "unarchive" : "archive"),
+                        image: UIImage(systemName: isArchive ? "tray.and.arrow.up" : "tray.and.arrow.down"),
+                        handler: { _ in
+                            viewModel.archiveChatToggle(chatId: chatId)
+                        }
+                    )
+                    UIAction(
+                        title: String.localized("delete"),
+                        image: UIImage(systemName: "trash"),
+                        attributes: .destructive,
+                        handler: { [unowned self] _ in
+                            showDeleteSingleChatConfirmationAlert(chatId: chatId)
+                        }
+                    )
+                }
+            }
+        )
+    }
+
+    override func tableView(_ tableView: UITableView, willPerformPreviewActionForMenuWith configuration: UIContextMenuConfiguration, animator: any UIContextMenuInteractionCommitAnimating) {
+        guard let chatId = (configuration.identifier as? NSNumber)?.intValue else { return }
+        animator.addCompletion {
+            self.showChat(chatId: chatId, animated: false)
+        }
+    }
+
     override func setEditing(_ editing: Bool, animated: Bool) {
         super.setEditing(editing, animated: animated)
         tableView.setEditing(editing, animated: animated)
@@ -633,19 +687,18 @@ class ChatListViewController: UITableViewController {
     }
     override func tableView(_ tableView: UITableView, didBeginMultipleSelectionInteractionAt indexPath: IndexPath) {
         isDuringMultipleSelectionInteraction = true
-        setLongTapEditing(true)
+        setMultiselect(true)
     }
     override func tableViewDidEndMultipleSelectionInteraction(_ tableView: UITableView) {
         isDuringMultipleSelectionInteraction = false
         if tableView.indexPathsForSelectedRows == nil {
-            setLongTapEditing(false)
+            setMultiselect(false)
         }
     }
 
-    func setLongTapEditing(_ editing: Bool, initialIndexPath: IndexPath? = nil) {
+    func setMultiselect(_ editing: Bool) {
         setEditing(editing, animated: true)
         if editing {
-            tableView.selectRow(at: initialIndexPath, animated: true, scrollPosition: .none)
             addEditingView()
             updateTitleAndEditingBar()
         } else {
@@ -894,7 +947,7 @@ class ChatListViewController: UITableViewController {
             for chatId in chatIds {
                 viewModel.leaveAndDeleteReferencesAndChat(chatId: chatId)
             }
-            setLongTapEditing(false)
+            setMultiselect(false)
         }))
         alert.addAction(UIAlertAction(title: String.localized("cancel"), style: .cancel, handler: nil))
         self.present(alert, animated: true, completion: nil)
@@ -940,7 +993,7 @@ class ChatListViewController: UITableViewController {
 extension ChatListViewController: UISearchBarDelegate {
     func searchBarShouldBeginEditing(_ searchBar: UISearchBar) -> Bool {
         viewModel?.beginSearch()
-        setLongTapEditing(false)
+        setMultiselect(false)
         return true
     }
 
@@ -958,19 +1011,6 @@ extension ChatListViewController: UISearchBarDelegate {
     }
 }
 
-// MARK: - ContactCellDelegate
-extension ChatListViewController: ContactCellDelegate {
-    func onLongTap(at indexPath: IndexPath) {
-        if canMultiSelect() && !tableView.isEditing {
-            guard let chatList = viewModel?.chatList else { return }
-            if chatList.getChatId(index: indexPath.row) != Int(DC_CHAT_ID_ARCHIVED_LINK) {
-                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                setLongTapEditing(true, initialIndexPath: indexPath)
-            }
-        }
-    }
-}
-
 // MARK: - ChatListEditingBarDelegate
 extension ChatListViewController: ChatListEditingBarDelegate {
     func onDeleteButtonPressed() {
@@ -979,7 +1019,7 @@ extension ChatListViewController: ChatListEditingBarDelegate {
 
     func onArchiveButtonPressed() {
         viewModel?.archiveChatsToggle(indexPaths: tableView.indexPathsForSelectedRows)
-        setLongTapEditing(false)
+        setMultiselect(false)
     }
 
     func onMorePressed() -> UIMenu {
@@ -1007,13 +1047,13 @@ extension ChatListViewController: ChatListEditingBarDelegate {
                 action = UIAction(title: String.localized("remove_from_widget"), image: UIImage(systemName: "minus.square")) { [weak self] _ in
                     guard let self else { return }
                     userDefaults.removeChatFromHomescreenWidget(accountId: self.dcContext.id, chatId: chatId)
-                    setLongTapEditing(false)
+                    setMultiselect(false)
                 }
             } else {
                 action = UIAction(title: String.localized("add_to_widget"), image: UIImage(systemName: "plus.square")) { [weak self] _ in
                     guard let self else { return }
                     userDefaults.addChatToHomescreenWidget(accountId: self.dcContext.id, chatId: chatId)
-                    setLongTapEditing(false)
+                    setMultiselect(false)
                 }
             }
             actions.append(action)
@@ -1025,14 +1065,14 @@ extension ChatListViewController: ChatListEditingBarDelegate {
         actions.append(UIAction(title: pinTitle, image: pinImage) { [weak self] _ in
             guard let self else { return }
             viewModel.pinChatsToggle(indexPaths: tableView.indexPathsForSelectedRows)
-            setLongTapEditing(false)
+            setMultiselect(false)
         })
 
         let isMuted = !viewModel.hasAnyUnmutedChatSelected(in: tableView.indexPathsForSelectedRows)
         actions.append(MuteDialog.menu(isMuted: isMuted, didSelectMute: { [weak self] duration in
             guard let self else { return }
             viewModel.setMuteDurations(in: tableView.indexPathsForSelectedRows, duration: duration)
-            setLongTapEditing(false)
+            setMultiselect(false)
         }))
 
         return UIMenu(children: actions)
