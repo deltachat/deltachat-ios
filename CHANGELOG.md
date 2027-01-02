@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Small UI fixes for webviews
+- You now land back in the "Unarchived Chats" screen after deleting an archived chat from the ... button in the chat view
 
 
 ## v2.73.0 Testflight
