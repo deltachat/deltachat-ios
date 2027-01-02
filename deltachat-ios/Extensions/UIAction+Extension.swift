@@ -51,7 +51,7 @@ extension UIAction {
                     alert.addAction(UIAlertAction(title: String.localized("menu_leave_and_delete"), style: .destructive, handler: { [weak vc] _ in
                         _ = dcContext.removeContactFromChat(chatId: dcChat.id, contactId: Int(DC_CONTACT_ID_SELF))
                         dcContext.deleteReferencesAndChat(chatId: dcChat.id)
-                        vc?.navigationController?.popToRootViewController(animated: true)
+                        vc?.navigationController?.popViewController(animated: true)
                     }))
                     alert.addAction(UIAlertAction(title: String.localized("cancel"), style: .cancel))
                     vc?.present(alert, animated: true, completion: nil)
@@ -66,7 +66,7 @@ extension UIAction {
                     let alert = UIAlertController(title: nil, message: String.localizedStringWithFormat(String.localized("ask_delete_named_chat"), dcChat.name), preferredStyle: .safeActionSheet)
                     alert.addAction(UIAlertAction(title: String.localized("delete_for_me"), style: .destructive, handler: { [weak vc] _ in
                         dcContext.deleteReferencesAndChat(chatId: dcChat.id)
-                        vc?.navigationController?.popToRootViewController(animated: true)
+                        vc?.navigationController?.popViewController(animated: true)
                     }))
                     alert.addAction(UIAlertAction(title: String.localized("cancel"), style: .cancel, handler: nil))
                     vc?.present(alert, animated: true, completion: nil)
