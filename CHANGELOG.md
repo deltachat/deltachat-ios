@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Long pressing a chat now peeks into the chat instead of starting multi select
 - Small UI fixes for webviews
 
 
